@@ -1,7 +1,8 @@
 # S-Unit Counts Are Subexponential; Minimal Elliptic Integral Points Are Uniformly Bounded
 
 **Author:** Dave Goel  
-**Version:** v1.04 (December 13, 2026)
+**Version:** v1.04 (December 13, 2026)  
+**Zenodo DOI:** [10.5281/zenodo.25148807](https://doi.org/10.5281/zenodo.25148807)
 
 ## Overview
 
