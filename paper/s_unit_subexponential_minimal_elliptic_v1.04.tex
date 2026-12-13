@@ -1,0 +1,1773 @@
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,patterns,patterns.meta,calc,shapes.geometric}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\def\UrlBreaks{\do\/\do-\do_}
+\def\UrlNoBreaks{\do\:}
+
+\hypersetup{
+  pdftitle={S-Unit Counts Are Subexponential; Minimal Elliptic Integral Points Are Uniformly Bounded},
+  pdfauthor={Dave Goel}
+}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtheoremstyle{breakheading}%
+  {\medskipamount}{\medskipamount}%
+  {\itshape}{}%
+  {\bfseries}{.}%
+  {\newline}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{breakheading}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openquestion}[theorem]{Open Question}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Aff}{\mathbb{A}}
+\newcommand{\OK}{\mathcal{O}_K}
+\newcommand{\OKS}{\mathcal{O}_{K,S}}
+\newcommand{\OF}{\mathcal{O}_F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\VA}{(\mathrm{V}_{\!\mathrm{A}})}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.04}
+\renewcommand{\floatpagefraction}{0.90}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+
+\title[Subexponential $S$-Unit Counts and Uniform Elliptic Integral Points]{$S$-Unit Counts Are Subexponential;\\ Minimal Elliptic Integral Points Are Uniformly Bounded}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11G05, 11D61, 11D45; Secondary 11J97, 14G40}
+\keywords{Elliptic curves, minimal integral points, Buzzard's question, Mordell's equation, $S$-unit equations, Thue--Mahler equations, truncated Vojta inequality, Hesse pencil}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Assuming the effective truncated Vojta inequality of OpenAI (2026), we introduce a combinatorial contact-compression method resolving two classical counting barriers over varying number fields of bounded degree. First, for every finite set $S$ of $s$ nonarchimedean places, the maximal number of $S$-integral points on a locally minimal elliptic curve grows at most subexponentially in $s$, uniformly and effectively, independent of Mordell--Weil rank, additive bad reduction, and twists; over $\Q$, taking $S = \emptyset$ answers Buzzard's (2010) unboundedness question in the negative, while $S = \{2,3\}$ uniformly bounds the number of integral solutions to Mordell's equation $y^2 = x^3 + k$ for nonzero $k$ sixth-power-free outside $2$ and $3$. Second, the same method breaks the exponential barriers of Evertse, Beukers--Schlickewei, and Bombieri--Schmidt, giving effective subexponential counts in the rank, place count, and number of prime factors for two-variable unit, $S$-unit, and (for fixed form degree) Thue--Mahler and Thue equations.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\definecolor{priorGreenFill}{RGB}{194,234,202}
+\definecolor{priorGreenEdge}{RGB}{40,118,62}
+\definecolor{newGreenFill}{RGB}{72,168,104}
+\definecolor{newGreenEdge}{RGB}{18,96,46}
+\definecolor{priorRedFill}{RGB}{246,210,210}
+\definecolor{priorRedEdge}{RGB}{162,48,48}
+\definecolor{openGrayFill}{RGB}{255,255,255}
+\definecolor{openGrayEdge}{RGB}{125,132,142}
+\begin{tikzpicture}[
+    font=\footnotesize,
+    >=Stealth,
+    tinytext/.style={font=\fontsize{6.8}{8.0}\selectfont, align=center},
+    microtext/.style={font=\fontsize{6.4}{7.6}\selectfont, align=center},
+    axislabel/.style={font=\fontsize{7.4}{8.6}\selectfont\bfseries, align=center}
+]
+
+\def\ah{4.25}
+\def\arzero{0.54}
+\def\afixed{1.36}
+
+\node[font=\small\bfseries, text=black!85] at (8.35, \ah + 1.24)
+    {Rank-free uniform bounds for elliptic integral points ($[K:\mathbb{Q}] \le d$, $s = \#S$)};
+\node[font=\normalsize\bfseries] at (3.90, \ah + 0.56) {BEFORE (1978--2026)};
+\node[font=\normalsize\bfseries, text=newGreenEdge] at (12.80, \ah + 0.56) {AFTER (This Paper)};
+\draw[->, very thick, newGreenEdge] (6.95, \ah + 0.56) -- (9.75, \ah + 0.56)
+    node[midway, above=2pt, font=\scriptsize\bfseries] {Theorem 1.1};
+
+\begin{scope}[shift={(0.00, 0.00)}]
+    \fill[priorGreenFill] (0.00, 0) rectangle (7.80, \arzero);
+
+    \fill[priorGreenFill] (0.00, \arzero) rectangle (1.85, \ah);
+
+    \fill[openGrayFill] (1.85, \arzero) rectangle (6.15, \ah);
+
+    \fill[priorRedFill] (6.15, \arzero) rectangle (7.80, \ah);
+    \fill[pattern={Dots[distance=3.8pt,radius=0.62pt]}, pattern color=priorRedEdge!75]
+        (6.15, \arzero) rectangle (7.80, \ah);
+
+    \draw[priorGreenEdge, thick] (0.00, 0) rectangle (7.80, \arzero);
+    \draw[priorGreenEdge, thick] (0.00, \arzero) rectangle (1.85, \ah);
+    \draw[openGrayEdge, dashed, thick] (1.85, \ah) -- (6.15, \ah);
+    \draw[priorRedEdge, thick] (6.15, \arzero) rectangle (7.80, \ah);
+
+    \draw[black!55, densely dotted, line width=0.8pt] (1.85, \afixed) -- (6.15, \afixed);
+
+    \node[font=\fontsize{5.6}{6.8}\selectfont, align=center, text=priorGreenEdge!90!black] at (0.925, 2.45) {%
+        \textbf{Abramovich}\\
+        \textbf{\& Pacelli}\\
+        ('97, '99)\\[2pt]
+        Stably integral\\
+        (ineffective,\\
+        Lang--Vojta)};
+
+    \node[font=\scriptsize, align=center, text=priorGreenEdge!90!black] at (3.90, \arzero/2)
+        {rank $= 0$: finite torsion (uniform in $d$, all four regimes)};
+
+    \node[font=\fontsize{5}{6.2}\selectfont, align=center, scale=0.78, inner sep=1.2pt, text=black!78]
+        at (4.00, {(\arzero+\afixed)/2})
+        {Only rank-dependent (min.\ $S$-int.):\\Silverman~'87, HS~'88 (Szpiro), Amoyal~'26a,b};
+
+    \node[font=\Large\bfseries, text=black!45] at (4.00, 3.65) {?};
+    \node[font=\scriptsize, align=center, text width=3.95cm, fill=openGrayFill, inner sep=2pt, text=black!84] at (4.00, 2.42) {%
+        \textbf{OPEN} (arbitrary rank\\
+        \& additive primes)\\
+        Buzzard (2010) ($S = \emptyset$)\\
+        Mordell $y^2 = x^3 + k$\\
+        (6th-power-free), twists};
+
+    \node[font=\fontsize{5.2}{6.4}\selectfont, align=center, text width=1.42cm, fill=white, fill opacity=0.88, text opacity=1,
+          inner xsep=2.2pt, inner ysep=3.2pt, rounded corners=1.2pt, text=priorRedEdge!95!black] at (6.975, 2.38) {%
+        \textbf{Unbounded}\\
+        (FALSE)\\[2pt]
+        $(t^2 x, t^3 y)$\\
+        rescaling};
+
+    \draw[->, thick] (0, 0) -- (0, \ah + 0.25);
+    \node[axislabel, rotate=90, anchor=south] at (-0.98, \ah/2) {Mordell--Weil rank};
+    \node[microtext, anchor=east] at (-0.12, \arzero/2) {$0$};
+    \node[microtext, anchor=east] at (-0.12, \afixed) {fixed};
+    \node[microtext, anchor=east] at (-0.12, 3.60) {arb.};
+
+    \draw[thick] (0, 0) -- (7.80, 0);
+    \node[microtext, anchor=north] at (0.925, -0.08) {Stably\\integral};
+    \node[microtext, anchor=north] at (2.925, -0.08) {Minimal ($S=\emptyset$)\\add.\ \& twists};
+    \node[microtext, anchor=north] at (5.075, -0.08) {Good-place\\$S$-integral};
+    \node[microtext, anchor=north] at (6.975, -0.08) {Non-\\minimal};
+\end{scope}
+
+\begin{scope}[shift={(8.90, 0.00)}]
+    \fill[priorGreenFill] (0.00, 0) rectangle (7.80, \arzero);
+
+    \fill[priorGreenFill] (0.00, \arzero) rectangle (1.85, \ah);
+
+    \fill[newGreenFill!55] (1.85, \arzero) rectangle (6.15, \ah);
+    \fill[pattern={Lines[angle=45,distance=3.2pt,line width=0.82pt]}, pattern color=newGreenEdge!68]
+        (1.85, \arzero) rectangle (6.15, \ah);
+
+    \fill[priorRedFill] (6.15, \arzero) rectangle (7.80, \ah);
+    \fill[pattern={Dots[distance=3.8pt,radius=0.62pt]}, pattern color=priorRedEdge!75]
+        (6.15, \arzero) rectangle (7.80, \ah);
+
+    \draw[priorGreenEdge, thick] (0.00, 0) rectangle (7.80, \arzero);
+    \draw[priorGreenEdge, thick] (0.00, \arzero) rectangle (1.85, \ah);
+    \draw[newGreenEdge, very thick] (1.85, \arzero) rectangle (6.15, \ah);
+    \draw[newGreenEdge, dashed, thick] (4.00, \arzero) -- (4.00, \ah);
+    \draw[priorRedEdge, thick] (6.15, \arzero) rectangle (7.80, \ah);
+
+    \draw[newGreenEdge!85, densely dashed, line width=0.75pt] (1.85, \afixed) -- (6.15, \afixed);
+
+    \node[microtext, text width=1.48cm, fill=white, fill opacity=0.92, text opacity=1,
+          inner sep=2.2pt, rounded corners=1.5pt, draw=newGreenEdge, line width=0.65pt] at (0.925, 2.38) {%
+        \textbf{Prior intact}\\[2pt]
+        \textcolor{newGreenEdge}{\textbf{+ effective}}\\
+        \textcolor{newGreenEdge}{(Thm.\ 1.1)}};
+
+    \node[font=\scriptsize, align=center, text=priorGreenEdge!90!black] at (3.90, \arzero/2)
+        {rank $= 0$: prior finite torsion intact (all four regimes)};
+
+    \node[font=\fontsize{5}{6}\selectfont\bfseries, align=center, text=newGreenEdge, scale=0.84,
+          fill=white, fill opacity=0.94, text opacity=1, inner xsep=3.8pt, inner ysep=2.2pt, rounded corners=1.2pt,
+          draw=newGreenEdge!70] at (4.00, {(\arzero+\afixed)/2})
+        {Removes rank dependence (all ranks)};
+
+    \node[font=\fontsize{5}{6.3}\selectfont, align=center, text width=1.72cm, minimum height=2.34cm,
+          fill=white, fill opacity=0.94, text opacity=1, inner sep=2.5pt, rounded corners=1.5pt,
+          draw=newGreenEdge, line width=0.7pt] at (2.925, 2.81) {%
+        \textbf{\textcolor{newGreenEdge}{NEW ($S=\emptyset$)}}\\[2pt]
+        Uniform effective\\
+        bound (Thm.\ 1.1)\\[2pt]
+        Buzzard (2010) \&\\
+        min.\ Mordell\\
+        \textbf{settled}};
+
+    \node[font=\fontsize{5}{6.3}\selectfont, align=center, text width=1.72cm, minimum height=2.34cm,
+          fill=white, fill opacity=0.94, text opacity=1, inner sep=2.5pt, rounded corners=1.5pt,
+          draw=newGreenEdge, line width=0.7pt] at (5.075, 2.81) {%
+        \textbf{\textcolor{newGreenEdge}{NEW (Thm.\ 1.1)}}\\[2pt]
+        Effective bound\\
+        subexponential in $s$\\[2pt]
+        All ranks,\\
+        additive primes,\\
+        and twists};
+
+    \node[font=\fontsize{5.2}{6.4}\selectfont, align=center, text width=1.42cm, fill=white, fill opacity=0.88, text opacity=1,
+          inner xsep=2.2pt, inner ysep=3.2pt, rounded corners=1.2pt, text=priorRedEdge!95!black] at (6.975, 2.38) {%
+        \textbf{Unbounded}\\
+        (sharp\\
+        boundary of\\
+        minimality)};
+
+    \draw[->, thick] (0, 0) -- (0, \ah + 0.25);
+    \draw[thick] (0, 0) -- (7.80, 0);
+    \node[microtext, anchor=north] at (0.925, -0.08) {Stably\\integral};
+    \node[microtext, anchor=north] at (2.925, -0.08) {Minimal ($S=\emptyset$)\\add.\ \& twists};
+    \node[microtext, anchor=north] at (5.075, -0.08) {Good-place\\$S$-integral};
+    \node[microtext, anchor=north] at (6.975, -0.08) {Non-\\minimal};
+\end{scope}
+
+\begin{scope}[shift={(1.45, -1.20)}]
+    \fill[priorGreenFill] (0.00, 0) rectangle (0.44, 0.26);
+    \draw[priorGreenEdge, thick] (0.00, 0) rectangle (0.44, 0.26);
+    \node[anchor=west, font=\scriptsize] at (0.54, 0.13) {Prior proved};
+
+    \fill[newGreenFill!55] (3.00, 0) rectangle (3.44, 0.26);
+    \fill[pattern={Lines[angle=45,distance=3pt,line width=0.75pt]}, pattern color=newGreenEdge!68]
+        (3.00, 0) rectangle (3.44, 0.26);
+    \draw[newGreenEdge, very thick] (3.00, 0) rectangle (3.44, 0.26);
+    \node[anchor=west, font=\scriptsize\bfseries, text=newGreenEdge] at (3.54, 0.13) {NEW proved (Thm.\ 1.1)};
+
+    \fill[priorRedFill] (7.85, 0) rectangle (8.29, 0.26);
+    \fill[pattern={Dots[distance=3.6pt,radius=0.62pt]}, pattern color=priorRedEdge!75]
+        (7.85, 0) rectangle (8.29, 0.26);
+    \draw[priorRedEdge, thick] (7.85, 0) rectangle (8.29, 0.26);
+    \node[anchor=west, font=\scriptsize] at (8.39, 0.13) {Prior ruled out (unbounded)};
+
+    \fill[openGrayFill] (12.85, 0) rectangle (13.29, 0.26);
+    \draw[openGrayEdge, dashed, thick] (12.85, 0) rectangle (13.29, 0.26);
+    \node[anchor=west, font=\scriptsize] at (13.39, 0.13) {Open (?)};
+\end{scope}
+
+\end{tikzpicture}
+}
+\caption{Before-and-after status of rank-free uniform bounds for integral points on elliptic curves over varying number fields of degree $[K:\Q] \le d$. Prior bounds either grew exponentially in the Mordell--Weil rank for minimal $S$-integral points~\cite{Sil87,HS88,Amo26a,Amo26b} (unconditionally with non-integral-$j$ dependence in~\cite{Sil87}, or assuming Szpiro's conjecture in~\cite{HS88}, not uniformly across $\Bad(E)$) or held ineffectively under the Lang--Vojta conjecture only for stably integral points for fixed $S$~\cite{Abr97,Pac99}, leaving additive bad reduction, twists, sixth-power-free Mordell equations, and Buzzard's question~\cite{Buz10} open. Theorem~\ref{thm:elliptic} (assuming~\cite[Theorem~A]{OAI26}) closes the entire minimal and good-place $S$-integral domain uniformly and effectively, up to the sharp non-minimal rescaling boundary at positive rank (while rank~$0$ remains torsion-bounded uniformly in $d$ by Merel~\cite{Mer96}).}
+\label{fig:elliptic-ba}
+\end{figure}
+
+By Siegel's theorem~\cite{Sie29} and its $S$-integral extensions by Mahler~\cite{Mah33,Mah34} (over $\Q$) and Lang~\cite{Lan60}, both the punctured elliptic curve $E \setminus \{O_E\}$ and the thrice-punctured projective line $\PP^1 \setminus \{0,1,\infty\}$ have only finitely many $S$-integral points over any number field $K$. Quantifying this finiteness uniformly---independent of the curve, its coefficients, the varying number field $K$ of bounded degree $d$, and the varying finite set of nonarchimedean places $S$ of cardinality $s$---has stood for decades behind two seemingly separate barriers:
+\begin{enumerate}
+\item \emph{The rank and additive-reduction barrier for elliptic integral points.} Following Lang~\cite[p.~140]{Lan78}, Silverman~\cite{Sil87} proved unconditional bounds for $S$-integral points on quasi-minimal elliptic curves depending on $\rank E(K)$, $|S|$, and the number of non-integral-$j$ places, and Hindry--Silverman~\cite[Theorems~0.7 and~9.1]{HS88} removed the $j$-invariant dependence assuming Szpiro's conjecture, obtaining the shape $C(K)^{\rank E(K) + |S| + 1}$. More recently, Alp\"oge~\cite{Alp14}, Alp\"oge--Ho~\cite{AH18}, and Choi~\cite{Cho26} studied averages and moments in families, while Amoyal established rank-dependent bounds via uniform Mordell--Lang for curves (Gao--Ge--K\"uhne) in~\cite{Amo26a} and for semiabelian varieties~\cite{HLY26} in~\cite{Amo26b}. In the rank-free direction, Abramovich~\cite[Theorem~1]{Abr97} (adapting Caporaso--Harris--Mazur~\cite{CHM97} via the Hesse pencil~\cite[\S\S1--2]{Abr97}) and Pacelli~\cite{Pac99} (extending~\cite{Abr97} to varying bounded-degree fields over a fixed finite set of rational primes lifted to $K$, following~\cite{Pac97} for curves of genus $g \ge 2$) deduced from the Lang--Vojta conjecture an \emph{ineffective} rank-free bound \emph{exclusively for stably $S$-integral points}---points remaining integral after base change to a semistable model. As Abramovich showed~\cite[\S4, Proposition~1]{Abr97}, passing to a semistable model can destroy integrality at additive-reduction primes, leaving open twists, uniform bounds for Mordell's equation $y^2 = x^3 + k$, and Buzzard's (2010) question~\cite{Buz10} asking whether global minimal Weierstrass equations over $\Q$ can have arbitrarily many integral points.
+\item \emph{The exponential barrier for two-variable unit and Thue--Mahler equations.} For the $S$-unit equation $au + bv = 1$ over a degree-$d$ field $K$, Evertse~\cite[Theorem~1]{Eve84} proved $3 \cdot 7^{d + 2 s_{\mathrm{all}}}$ ($s_{\mathrm{all}} = s + r_1(K) + r_2(K)$ counting all places; see also~\cite{EG15,Zie26}), and Beukers--Schlickewei~\cite[Theorem~1.1]{BS96} proved $2^{8r+8}$ for $x + y = 1$ in the divisible hull of any rank-$r$ subgroup $\Gamma \subset (\C^\times)^2$, uniformly over $\C$. For degree-$m$ binary forms ($m \ge 3$), Bombieri--Schmidt~\cite[pp.~69--70]{BS87} proved the unrestricted uniform-in-$F$ bound $c_1 m^{1 + \omega(c)}$ ($\log 3 \approx 1.10$ at $m=3$) for primitive solutions of irreducible Thue equations $F(x,y) = c$ over $\Q$, refined by Stewart~\cite[Theorem~1]{Ste91} to $\ll_\eta m^{1+\omega(g)}$ for content-$1$ forms of nonzero discriminant $D$ and divisors $g \mid c$ satisfying the discriminant/gcd threshold $g^{1+\eta}|D|^{1/(m(m-1))}/G(g,m,D) \ge |c|^{2/m+\eta}$. For Thue--Mahler equations over arbitrary number fields $K$, Evertse~\cite[Theorem~2]{Eve84} proved exponential bounds in $s_{\mathrm{all}}$ for general binary forms with at least three pairwise distinct roots in $\PP^1(\overline{\Q})$ (allowing reducible forms and repeated roots), and for irreducible degree-$m$ forms over $K$ sharpened this in~\cite[Theorem~1]{Eve97} to $(5 \cdot 10^6 m)^{s_{\mathrm{all}}}$ $\OKS^\times$-equivalence classes ($\log(1.5 \cdot 10^7) \approx 16.52$ at $m=3$). Meanwhile, Erd\H{o}s--Stewart--Tijdeman~\cite[Theorem~4]{EST88} constructed $S$-unit equations over $\Q$ with $\exp\bigl((4-o(1))\sqrt{s/\log s}\bigr)$ solutions---conjecturing a subexponential upper bound $\ll \exp(s^{2/3+\varepsilon})$---and Konyagin--Soundararajan~\cite[Theorem~1]{KS07} improved the lower bound to $\exp\bigl(s^{2-\sqrt{2}-o(1)}\bigr)$.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\definecolor{newGreenEdge}{RGB}{18,96,46}
+\definecolor{starGreen}{RGB}{22,175,78}
+\definecolor{priorRedFill}{RGB}{246,210,210}
+\definecolor{priorRedEdge}{RGB}{162,48,48}
+\definecolor{newRedFill}{RGB}{188,36,36}
+\definecolor{newRedEdge}{RGB}{120,16,16}
+\definecolor{openGrayFill}{RGB}{240,242,246}
+\definecolor{openGrayEdge}{RGB}{135,142,152}
+\begin{tikzpicture}[
+    font=\footnotesize,
+    >=Stealth,
+    axislabel/.style={font=\fontsize{7.1}{8.3}\selectfont\bfseries, align=center},
+    microtext/.style={font=\fontsize{6.2}{7.2}\selectfont, align=center},
+    padtext/.style={font=\fontsize{5.9}{6.9}\selectfont, align=center},
+    barlabel/.style={font=\fontsize{6.6}{7.6}\selectfont, align=right}
+]
+
+\def\bh{0.56}
+\def\bgap{0.94}
+\def\bcap{6.08}
+\def\binfL{6.48}
+\def\binfR{7.68}
+\def\topy{4*\bgap + \bh}
+
+\node[font=\normalsize\bfseries] at (3.84, \topy + 0.60) {BEFORE (1984--2026)};
+\node[font=\normalsize\bfseries, text=newGreenEdge] at (12.56, \topy + 0.60) {AFTER (This Paper)};
+\draw[->, very thick, newGreenEdge] (6.80, \topy + 0.60) -- (9.55, \topy + 0.60)
+    node[midway, above=2pt, font=\scriptsize\bfseries] {Theorems 1.1--1.3};
+
+\node[barlabel, anchor=east] at (-0.18, 4*\bgap + \bh/2)
+    {\textbf{Elliptic good-place}\\($x = s = \#S$, arb.\ rank)};
+\node[barlabel, anchor=east] at (-0.18, 3*\bgap + \bh/2)
+    {\textbf{Unit eq.\ in $(a,b)\Gamma$}\\($x = r = \operatorname{rank}\Gamma$)};
+\node[barlabel, anchor=east] at (-0.18, 2*\bgap + \bh/2)
+    {\textbf{$S$-unit $au+bv=1$}\\($x = s = \#S$)};
+\node[barlabel, anchor=east] at (-0.18, 1*\bgap + \bh/2)
+    {\textbf{Thue over $\mathbb{Q}$ ($m=3$)}\\(prim.\ irred., $x = \omega(c)$)};
+\node[barlabel, anchor=east] at (-0.18, 0*\bgap + \bh/2)
+    {\textbf{Thue--Mahler ($m=3$)}\\(irred.\ cosets, $x = s = \#S$)};
+
+\begin{scope}[shift={(0.00, 0.00)}]
+    \fill[openGrayFill] (0, 4*\bgap) rectangle (\bcap, 4*\bgap + \bh);
+    \fill[openGrayFill] (\binfL, 4*\bgap) rectangle (\binfR, 4*\bgap + \bh);
+    \draw[openGrayEdge, dashed, thick] (0, 4*\bgap) rectangle (\bcap, 4*\bgap + \bh);
+    \draw[openGrayEdge, dashed, thick] (\binfL, 4*\bgap) rectangle (\binfR, 4*\bgap + \bh);
+    \node[microtext, text=black!80] at (\bcap/2, 4*\bgap + \bh/2)
+        {\textbf{?} Open (rank-dependent)};
+    \node[microtext, text=black!68] at ({(\binfL+\binfR)/2}, 4*\bgap + \bh/2) {\textbf{?} $\infty$};
+
+    \fill[openGrayFill] (0, 3*\bgap) rectangle (5.268, 3*\bgap + \bh);
+    \fill[priorRedFill] (5.268, 3*\bgap) rectangle (\bcap, 3*\bgap + \bh);
+    \fill[pattern={Dots[distance=3.6pt,radius=0.58pt]}, pattern color=priorRedEdge!70]
+        (5.268, 3*\bgap) rectangle (\bcap, 3*\bgap + \bh);
+    \fill[priorRedFill] (\binfL, 3*\bgap) rectangle (\binfR, 3*\bgap + \bh);
+    \fill[pattern={Dots[distance=3.6pt,radius=0.58pt]}, pattern color=priorRedEdge!70]
+        (\binfL, 3*\bgap) rectangle (\binfR, 3*\bgap + \bh);
+    \draw[openGrayEdge, dashed, thick] (0, 3*\bgap) rectangle (5.268, 3*\bgap + \bh);
+    \draw[priorRedEdge, thick] (5.268, 3*\bgap) rectangle (\bcap, 3*\bgap + \bh);
+    \draw[priorRedEdge, thick] (\binfL, 3*\bgap) rectangle (\binfR, 3*\bgap + \bh);
+    \node[padtext, text=black!80] at (2.634, 3*\bgap + \bh/2)
+        {\textbf{?} Open $[0,\; 8\log 2 \approx 5.55]$ (BS~'96, $\mathbb{C}$)};
+    \node[microtext, fill=white, fill opacity=0.82, text opacity=1, inner sep=1pt, text=priorRedEdge!95!black]
+        at ({(\binfL+\binfR)/2}, 3*\bgap + \bh/2) {Prior};
+
+    \fill[openGrayFill] (0, 2*\bgap) rectangle (3.697, 2*\bgap + \bh);
+    \fill[priorRedFill] (3.697, 2*\bgap) rectangle (\bcap, 2*\bgap + \bh);
+    \fill[pattern={Dots[distance=3.6pt,radius=0.58pt]}, pattern color=priorRedEdge!70]
+        (3.697, 2*\bgap) rectangle (\bcap, 2*\bgap + \bh);
+    \fill[priorRedFill] (\binfL, 2*\bgap) rectangle (\binfR, 2*\bgap + \bh);
+    \fill[pattern={Dots[distance=3.6pt,radius=0.58pt]}, pattern color=priorRedEdge!70]
+        (\binfL, 2*\bgap) rectangle (\binfR, 2*\bgap + \bh);
+    \draw[openGrayEdge, dashed, thick] (0, 2*\bgap) rectangle (3.697, 2*\bgap + \bh);
+    \draw[priorRedEdge, thick] (3.697, 2*\bgap) rectangle (\bcap, 2*\bgap + \bh);
+    \draw[priorRedEdge, thick] (\binfL, 2*\bgap) rectangle (\binfR, 2*\bgap + \bh);
+    \node[padtext, text=black!80] at (1.848, 2*\bgap + \bh/2)
+        {\textbf{?} Open $[0,\; 2\log 7 \approx 3.89]$};
+    \node[padtext, fill=white, fill opacity=0.84, text opacity=1, inner sep=1.2pt, text=priorRedEdge!95!black]
+        at ({(3.697+\bcap)/2}, 2*\bgap + \bh/2) {Prior (Evertse~'84)};
+    \node[microtext, fill=white, fill opacity=0.82, text opacity=1, inner sep=1pt, text=priorRedEdge!95!black]
+        at ({(\binfL+\binfR)/2}, 2*\bgap + \bh/2) {Prior};
+
+    \fill[openGrayFill] (0, 1*\bgap) rectangle (1.044, 1*\bgap + \bh);
+    \fill[priorRedFill] (1.044, 1*\bgap) rectangle (\bcap, 1*\bgap + \bh);
+    \fill[pattern={Dots[distance=3.6pt,radius=0.58pt]}, pattern color=priorRedEdge!70]
+        (1.044, 1*\bgap) rectangle (\bcap, 1*\bgap + \bh);
+    \fill[priorRedFill] (\binfL, 1*\bgap) rectangle (\binfR, 1*\bgap + \bh);
+    \fill[pattern={Dots[distance=3.6pt,radius=0.58pt]}, pattern color=priorRedEdge!70]
+        (\binfL, 1*\bgap) rectangle (\binfR, 1*\bgap + \bh);
+    \draw[openGrayEdge, dashed, thick] (0, 1*\bgap) rectangle (1.044, 1*\bgap + \bh);
+    \draw[priorRedEdge, thick] (1.044, 1*\bgap) rectangle (\bcap, 1*\bgap + \bh);
+    \draw[priorRedEdge, thick] (\binfL, 1*\bgap) rectangle (\binfR, 1*\bgap + \bh);
+    \node[padtext, text=black!80] at (0.522, 1*\bgap + \bh/2) {\textbf{?}};
+    \node[padtext, fill=white, fill opacity=0.84, text opacity=1, inner sep=1.2pt, text=priorRedEdge!95!black]
+        at ({(1.044+\bcap)/2}, 1*\bgap + \bh/2) {Prior (BS~'87: $\log 3 \approx 1.10$)};
+    \node[microtext, fill=white, fill opacity=0.82, text opacity=1, inner sep=1pt, text=priorRedEdge!95!black]
+        at ({(\binfL+\binfR)/2}, 1*\bgap + \bh/2) {Prior};
+
+    \fill[openGrayFill] (0, 0*\bgap) rectangle (\bcap, 0*\bgap + \bh);
+    \fill[priorRedFill] (\binfL, 0*\bgap) rectangle (\binfR, 0*\bgap + \bh);
+    \fill[pattern={Dots[distance=3.6pt,radius=0.58pt]}, pattern color=priorRedEdge!70]
+        (\binfL, 0*\bgap) rectangle (\binfR, 0*\bgap + \bh);
+    \draw[openGrayEdge, dashed, thick] (0, 0*\bgap) rectangle (\bcap, 0*\bgap + \bh);
+    \draw[priorRedEdge, thick] (\binfL, 0*\bgap) rectangle (\binfR, 0*\bgap + \bh);
+    \node[microtext, text=black!80] at (\bcap/2, 0*\bgap + \bh/2)
+        {\textbf{?} Open $[0,\; \approx 16.5]$ (Evertse~'97, irred.)};
+    \node[microtext, fill=white, fill opacity=0.82, text opacity=1, inner sep=1pt, text=priorRedEdge!95!black]
+        at ({(\binfL+\binfR)/2}, 0*\bgap + \bh/2) {Prior};
+
+    \draw[black!55, densely dashed] (0, -0.14) -- (0, \topy + 0.14);
+    \draw[thick] (0, -0.22) -- (\bcap, -0.22);
+    \draw[thick] (\binfL, -0.22) -- (\binfR, -0.22);
+    \node[font=\scriptsize] at ({(\bcap+\binfL)/2}, -0.22) {//};
+    \foreach \val in {0,1,2,3,4,5,6} {
+        \draw[thick] (0.95*\val, -0.22) -- (0.95*\val, -0.32)
+            node[below=1pt, font=\fontsize{6.4}{7.2}\selectfont] {\val};
+    }
+    \node[below=3pt, font=\fontsize{6.4}{7.2}\selectfont] at ({(\binfL+\binfR)/2}, -0.22) {$\ge 16.5\ /\ \infty$};
+    \node[axislabel] at (3.84, -0.86) {Exponential growth rate $\lambda$ (count $\le C e^{\lambda x}$)};
+\end{scope}
+
+\begin{scope}[shift={(8.72, 0.00)}]
+    \fill[newRedFill!85] (0, 4*\bgap) rectangle (\bcap, 4*\bgap + \bh);
+    \fill[pattern={Lines[angle=-45,distance=3.2pt,line width=0.72pt]}, pattern color=newRedEdge]
+        (0, 4*\bgap) rectangle (\bcap, 4*\bgap + \bh);
+    \fill[newRedFill!85] (\binfL, 4*\bgap) rectangle (\binfR, 4*\bgap + \bh);
+    \fill[pattern={Lines[angle=-45,distance=3.2pt,line width=0.72pt]}, pattern color=newRedEdge]
+        (\binfL, 4*\bgap) rectangle (\binfR, 4*\bgap + \bh);
+    \draw[newRedEdge, very thick] (0, 4*\bgap) rectangle (\bcap, 4*\bgap + \bh);
+    \draw[newRedEdge, very thick] (\binfL, 4*\bgap) rectangle (\binfR, 4*\bgap + \bh);
+    \node[microtext, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.8pt, rounded corners=1.2pt]
+        at (3.18, 4*\bgap + \bh/2) {\textbf{\textcolor{newRedEdge}{NEW: all $\lambda > 0$ ruled out (Thm.\ 1.1)}}};
+    \node[microtext, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.2pt, rounded corners=1pt]
+        at ({(\binfL+\binfR)/2}, 4*\bgap + \bh/2) {\textbf{\textcolor{newRedEdge}{NEW}}};
+
+    \fill[newRedFill!85] (0, 3*\bgap) rectangle (5.268, 3*\bgap + \bh);
+    \fill[pattern={Lines[angle=-45,distance=3.2pt,line width=0.72pt]}, pattern color=newRedEdge]
+        (0, 3*\bgap) rectangle (5.268, 3*\bgap + \bh);
+    \fill[priorRedFill] (5.268, 3*\bgap) rectangle (\bcap, 3*\bgap + \bh);
+    \fill[pattern={Dots[distance=3.6pt,radius=0.58pt]}, pattern color=priorRedEdge!70]
+        (5.268, 3*\bgap) rectangle (\bcap, 3*\bgap + \bh);
+    \fill[priorRedFill] (\binfL, 3*\bgap) rectangle (\binfR, 3*\bgap + \bh);
+    \fill[pattern={Dots[distance=3.6pt,radius=0.58pt]}, pattern color=priorRedEdge!70]
+        (\binfL, 3*\bgap) rectangle (\binfR, 3*\bgap + \bh);
+    \draw[newRedEdge, very thick] (0, 3*\bgap) rectangle (5.268, 3*\bgap + \bh);
+    \draw[priorRedEdge, thick] (5.268, 3*\bgap) rectangle (\bcap, 3*\bgap + \bh);
+    \draw[priorRedEdge, thick] (\binfL, 3*\bgap) rectangle (\binfR, 3*\bgap + \bh);
+    \node[microtext, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.6pt, rounded corners=1.2pt]
+        at (2.78, 3*\bgap + \bh/2) {\textbf{\textcolor{newRedEdge}{NEW $(0,\, 5.55]$ (Thm.\ 1.2(1))}}};
+    \node[microtext, fill=white, fill opacity=0.82, text opacity=1, inner sep=1pt, text=priorRedEdge!95!black]
+        at ({(\binfL+\binfR)/2}, 3*\bgap + \bh/2) {Prior};
+
+    \fill[newRedFill!85] (0, 2*\bgap) rectangle (3.697, 2*\bgap + \bh);
+    \fill[pattern={Lines[angle=-45,distance=3.2pt,line width=0.72pt]}, pattern color=newRedEdge]
+        (0, 2*\bgap) rectangle (3.697, 2*\bgap + \bh);
+    \fill[priorRedFill] (3.697, 2*\bgap) rectangle (\bcap, 2*\bgap + \bh);
+    \fill[pattern={Dots[distance=3.6pt,radius=0.58pt]}, pattern color=priorRedEdge!70]
+        (3.697, 2*\bgap) rectangle (\bcap, 2*\bgap + \bh);
+    \fill[priorRedFill] (\binfL, 2*\bgap) rectangle (\binfR, 2*\bgap + \bh);
+    \fill[pattern={Dots[distance=3.6pt,radius=0.58pt]}, pattern color=priorRedEdge!70]
+        (\binfL, 2*\bgap) rectangle (\binfR, 2*\bgap + \bh);
+    \draw[newRedEdge, very thick] (0, 2*\bgap) rectangle (3.697, 2*\bgap + \bh);
+    \draw[priorRedEdge, thick] (3.697, 2*\bgap) rectangle (\bcap, 2*\bgap + \bh);
+    \draw[priorRedEdge, thick] (\binfL, 2*\bgap) rectangle (\binfR, 2*\bgap + \bh);
+    \node[microtext, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.6pt, rounded corners=1.2pt]
+        at (1.98, 2*\bgap + \bh/2) {\textbf{\textcolor{newRedEdge}{NEW (Thm.\ 1.2(2))}}};
+    \node[microtext, fill=white, fill opacity=0.84, text opacity=1, inner sep=1.2pt, text=priorRedEdge!95!black]
+        at ({(3.697+\bcap)/2}, 2*\bgap + \bh/2) {Prior intact};
+    \node[microtext, fill=white, fill opacity=0.82, text opacity=1, inner sep=1pt, text=priorRedEdge!95!black]
+        at ({(\binfL+\binfR)/2}, 2*\bgap + \bh/2) {Prior};
+
+    \fill[newRedFill!85] (0, 1*\bgap) rectangle (1.044, 1*\bgap + \bh);
+    \fill[pattern={Lines[angle=-45,distance=3.2pt,line width=0.72pt]}, pattern color=newRedEdge]
+        (0, 1*\bgap) rectangle (1.044, 1*\bgap + \bh);
+    \fill[priorRedFill] (1.044, 1*\bgap) rectangle (\bcap, 1*\bgap + \bh);
+    \fill[pattern={Dots[distance=3.6pt,radius=0.58pt]}, pattern color=priorRedEdge!70]
+        (1.044, 1*\bgap) rectangle (\bcap, 1*\bgap + \bh);
+    \fill[priorRedFill] (\binfL, 1*\bgap) rectangle (\binfR, 1*\bgap + \bh);
+    \fill[pattern={Dots[distance=3.6pt,radius=0.58pt]}, pattern color=priorRedEdge!70]
+        (\binfL, 1*\bgap) rectangle (\binfR, 1*\bgap + \bh);
+    \draw[newRedEdge, very thick] (0, 1*\bgap) rectangle (1.044, 1*\bgap + \bh);
+    \draw[priorRedEdge, thick] (1.044, 1*\bgap) rectangle (\bcap, 1*\bgap + \bh);
+    \draw[priorRedEdge, thick] (\binfL, 1*\bgap) rectangle (\binfR, 1*\bgap + \bh);
+    \node[font=\fontsize{5.9}{6.8}\selectfont\bfseries, text=newRedEdge, anchor=west]
+        at (1.28, 1*\bgap + \bh + 0.19) {NEW $(0,\, 1.10]$ (Thm.\ 1.3(2))};
+    \draw[->, line width=0.65pt, newRedEdge] (1.24, 1*\bgap + \bh + 0.19) -- (0.62, 1*\bgap + \bh - 0.06);
+    \node[microtext, fill=white, fill opacity=0.84, text opacity=1, inner sep=1.4pt, text=priorRedEdge!95!black]
+        at ({(1.044+\bcap)/2}, 1*\bgap + \bh/2) {Prior intact};
+    \node[microtext, fill=white, fill opacity=0.82, text opacity=1, inner sep=1pt, text=priorRedEdge!95!black]
+        at ({(\binfL+\binfR)/2}, 1*\bgap + \bh/2) {Prior};
+
+    \fill[newRedFill!85] (0, 0*\bgap) rectangle (\bcap, 0*\bgap + \bh);
+    \fill[pattern={Lines[angle=-45,distance=3.2pt,line width=0.72pt]}, pattern color=newRedEdge]
+        (0, 0*\bgap) rectangle (\bcap, 0*\bgap + \bh);
+    \fill[priorRedFill] (\binfL, 0*\bgap) rectangle (\binfR, 0*\bgap + \bh);
+    \fill[pattern={Dots[distance=3.6pt,radius=0.58pt]}, pattern color=priorRedEdge!70]
+        (\binfL, 0*\bgap) rectangle (\binfR, 0*\bgap + \bh);
+    \draw[newRedEdge, very thick] (0, 0*\bgap) rectangle (\bcap, 0*\bgap + \bh);
+    \draw[priorRedEdge, thick] (\binfL, 0*\bgap) rectangle (\binfR, 0*\bgap + \bh);
+    \node[microtext, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.8pt, rounded corners=1.2pt]
+        at (3.18, 0*\bgap + \bh/2) {\textbf{\textcolor{newRedEdge}{NEW $(0,\, 16.5]$ (Thm.\ 1.3(1))}}};
+    \node[microtext, fill=white, fill opacity=0.82, text opacity=1, inner sep=1pt, text=priorRedEdge!95!black]
+        at ({(\binfL+\binfR)/2}, 0*\bgap + \bh/2) {Prior};
+
+    \draw[newGreenEdge, thick] (0, -0.16) -- (0, \topy + 0.16);
+    \foreach \i in {0,1,2,3,4} {
+        \node[star, star points=5, star point ratio=2.25, fill=white, draw=white,
+              line width=0.9pt, inner sep=2.0pt]
+            at (0, \i*\bgap + \bh/2) {};
+        \node[star, star points=5, star point ratio=2.25, fill=starGreen,
+              draw=newGreenEdge, line width=0.65pt, inner sep=1.65pt]
+            at (0, \i*\bgap + \bh/2) {};
+    }
+
+    \draw[thick] (0, -0.22) -- (\bcap, -0.22);
+    \draw[thick] (\binfL, -0.22) -- (\binfR, -0.22);
+    \node[font=\scriptsize] at ({(\bcap+\binfL)/2}, -0.22) {//};
+    \foreach \val in {0,1,2,3,4,5,6} {
+        \draw[thick] (0.95*\val, -0.22) -- (0.95*\val, -0.32)
+            node[below=1pt, font=\fontsize{6.4}{7.2}\selectfont] {\val};
+    }
+    \node[below=3pt, font=\fontsize{6.4}{7.2}\selectfont] at ({(\binfL+\binfR)/2}, -0.22) {$\ge 16.5\ /\ \infty$};
+    \node[axislabel, text=newGreenEdge] at (3.84, -0.86)
+        {Exponential growth rate $\lambda$ (exact limit $\lambda = 0$ proved)};
+\end{scope}
+
+\begin{scope}[shift={(0.90, -1.52)}]
+    \fill[priorRedFill] (0.00, 0) rectangle (0.42, 0.25);
+    \fill[pattern={Dots[distance=3.6pt,radius=0.58pt]}, pattern color=priorRedEdge!70]
+        (0.00, 0) rectangle (0.42, 0.25);
+    \draw[priorRedEdge, thick] (0.00, 0) rectangle (0.42, 0.25);
+    \node[anchor=west, font=\scriptsize] at (0.52, 0.125) {Prior ruled out};
+
+    \fill[newRedFill!85] (3.40, 0) rectangle (3.82, 0.25);
+    \fill[pattern={Lines[angle=-45,distance=3pt,line width=0.7pt]}, pattern color=newRedEdge]
+        (3.40, 0) rectangle (3.82, 0.25);
+    \draw[newRedEdge, very thick] (3.40, 0) rectangle (3.82, 0.25);
+    \node[anchor=west, font=\scriptsize\bfseries, text=newRedEdge] at (3.92, 0.125) {NEW ruled out (Thms.\ 1.1--1.3)};
+
+    \fill[openGrayFill] (9.15, 0) rectangle (9.57, 0.25);
+    \draw[openGrayEdge, dashed, thick] (9.15, 0) rectangle (9.57, 0.25);
+    \node[anchor=west, font=\scriptsize] at (9.67, 0.125) {Open (?)};
+
+    \node[star, star points=5, star point ratio=2.25, fill=white, draw=white,
+          line width=0.9pt, inner sep=2.0pt] at (11.75, 0.125) {};
+    \node[star, star points=5, star point ratio=2.25, fill=starGreen,
+          draw=newGreenEdge, line width=0.65pt, inner sep=1.65pt] at (11.75, 0.125) {};
+    \node[anchor=west, font=\scriptsize\bfseries, text=newGreenEdge] at (11.98, 0.125) {Exact limit $\lambda = 0$};
+\end{scope}
+
+\end{tikzpicture}
+}
+\caption{Before-and-after asymptotic exponential growth rate $\lambda := \limsup_{x\to\infty}(\log N_d(x))/x$ over varying fields $[K:\Q] \le d$ ($N_d(x)$ = worst-case count at complexity $x$). Prior upper walls: Beukers--Schlickewei~\cite{BS96} ($2^{8r+8}$, over $\C$), Evertse~\cite{Eve84,Eve97} ($3\cdot 7^{d+2s_{\mathrm{all}}}$ for $S$-units; $(5\cdot 10^6 m)^{s_{\mathrm{all}}}$ unit cosets for irreducible Thue--Mahler forms in~\cite{Eve97}, $\approx 16.52$ at $m=3$; broader forms in~\cite{Eve84}), and Bombieri--Schmidt~\cite{BS87} ($\log 3 \approx 1.10$ for primitive irreducible cubics over $\Q$; divisor refinements in~\cite{Ste91}), with no rank-free elliptic bound. Assuming~\cite[Theorem~A]{OAI26}, Theorems~\ref{thm:elliptic}--\ref{thm:thue-mahler} pin $\lambda = 0$ (green stars) across all five rows (and clear reducible, imprimitive, and number-field cubics); lower bounds~\cite{EST88,KS07} leave open the $S$-unit exponent in $[2-\sqrt{2}, 1]$ (Conjecture~\ref{conj:stretched-sunit}), while elliptic growth in $s$ remains open (Open Question~\ref{oq:elliptic-growth}).}
+\label{fig:growth-ba}
+\end{figure}
+
+\begin{table}[t!]
+\centering
+\vspace{-4pt}
+\caption{Comparison of the best prior counting bounds with Theorems~\ref{thm:elliptic}--\ref{thm:thue-mahler}.}
+\label{tab:comparison}
+\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.47\textwidth} >{\raggedright\arraybackslash}p{0.47\textwidth}@{}}
+\toprule
+\textbf{Best result before this paper} & \textbf{New result (this paper, assuming \mbox{\cite[Thm.~A]{OAI26}})} \\
+\midrule
+\textbf{Elliptic integral points:} Exponential in $\rank E(K) + |S|$ for minimal $S$-integral points (\cite{Sil87} with non-integral-$j$ places; \cite{HS88} assuming Szpiro; \cite{Amo26a,Amo26b}); Abramovich~\cite{Abr97} and Pacelli~\cite{Pac99} (assuming Lang--Vojta, fixed rational primes below $S$) gave \emph{ineffective} rank-free bounds only for \emph{stably} integral points (failing at additive primes and twists); Buzzard~\cite{Buz10} and uniform bounds for Mordell's equation open. &
+\textbf{Theorem~\ref{thm:elliptic}, Corollaries~\ref{cor:buzzard}--\ref{cor:twists}:} Effective rank-free bound $C_{\mathrm{eff}}^{\mathrm{ell}}(d,\varepsilon)\exp(\varepsilon s)$ on $\#\mathcal{I}(E/K, S)$ (good-place $S$-integral points) for all $[K:\Q] \le d$, arbitrary rank, additive reduction, and twists; absolute bound $B_{\mathrm{eff}}(d)$ at $s = 0$ settling Buzzard~\cite{Buz10}, and $8\,C_{\mathrm{eff}}^{\mathrm{ell}}(1,1)$ for Mordell's equation $y^2 = x^3 + k$ over $\Z$ (nonzero $k \in \Z$, $\ord_p(k) \notin 6\Z_{\ge 1}$ for all $p \ge 5$). \\
+\addlinespace[3pt]
+\textbf{Two-variable unit \& $S$-unit equations:} Exponential upper bounds $3\cdot 7^{d+2s_{\mathrm{all}}}$~\cite{Eve84} and $2^{8r+8}$ over $\C$~\cite{BS96}; lower bounds $\exp\bigl((4-o(1))\sqrt{s/\log s}\bigr)$~\cite{EST88} and $\exp\bigl(s^{2-\sqrt{2}-o(1)}\bigr)$~\cite{KS07}. &
+\textbf{Theorem~\ref{thm:unit}(1)--(2), Remark~\ref{rem:Q-support}:} Effective subexponential bounds $C_{\mathrm{eff}}^{\mathrm{unit}}(d,\varepsilon)\exp(\varepsilon r)$ and $C_{\mathrm{eff}}^{S\text{-}\mathrm{unit}}(d,\varepsilon)\exp(\varepsilon s)$ for every $\varepsilon > 0$ over all varying fields $[K:\Q] \le d$, breaking the exponential barriers of~\cite{Eve84,BS96} in $r$ and $s$. \\
+\addlinespace[3pt]
+\textbf{Thue--Mahler \& Thue equations:} Exponential bounds in $s_{\mathrm{all}}$ for general forms with $\ge 3$ distinct roots over $K$~\cite{Eve84} and $(5\cdot 10^6 m)^{s_{\mathrm{all}}}$ $\OKS^\times$-classes for irreducible forms~\cite{Eve97}; $c_1 m^{1+\omega(c)}$~\cite{BS87} (divisor refinements in~\cite{Ste91}) for primitive solutions of irreducible Thue equations over $\Q$. &
+\textbf{Theorem~\ref{thm:thue-mahler}(1)--(2):} Effective subexponential bounds $C_{\mathrm{eff}}^{\mathrm{TM}}(d,m,\varepsilon)\exp(\varepsilon s)$ (on $\OKS^\times$-equivalence classes) and $m\,C_{\mathrm{eff}}^{\mathrm{TM}}(d,m,\varepsilon)\exp(\varepsilon\omega_K(c))$ (on all primitive or imprimitive integral solutions), uniformly for forms with $\ge 3$ distinct roots and arbitrary class groups. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In this paper we show that both barriers yield to a \emph{single} combinatorial mechanism---rank-based contact compression (Lemma~\ref{lem:compression}) paired with exact Segre height-presentation cancellation (Lemmas~\ref{lem:segre-add}--\ref{lem:segre-cancel})---building on the effective truncated Vojta inequality of OpenAI~\cite[Theorem~A]{OAI26}. For each equation family above, writing $N_d(x)$ for the supremum of the solution count over all varying number fields $[K:\Q] \le d$ and all instances of complexity parameter $x$ (namely $s = \#S$ for elliptic good-place $S$-integral points, $S$-unit, and fixed-degree Thue--Mahler equations, noting $s_{\mathrm{all}} = s + O(d)$ shares the same asymptotic rate; $r = \rank \Gamma$ for unit equations; and $\omega_K(c)$ for fixed-degree Thue equations), our theorems show that the asymptotic exponential growth rate $\lambda := \limsup_{x\to\infty} (\log N_d(x))/x$ equals~$0$. Figures~\ref{fig:elliptic-ba}--\ref{fig:growth-ba} and Table~\ref{tab:comparison} summarize the shift achieved by Theorems~\ref{thm:elliptic}--\ref{thm:thue-mahler} against the best earlier bounds.
+
+\subsection{Main results}
+
+All three main theorems below build on~\cite[Theorem~A]{OAI26} (restated as Premise~$\VA$ in Section~\ref{sec:prelim}). To state our elliptic curve theorem without class-group ambiguity over general number fields, let $M_K^0$ denote the set of finite places of a number field $K$ and let $\Bad(E) \subset M_K^0$ be the set of places of bad reduction of an elliptic curve $E/K$. For any finite set $S \subset M_K^0$, define the canonical set of \emph{good-place $S$-integral points}
+\begin{equation}\label{eq:I-def}
+  \mathcal{I}(E/K, S) \;:=\; \bigl\{\, P \in E(K) \setminus \{O_E\} \;:\; P \bmod v \neq O_E \bmod v \text{ for all } v \in M_K^0 \setminus (S \cup \Bad(E)) \,\bigr\},
+\end{equation}
+where reduction at each good place $v$ is taken on the smooth N\'eron (equivalently, locally minimal Weierstrass) model over $\mathcal{O}_{K,v}$. Let $E(\OKS)^{\min} \subseteq E(K) \setminus \{O_E\}$ denote the set of points integral on a locally minimal Weierstrass model at every $v \in M_K^0 \setminus S$ (when the class number $h_K = 1$, this is the ordinary set of $\OKS$-integral points on a global minimal Weierstrass model). Always $E(\OKS)^{\min} \subseteq \mathcal{I}(E/K, S)$, and the inclusion can be strict even over $\Q$ with $S = \emptyset$ (Remark~\ref{rem:strict-inclusion}); bounding $\#\mathcal{I}(E/K, S)$ imposes no integrality condition whatsoever at any prime of bad reduction.
+
+\begin{theorem}[Rank-free effective uniform boundedness for minimal elliptic integral points]\label{thm:elliptic}
+Assuming Premise~$\VA$ (\cite[Theorem~A]{OAI26}), for every integer $d \ge 1$ and every real $\varepsilon > 0$, there exist constants $C_{\mathrm{eff}}^{\mathrm{ell}}(d, \varepsilon) \ge 1$ and $B_{\mathrm{eff}}(d) \ge 1$, effectively computable for every rational $\varepsilon > 0$, such that for every number field $K$ with $[K:\Q] \le d$, every elliptic curve $E/K$, and every finite set $S \subset M_K^0$ of $s := \#S$ finite places,
+\begin{equation}\label{eq:main-ell}
+\begin{aligned}
+  \#E(\OKS)^{\min} &\;\le\; \#\mathcal{I}(E/K, S) \;\le\; C_{\mathrm{eff}}^{\mathrm{ell}}(d, \varepsilon)\,\exp(\varepsilon s), \\
+  \#E(\OK)^{\min} &\;\le\; \#\mathcal{I}(E/K, \emptyset) \;\le\; B_{\mathrm{eff}}(d).
+\end{aligned}
+\end{equation}
+Both constants depend solely on $(d, \varepsilon)$ (respectively $d$) and are completely independent of $K$, $E$, $\rank E(K)$, the bad-reduction locus $\Bad(E)$ (including arbitrary additive reduction and arbitrary twists), and $S$.
+\end{theorem}
+
+Specializing Theorem~\ref{thm:elliptic} resolves Buzzard's question~\cite{Buz10} and uniformly bounds Mordell's equation and all twist families (Corollaries~\ref{cor:buzzard}--\ref{cor:twists}):
+\begin{itemize}
+\item Taking $d = 1$ and $S = \emptyset$ gives an effectively computable absolute bound $B_{\mathrm{eff}}(1)$ on the number of integral points on every global minimal Weierstrass elliptic curve over $\Q$, answering Buzzard's question~\cite{Buz10} in the negative.
+\item For Mordell's equation $y^2 = x^3 + k$ over $\Z$, every prime $p \ge 5$ with $\ord_p(k) > 0$ and $6 \nmid \ord_p(k)$ (i.e.\ $\ord_p(k) \notin 6\Z_{\ge 1}$ whenever $p \mid k$, for instance $\ord_p(k) = 7$) produces additive bad reduction and is absorbed at zero cost; thus (applying Theorem~\ref{thm:elliptic} with $S = \{2,3\}$ and $e^2 < 8$) we obtain $\#\{(x,y) \in \Z^2 : y^2 = x^3 + k\} \le 8\,C_{\mathrm{eff}}^{\mathrm{ell}}(1,1)$ uniformly over all nonzero $k \in \Z$ having $\ord_p(k) \notin 6\Z_{\ge 1}$ for all $p \ge 5$ (in particular, all $k$ sixth-power-free outside $\{2,3\}$).
+\item Across every quadratic, cubic, quartic, or sextic twist family of an elliptic curve $E_0/K$, all twist-induced additive primes lie in $\Bad(E)$ and incur zero penalty in~\eqref{eq:main-ell}.
+\end{itemize}
+
+Applying the exact same contact-compression engine to $(\PP^1_{\Z})^n$ breaks the exponential barriers of~\cite{Eve84,BS87,BS96,Eve97} for two-variable unit, $S$-unit, Thue--Mahler, and Thue equations over varying number fields of bounded degree.
+
+\begin{theorem}[Effective subexponential counts for two-variable unit and $S$-unit equations]\label{thm:unit}
+Assuming Premise~$\VA$ (\cite[Theorem~A]{OAI26}), for every integer $d \ge 1$ and every real $\varepsilon > 0$, there exist constants $C_{\mathrm{eff}}^{\mathrm{unit}}(d, \varepsilon), C_{\mathrm{eff}}^{S\text{-}\mathrm{unit}}(d, \varepsilon) > 0$, effectively computable for rational $\varepsilon > 0$, such that for every number field $K$ with $[K:\Q] \le d$:
+\begin{enumerate}
+\item for every multiplicative subgroup $\Gamma \subset (K^\times)^2$ of rational rank $\dim_{\Q}(\Gamma \otimes_{\Z} \Q) \le r$ ($r \ge 0$) and every coset $(a,b)\Gamma \subset (K^\times)^2$ ($a,b \in K^\times$),
+\begin{equation}\label{eq:main-unit}
+  \#\bigl\{(x, y) \in (a,b)\Gamma : x + y = 1\bigr\} \;\le\; C_{\mathrm{eff}}^{\mathrm{unit}}(d, \varepsilon)\,\exp(\varepsilon r);
+\end{equation}
+\item for every finite set $S \subset M_K^0$ of $s := \#S$ finite places and all $a,b \in K^\times$,
+\begin{equation}\label{eq:main-sunit}
+  \#\bigl\{(u, v) \in (\OKS^\times)^2 : au + bv = 1\bigr\} \;\le\; C_{\mathrm{eff}}^{S\text{-}\mathrm{unit}}(d, \varepsilon)\,\exp(\varepsilon s).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Pairing Theorem~\ref{thm:unit} with Gauss's Lemma valuation locking and base-point normalization (which bypasses the ideal class group of $\OKS$) yields effective subexponential counts for Thue--Mahler and Thue equations. For a nonzero binary form $F(X,Y) = \sum_{j=0}^m c_j X^{m-j} Y^j \in K[X,Y]$, define its scale-invariant local defect at $v \in M_K^0$ (with $\ord_v(0) = +\infty$) by
+\[
+  \Delta_v\bigl(F; [x:y]\bigr) \;:=\; \ord_v\bigl(F(x,y)\bigr) - \min_{0 \le j \le m} \ord_v(c_j) - m \min\bigl(\ord_v(x), \ord_v(y)\bigr)
+\]
+and set $\mathcal{S}_{\mathrm{TM}}(F; K, S) := \{[x:y] \in \PP^1(K) : \Delta_v(F; [x:y]) = 0 \text{ for all } v \in M_K^0 \setminus S\}$.
+
+\begin{theorem}[Effective subexponential counts for Thue--Mahler and Thue equations]\label{thm:thue-mahler}
+Assuming Premise~$\VA$ (\cite[Theorem~A]{OAI26}), for all integers $d \ge 1$, $m \ge 3$ and every real $\varepsilon > 0$, there exists a constant $C_{\mathrm{eff}}^{\mathrm{TM}}(d, m, \varepsilon) > 0$, effectively computable for rational $\varepsilon > 0$, such that for every number field $K$ with $[K:\Q] \le d$, every finite set $S \subset M_K^0$ of $s := \#S$ finite places, and every nonzero binary form $F \in K[X,Y]$ of degree $m$ having at least three pairwise distinct roots in $\PP^1(\overline{\Q})$ (allowing repeated roots and reducible forms):
+\begin{enumerate}
+\item $\#\mathcal{S}_{\mathrm{TM}}(F; K, S) \le C_{\mathrm{eff}}^{\mathrm{TM}}(d, m, \varepsilon)\,\exp(\varepsilon s)$, and whenever $F \in \OKS[X,Y]$, the number of $\OKS^\times$-equivalence classes of solutions $(x,y) \in \OKS^2$ to $F(x,y) \in \OKS^\times$ satisfies the same bound;
+\item whenever $F \in \OK[X,Y]$ and $c \in \OK \setminus \{0\}$ has $\omega_K(c)$ distinct prime ideal divisors in $\OK$, the total number of (primitive or imprimitive) integral solutions satisfies
+\begin{equation}\label{eq:main-thue}
+  \#\bigl\{(x, y) \in \OK^2 : F(x, y) = c\bigr\} \;\le\; m\,C_{\mathrm{eff}}^{\mathrm{TM}}(d, m, \varepsilon)\,\exp\bigl(\varepsilon\,\omega_K(c)\bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Architecture of the proof and scope note}
+
+Three ingredients convert the level-$1$ truncated Vojta inequality~\cite[Theorem~A]{OAI26} into all three theorems without invoking any ineffective result (in particular bypassing~\cite[Theorems~B and~C]{OAI26}):
+\begin{enumerate}
+\item \emph{Rank-based contact compression (Lemma~\ref{lem:compression}).} Because the level-$1$ truncated counting function charges each bad place at most once even at high-multiplicity crossings, iteratively deleting rare contacts shrinks the linear span of the surviving contact vectors until a height-quantile cut isolates a dense subset whose \emph{entire union} of contacts costs at most a fixed multiple of its minimum height---completely independent of the product dimension.
+\item \emph{Hesse-pencil unramified descent (Section~\ref{sec:hesse-descent}).} Embedding $E/K$ over an extension of degree at most $72$ onto a smooth fiber of the Hesse pencil and removing the at most $11$ nonzero points of $E[2] \cup E[3]$ forces the coordinate field of each individual point to recover the twist field. Charging cusp contacts and discriminant primes once via a Hadamard bound (Lemma~\ref{lem:hadamard}) forces every remaining contact prime to be a prime of \emph{good} reduction of $E$ (Lemma~\ref{lem:prime-descent}), absorbing arbitrary additive bad reduction and twists at zero cost.
+\item \emph{Strong log resolution, exact Segre cancellation, and dimension-free B\'ezout slicing (Sections~\ref{sec:prelim}, \ref{sec:logres}, \ref{sec:elliptic-proof}, \ref{sec:unit-thue}).} Adopting the Hesse-pencil fiber-power geometry of Abramovich~\cite[\S\S1--2]{Abr97} and upgrading it to an explicit quantitative setting, we construct an algorithmic strong projective log resolution of the $n$-fold Hesse fiber product, give a direct Poincar\'e-residue proof of effective logarithmic discrepancy (Lemma~\ref{lem:logres}), and certify explicit bigness of a weighted log canonical difference by Riemann--Roch on the Hesse surface (Lemma~\ref{lem:bigness}). Exact height-presentation cancellation (Lemmas~\ref{lem:segre-add}--\ref{lem:segre-cancel}) converts Premise~$\VA$ directly into an explicit coordinate-height inequality. Choosing $n$ sufficiently large drives every large-height $n$-tuple into a computable proper exceptional locus, which splits into generic fibers bounded by multihomogeneous B\'ezout slicing (Lemma~\ref{lem:bezout-grid}) and finitely many computable exceptional fibers closed directly (Proposition~\ref{prop:fixed-fiber}). On $(\PP^1_{\Z})^n$ with boundary $[0]+[1]+[\infty]$, neither resolution of singularities nor excluded primes are needed, giving Theorems~\ref{thm:unit} and~\ref{thm:thue-mahler} directly.
+\end{enumerate}
+
+\emph{Scope note.} All three main theorems rely on a single external input,~\cite[Theorem~A]{OAI26}, restated in full as Premise~$\VA$ in Section~\ref{sec:prelim};~\cite{OAI26} is a recently posted, unrefereed preprint (exact commit recorded in the bibliography), and we take its Theorem~A as a black-box input without verifying its proof. Theorem~\ref{thm:elliptic} makes no claim toward bounding $\rank E(K)$, and Theorem~\ref{thm:unit} requires bounded degree $[K:\Q] \le d$ rather than uniformity over $\C$.
+
+\section{Preliminaries, Exact Height Cancellation, and Contact Compression}\label{sec:prelim}
+
+\subsection{Normalized heights, discriminants, and truncated counting}
+
+We follow the absolute logarithmic Weil height conventions of~\cite[Part~B, \S B.2]{HS00} and~\cite[\S\S1.1, 2.4]{OAI26}. For a number field $F$ of degree $d_F := [F:\Q]$, let $M_F = M_F^\infty \sqcup M_F^0$ be its places, normalized so that $|x|_v = |\sigma_v(x)|_{\C}$ with $n_v = [F_v:\R] \in \{1,2\}$ for $v \in M_F^\infty$, and $|x|_v = (\#\kappa(v))^{-\ord_v(x)}$ with $n_v = 1$ for $v \in M_F^0$, where $\kappa(v)$ is the residue field at $v$. For $P = [x_0 : \dots : x_k] \in \PP^k(F)$, the $\ell_\infty$ absolute logarithmic Weil height is
+\[
+  h_{\PP^k}(P) \;:=\; \frac{1}{d_F}\sum_{v \in M_F} n_v \log \max_{0 \le i \le k} |x_i|_v,
+\]
+and for $\alpha \in F$ we write $h(\alpha) := h_{\PP^1}([1:\alpha])$. We define the absolute logarithmic root discriminant and normalized place weight of any finite set $B \subseteq M_F^0$ by
+\begin{equation}\label{eq:dF-wF}
+  d(F) \;:=\; \frac{\log |\Disc(F/\Q)|}{d_F},
+  \qquad
+  w_F(B) \;:=\; \frac{1}{d_F}\sum_{v \in B} \log \#\kappa(v).
+\end{equation}
+For a point in a product of projective spaces, its \emph{coordinate field} is the field generated over $\Q$ by the affine coordinate ratios of all factors.
+
+Let $X$ be a proper integral variety over a number field $K_0$, let $D \subset X$ be a reduced closed subset, and let $S_0 \subset M_{K_0}$ be a finite set of places containing $M_{K_0}^\infty$. Given a proper model $(\mathcal{X}, \mathcal{D})$ of $(X, D)$ over $\mathcal{O}_{K_0, S_0}$, every $x \in (X \setminus D)(\overline{K_0})$ with residue field $F = K_0(x)$ has a unique reduction $x \bmod v \in \mathcal{X}(\kappa(v))$ at each $v \in M_F^0$ not lying over $S_0$. Its absolute level-$1$ truncated counting function is
+\[
+  N_{S_0}^{(1)}(D, x) \;:=\; \frac{1}{[F:\Q]} \sum_{\substack{v \in M_F^0,\, v \nmid S_0 \\ x \bmod v \in \mathcal{D}}} \log \#\kappa(v).
+\]
+Each nonexcluded place $v$ contributes at most once even at high-multiplicity crossings of $\mathcal{D}$, and both $d(F)$ and $N_{S_0}^{(1)}(D, x)$ are normalized over $\Q$.
+
+A \emph{global generating presentation} of a globally generated line bundle $M$ on a projective integral variety $X/K_0$ is a finite tuple $\mathcal{S}_M = (s_0, \dots, s_a)$ of global sections in $H^0(X, M)$ without common zeros, inducing $\varphi_{\mathcal{S}_M} : X \to \PP^a$ and $h_{\mathcal{S}_M}(x) := h_{\PP^a}(\varphi_{\mathcal{S}_M}(x))$. A \emph{difference presentation} of $L \cong M \otimes N^{-1}$ is a pair $(\mathcal{S}_M, \mathcal{S}_N)$ of global generating presentations with associated height $h_{L; (\mathcal{S}_M, \mathcal{S}_N)}(x) := h_{\mathcal{S}_M}(x) - h_{\mathcal{S}_N}(x)$. Throughout, whenever an integer majorant for $e^t$ ($t \ge 0$) is needed to avoid rounding transcendental reals, we use the elementary bound $e^t \le 3^{\lceil t \rceil}$.
+
+\subsection{The truncated Vojta input \texorpdfstring{$\VA$}{(V\_A)}}\label{subsec:VA}
+
+We restate the projective specialization of~\cite[Theorem~A, p.~2, eq.~(1.1)]{OAI26} (writing $d'$ for the degree bound denoted $r$ in~\cite{OAI26}, so that $r$ remains reserved for multiplicative rank):
+
+\medskip\noindent
+\textbf{Premise $\VA$ (Effective Truncated Vojta Inequality, \cite[Theorem~A]{OAI26}).}
+\emph{Let $X$ be a smooth, projective, integral variety over a number field $K_0$, let $D \subset X$ be a reduced divisor with geometric normal crossings (possibly empty), and let $A$ be a big line bundle on $X$. Fix a finite set of places $S_0 \subset M_{K_0}$ containing $M_{K_0}^\infty$, a proper model $(\mathcal{X}, \mathcal{D})$ over $\mathcal{O}_{K_0, S_0}$ (or homogeneous equations cutting out the support of $D$ in a fixed projective embedding), and difference presentations of $K_X + D$ and $A$ by globally generated line bundles with generating sections. Given these finite data, an integer $d' \ge 1$, and a rational number $\eta > 0$, one can effectively compute a proper closed $K_0$-subset $Z \subsetneq X$ containing $D$ and a positive integer $C$ such that}
+\begin{equation}\label{eq:VA}
+  h_{K_X + D}(x) \;\le\; d(F) \;+\; N_{S_0}^{(1)}(D, x) \;+\; \eta\, h_A(x) \;+\; C
+\end{equation}
+\emph{for every $x \in (X \setminus Z)(\overline{K_0})$ with $F = K_0(x)$ and $[F : K_0] \le d'$.}
+
+\begin{remark}[Archimedean height norms]\label{rem:arch-norms}
+Both $\ell_\infty$ Weil heights and Euclidean $\ell_2$ archimedean heights are identically multiplicative under ordered Segre products, so Lemmas~\ref{lem:segre-add} and~\ref{lem:segre-cancel} below hold with zero error under either convention. Comparing $\ell_\infty$ against $\ell_2$ heights in the final coordinate inequality incurs at most an explicit computable additive error $\frac{1}{2}\log(\#\text{sections})$, absorbed harmlessly into the computable integer $C$.
+\end{remark}
+
+\subsection{Exact Segre height-presentation cancellation}
+
+\begin{lemma}[Exact Segre additivity]\label{lem:segre-add}
+Let $M_1, M_2$ be globally generated line bundles on a projective variety $X/K_0$ with global generating presentations $\mathcal{S}_1 = (s_0, \dots, s_a)$ and $\mathcal{S}_2 = (t_0, \dots, t_b)$. Let $\mathcal{S}_1 \otimes \mathcal{S}_2 := (s_i \otimes t_j)_{0 \le i \le a,\, 0 \le j \le b}$ be the Segre presentation of $M_1 \otimes M_2$. Then for every $x \in X(\overline{K_0})$,
+\[
+  h_{\mathcal{S}_1 \otimes \mathcal{S}_2}(x) \;=\; h_{\mathcal{S}_1}(x) + h_{\mathcal{S}_2}(x).
+\]
+In particular, for every integer $k \ge 1$, the $k$-fold Segre power satisfies $h_{\mathcal{S}_1^{\otimes k}}(x) = k\, h_{\mathcal{S}_1}(x)$.
+\end{lemma}
+
+\begin{proof}
+Let $F = K_0(x)$ and trivialize the fibers of $M_1, M_2$ at $x$. At every place $v \in M_F$,
+\[
+  \max_{\substack{0 \le i \le a \\ 0 \le j \le b}} |s_i(x) t_j(x)|_v \;=\; \Bigl(\max_{0 \le i \le a} |s_i(x)|_v\Bigr)\Bigl(\max_{0 \le j \le b} |t_j(x)|_v\Bigr).
+\]
+Taking logarithms, multiplying by $n_v / d_F$, and summing over $v \in M_F$ yields the claim; the $k$-fold identity follows by induction on $k$.
+\end{proof}
+
+\begin{lemma}[Exact height-presentation cancellation]\label{lem:segre-cancel}
+Let $(X, D)$ be a smooth projective integral pair over $K_0$ with reduced geometric normal-crossings divisor $D$, and set $L := K_X + D$. Suppose $H$ is a globally generated line bundle on $X$ with presentation $\mathcal{S}_H$, and suppose $A := L^{\otimes k} \otimes H^{-1}$ is big for some integer $k \ge 1$. Given any difference presentation $(\mathcal{S}_M, \mathcal{S}_N)$ of $L \cong M \otimes N^{-1}$, equip $A \cong M^{\otimes k} \otimes (N^{\otimes k} \otimes H)^{-1}$ with the Segre difference presentation $(\mathcal{S}_M^{\otimes k},\, \mathcal{S}_N^{\otimes k} \otimes \mathcal{S}_H)$. Then for every $x \in X(\overline{K_0})$,
+\begin{equation}\label{eq:segre-cancel}
+  h_{L;\, (\mathcal{S}_M, \mathcal{S}_N)}(x) - \frac{1}{k}\, h_{A;\, (\mathcal{S}_M^{\otimes k},\, \mathcal{S}_N^{\otimes k} \otimes \mathcal{S}_H)}(x) \;=\; \frac{1}{k}\, h_{\mathcal{S}_H}(x).
+\end{equation}
+Fix a finite set of places $S_0 \subset M_{K_0}$ containing $M_{K_0}^\infty$ and a proper model $(\mathcal{X}, \mathcal{D})$ of $(X, D)$ over $\mathcal{O}_{K_0, S_0}$. Consequently, applying Premise~$\VA$ to $(X, D, A)$ with $\eta = 1/k$ and degree bound $d' \ge 1$ effectively computes a proper closed $K_0$-subset $Z \subsetneq X$ containing $D$ and $C \in \Z_{\ge 1}$ such that
+\begin{equation}\label{eq:segre-vojta}
+  \frac{1}{k}\, h_{\mathcal{S}_H}(x) \;\le\; d(K_0(x)) + N_{S_0}^{(1)}(D, x) + C
+\end{equation}
+for every $x \in (X \setminus Z)(\overline{K_0})$ with $[K_0(x) : K_0] \le d'$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:segre-add}, $h_A(x) = k\, h_{\mathcal{S}_M}(x) - \bigl(k\, h_{\mathcal{S}_N}(x) + h_{\mathcal{S}_H}(x)\bigr) = k\, h_L(x) - h_{\mathcal{S}_H}(x)$. Dividing by $k$ and subtracting from $h_L(x)$ gives~\eqref{eq:segre-cancel}; substituting into~\eqref{eq:VA} with $\eta = 1/k$ gives~\eqref{eq:segre-vojta}.
+\end{proof}
+
+\subsection{Rank-based contact compression}
+
+The following elementary combinatorial lemma is the engine behind all three main theorems. It extracts a dense subset of points whose \emph{entire union} of boundary contacts costs at most a fixed multiple of the smallest height in the subset, independent of the number of factors $n$ in a subsequent fiber product.
+
+\begin{lemma}[Rank-based contact compression]\label{lem:compression}
+Let $\mathcal{P}$ be a finite set of $N \ge 1$ points equipped with heights $H(P) > 0$. Assign a weight $w_v \ge 0$ to each index $v$ and a finite set $B(P)$ of indices to each $P \in \mathcal{P}$, writing $w(B) := \sum_{v \in B} w_v$. Suppose
+\[
+  w\bigl(B(P)\bigr) \;\le\; C\, H(P) \qquad (P \in \mathcal{P}).
+\]
+Suppose further that vectors $z(P)$ span a $\Q$-vector space of dimension at most $R$, and for each index $v$ there is a $\Q$-linear map $\ell_v$ on this space (possibly vector valued) such that
+\[
+  v \in B(P) \quad\Longleftrightarrow\quad \ell_v\bigl(z(P)\bigr) \neq 0.
+\]
+Then for every $0 < \delta < 1/2$, there exists a nonempty subset $\mathcal{P}_* \subseteq \mathcal{P}$ satisfying
+\begin{equation}\label{eq:compression}
+  \#\mathcal{P}_* \;\ge\; \frac{\delta}{2}(1 - \delta)^R N,
+  \qquad
+  w\!\left(\bigcup_{P \in \mathcal{P}_*} B(P)\right) \;\le\; \frac{2C}{\delta}\min_{P \in \mathcal{P}_*} H(P).
+\end{equation}
+Moreover, since $-\log(1 - \delta) = \sum_{j=1}^\infty \delta^j / j \le \delta + \frac{\delta^2}{2(1-\delta)} \le 2\delta$ for $0 < \delta < 1/2$, we have $(1 - \delta)^{-R} \le \exp(2\delta R)$.
+\end{lemma}
+
+\begin{proof}
+Whenever some index $v$ occurs in $B(P)$ for a positive proportion strictly less than $\delta$ of the current point set, discard all points at which $v$ occurs. At least a fraction $1 - \delta$ of the current set survives. The span of the remaining vectors $z(P)$ lies inside $\ker \ell_v$, whereas $\ell_v$ did not vanish on the previous span; hence the $\Q$-dimension strictly decreases, so at most $R$ deletions occur.
+
+Let $M \ge 1$ be the size of the surviving set, ordered by nondecreasing height $H(P_1) \le \dots \le H(P_M)$, and set $k := M - \lfloor(\delta/2)M\rfloor$ and $t := H(P_k)$. Every index $v$ still present in $U := \bigcup_{i=1}^M B(P_i)$ occurs at least $\delta M$ times among $P_1, \dots, P_M$, hence at least $\delta M - (M - k) \ge (\delta/2)M$ times among $P_1, \dots, P_k$. Summing weights over $i = 1, \dots, k$ gives
+\[
+  \frac{\delta M}{2}\, w(U) \;\le\; \sum_{i=1}^k w\bigl(B(P_i)\bigr) \;\le\; k C t \;\le\; M C t.
+\]
+Setting $\mathcal{P}_* := \{P_k, \dots, P_M\}$ gives $\#\mathcal{P}_* = M - k + 1 \ge (\delta/2)M \ge (\delta/2)(1-\delta)^R N$ together with $\min_{P \in \mathcal{P}_*} H(P) = t$, proving~\eqref{eq:compression} (including the case of height ties).
+\end{proof}
+
+For a fixed pool of at most $R$ possible contact places we use indicator vectors in $\Q^R$; for a finite-rank multiplicative group we use valuation vectors, keeping $R$ bounded by the rank even when infinitely many primes appear. Figure~\ref{fig:contact-compression} illustrates the two-stage deletion and quantile-cut mechanism of Lemma~\ref{lem:compression}.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\definecolor{newGreenFill}{RGB}{72,168,104}
+\definecolor{newGreenEdge}{RGB}{18,96,46}
+\definecolor{priorGreenFill}{RGB}{212,240,218}
+\definecolor{softBlueFill}{RGB}{224,236,248}
+\definecolor{softBlueEdge}{RGB}{44,92,150}
+\definecolor{alertRed}{RGB}{176,36,36}
+\definecolor{openGrayFill}{RGB}{240,242,245}
+\begin{tikzpicture}[
+    font=\footnotesize,
+    >=Stealth,
+    paneltitle/.style={font=\fontsize{8.0}{9.2}\selectfont\bfseries, align=center},
+    microtext/.style={font=\fontsize{6.3}{7.5}\selectfont, align=center},
+    prefixtext/.style={font=\fontsize{5.55}{6.6}\selectfont, align=center},
+    axislabel/.style={font=\fontsize{7.0}{8.2}\selectfont\bfseries}
+]
+
+\begin{scope}[shift={(0,0)}]
+    \node[paneltitle] at (3.45, 5.42)
+        {(a) Iterative deletion in $\operatorname{span}_{\mathbb{Q}}\{z(P)\} \subseteq V$ ($\dim V \le R$)};
+
+    \fill[openGrayFill] (3.45, 2.82) ellipse (3.42cm and 2.08cm);
+    \draw[black!55, thick] (3.45, 2.82) ellipse (3.42cm and 2.08cm);
+    \node[microtext] at (3.25, 4.50) {$V_0$ ($\dim \le R$, size $N$)};
+
+    \fill[softBlueFill!70] (3.72, 2.60) ellipse (2.78cm and 1.62cm);
+    \draw[softBlueEdge, thick] (3.72, 2.60) ellipse (2.78cm and 1.62cm);
+    \node[microtext, text=softBlueEdge!90!black] at (3.72, 3.84)
+        {$V_1 = V_0 \cap \ker \ell_{v_1}$\\($\dim \le R{-}1$)};
+
+    \fill[softBlueFill] (3.98, 2.38) ellipse (2.14cm and 1.15cm);
+    \draw[softBlueEdge!90!black, thick, dashed] (3.98, 2.38) ellipse (2.14cm and 1.15cm);
+
+    \fill[priorGreenFill] (4.16, 2.26) ellipse (1.68cm and 0.78cm);
+    \draw[newGreenEdge, very thick] (4.16, 2.26) ellipse (1.68cm and 0.78cm);
+    \node[microtext, text=newGreenEdge] at (4.16, 2.26) {%
+        \textbf{Survivors ($M$ pts)}\\
+        $M \ge (1{-}\delta)^R N$\\
+        every $v \in U$ hits $\ge \delta M$};
+
+    \foreach \x/\y in {0.58/2.65, 0.78/2.12, 1.02/3.22, 0.54/3.18, 1.38/1.48} {
+        \fill[alertRed] (\x, \y) circle (1.6pt);
+    }
+    \foreach \x/\y in {1.42/2.55, 1.68/1.96, 1.94/3.12, 2.12/1.58} {
+        \fill[alertRed!80] (\x, \y) circle (1.5pt);
+    }
+
+    \draw[->, thick, alertRed] (0.78, 1.94) -- (0.78, 0.62);
+    \node[microtext, text=alertRed, anchor=west, align=left] at (0.12, 0.25) {%
+        Discard rare contact $v_j$ (freq.\ $< \delta$): retain $\ge (1-\delta)$ each step,\\
+        $\dim V_j \le \dim V_{j-1} - 1 \implies$ terminates in at most $R$ steps};
+\end{scope}
+
+\draw[->, very thick, newGreenEdge] (7.28, 2.82) -- (8.18, 2.82)
+    node[midway, above=2pt, font=\fontsize{6.3}{7.2}\selectfont\bfseries] {sort by $H$};
+
+\begin{scope}[shift={(9.64, 0.76)}]
+    \node[paneltitle] at (3.45, 4.66)
+        {(b) Height-quantile cut at $k = M - \lfloor(\delta/2)M\rfloor$};
+
+    \def\xk{4.92}
+    \def\yt{1.70}
+
+    \fill[softBlueFill!65] (0, 0) rectangle (\xk, \yt);
+    \fill[newGreenFill!40] (\xk, 0) rectangle (6.68, 3.76);
+    \fill[pattern={Lines[angle=45,distance=3.4pt,line width=0.7pt]}, pattern color=newGreenEdge!65]
+        (\xk, 0) rectangle (6.68, 3.76);
+
+    \draw[very thick, black!85]
+        plot[smooth, tension=0.65] coordinates {
+            (0.30, 0.36) (1.14, 0.49) (2.08, 0.67) (3.06, 0.93)
+            (4.04, 1.26) (\xk, \yt) (5.52, 2.30) (6.10, 3.00) (6.60, 3.68)
+        };
+
+    \foreach \px/\py in {0.30/0.36, 1.14/0.49, 2.08/0.67, 3.06/0.93, 4.04/1.26, 5.52/2.30, 6.10/3.00, 6.60/3.68} {
+        \fill[black!85] (\px, \py) circle (1.5pt);
+    }
+
+    \draw[newGreenEdge, very thick, dashed] (\xk, 0) -- (\xk, 3.82);
+    \draw[softBlueEdge, thick, dashed] (0, \yt) -- (\xk, \yt);
+    \fill[newGreenEdge] (\xk, \yt) circle (2.6pt);
+
+    \draw[->, thick] (0, 0) -- (7.05, 0) node[right, font=\fontsize{6.8}{7.8}\selectfont] {$i$};
+    \draw[->, thick] (0, 0) -- (0, 4.15) node[left=2pt, font=\fontsize{6.8}{7.8}\selectfont] {$H(P_i)$};
+
+    \draw[thick] (0.30, 0) -- (0.30, -0.09) node[below=1pt, font=\fontsize{6.4}{7.4}\selectfont] {$1$};
+    \draw[thick] (\xk, 0) -- (\xk, -0.09) node[below=1pt, font=\fontsize{6.4}{7.4}\selectfont, text=newGreenEdge] {$k$};
+    \draw[thick] (6.60, 0) -- (6.60, -0.09) node[below=1pt, font=\fontsize{6.4}{7.4}\selectfont] {$M$};
+    \draw[thick] (0, \yt) -- (-0.09, \yt) node[left=1pt, font=\fontsize{6.2}{7.2}\selectfont, text=softBlueEdge] {$t{=}H(P_k)$};
+
+    \node[prefixtext, fill=white, fill opacity=0.95, text opacity=1, draw=softBlueEdge!75,
+          rounded corners=1.5pt, inner sep=2.4pt] at (2.46, 2.94) {%
+        \textbf{\textcolor{softBlueEdge}{Prefix $P_1, \dots, P_k$ ($H(P_i) \le t$)}}\\[1.8pt]
+        Every $v \in U$ occurs $\ge \tfrac{\delta}{2}M$ times here\\[1.8pt]
+        $\tfrac{\delta M}{2}\, w(U) \le \sum_{i=1}^k w(B(P_i)) \le M C t$\\[1.8pt]
+        $\implies\ \textcolor{newGreenEdge}{\boldsymbol{w(U) \le \tfrac{2C}{\delta}\, t}}$};
+
+    \node[microtext, fill=white, fill opacity=0.94, text opacity=1, draw=newGreenEdge,
+          line width=0.65pt, rounded corners=1.5pt, inner sep=2.5pt] at (5.80, 0.88) {%
+        \textbf{\textcolor{newGreenEdge}{Tail $\mathcal{P}_*$}}\\[1pt]
+        $\#\mathcal{P}_* \ge \tfrac{\delta}{2} M$\\
+        $\min_{\mathcal{P}_*} H = t$\\
+        \textbf{indep.\ of $n$}};
+
+    \node[axislabel] at (3.45, -0.76) {Surviving points sorted by height $H(P_1) \le \cdots \le H(P_M)$};
+\end{scope}
+
+\end{tikzpicture}
+}
+\caption{The two stages of rank-based contact compression (Lemma~\ref{lem:compression}). (a)~Iterative deletion of rare contacts (frequency strictly below $\delta$) shrinks the linear span inside $V$ in at most $R$ steps while retaining at least $(1-\delta)^R N$ survivors. (b)~Sorting survivors by height and cutting at quantile $k = M - \lfloor(\delta/2)M\rfloor$ bounds the entire union weight $w(U)$ by $(2C/\delta)t$ across the dense high-height tail $\mathcal{P}_*$, independently of the product dimension $n$.}
+\label{fig:contact-compression}
+\end{figure}
+
+\subsection{Coordinate-field discriminant, subfield count, and effective Northcott}
+
+We collect three elementary arithmetic lemmas used in both the elliptic and unit-equation proofs.
+
+\begin{lemma}[Discriminant of the coordinate field]\label{lem:hadamard}
+If a point in a product of projective spaces has coordinate field $F$ of degree $d_F = [F:\Q]$ and sum of factor heights $h$, then
+\begin{equation}\label{eq:hadamard}
+  d(F) \;\le\; \log d_F + 2(d_F - 1) h.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Normalize one nonzero coordinate in each projective factor to $1$. For each factor, let its denominator ideal be the integral ideal of all elements of $\OF$ clearing its affine coordinates simultaneously, and let $I \subseteq \OF$ be the product of these denominator ideals. For each embedding $\sigma : F \hookrightarrow \C$, let $M_\sigma$ be the product of the maximum absolute values of the normalized coordinate lists (each containing $1$). Then
+\[
+  d_F h \;=\; \log \operatorname{N}(I) + \sum_{\sigma : F \hookrightarrow \C} \log M_\sigma.
+\]
+Monomials of total degree at most $d_F - 1$ in the normalized coordinates span $F$ over $\Q$: the filtration by total degree starts in dimension $1$, and any equality between consecutive spans yields a subspace closed under multiplication by all generators, hence equal to $F$. Choose a $\Q$-basis of $d_F$ such monomials. Its $\Z$-span is a full lattice inside $I^{-(d_F - 1)}$, so its absolute discriminant is at least $|\Disc(F/\Q)| \operatorname{N}(I)^{-2(d_F - 1)}$. On the other hand, the $\sigma$-row of the embedding matrix has Euclidean norm at most $\sqrt{d_F}\, M_\sigma^{d_F - 1}$, so Hadamard's inequality squared bounds the same discriminant above by $d_F^{d_F} \prod_\sigma M_\sigma^{2(d_F - 1)}$. Taking logarithms and dividing by $d_F$ proves~\eqref{eq:hadamard}.
+\end{proof}
+
+\begin{lemma}[Subfield count]\label{lem:subfields}
+A number field of degree at most $D$ over $\Q$ has at most $2^{D!}$ subfields.
+\end{lemma}
+
+\begin{proof}
+Pass to its Galois closure over $\Q$, whose Galois group has order at most $D!$; by Galois theory, distinct subfields correspond to distinct subgroups, of which there are at most $2^{D!}$ subsets.
+\end{proof}
+
+\begin{lemma}[Effective Northcott count on $\PP^1$ and $\PP^2$]\label{lem:northcott}
+For every integer $D \ge 1$ and every rational $\widetilde{H} \in \Q_{\ge 0}$, define the computable positive integer
+\begin{equation}\label{eq:northcott}
+  N_{\mathrm{North}}(D, \widetilde{H}) \;:=\; D\Bigl(2 \cdot 2^D \cdot 3^{\lceil D \widetilde{H} \rceil} + 1\Bigr)^{D+1}.
+\end{equation}
+Then for any real $H \le \widetilde{H}$:
+\begin{enumerate}
+\item $\#\{\alpha \in \overline{\Q} : [\Q(\alpha):\Q] \le D,\; h(\alpha) \le H\} \le N_{\mathrm{North}}(D, \widetilde{H})$;
+\item $\#\{Q \in \PP^2(\overline{\Q}) : [\Q(Q):\Q] \le D,\; h_{\PP^2}(Q) \le H\} \le 3\, N_{\mathrm{North}}(D, \widetilde{H})^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), let $\alpha \in \overline{\Q}$ have degree $d_\alpha := [\Q(\alpha):\Q] \le D$ and $h(\alpha) \le H$, with primitive minimal polynomial $f(T) = \sum_{j=0}^{d_\alpha} a_j T^j \in \Z[T]$ ($a_{d_\alpha} > 0$). By~\cite[Proposition~1.6.6]{BG06}, its Mahler measure is $M(f) = e^{d_\alpha h(\alpha)} \le e^{DH} \le 3^{\lceil D\widetilde{H}\rceil}$, so each coefficient satisfies $|a_j| \le \binom{d_\alpha}{j} M(f) \le 2^D \cdot 3^{\lceil D\widetilde{H}\rceil}$. There are at most $(2 \cdot 2^D \cdot 3^{\lceil D\widetilde{H}\rceil} + 1)^{D+1}$ such polynomials of degree $\le D$, each with at most $D$ roots. For (2), every $Q = [x_0 : x_1 : x_2] \in \PP^2(\overline{\Q})$ lies in one of the three affine charts $x_\iota \neq 0$ ($\iota \in \{0,1,2\}$), where the two normalized coordinates lie in $\Q(Q)$ and have height $\le h_{\PP^2}(Q) \le H$, giving at most $3\, N_{\mathrm{North}}(D, \widetilde{H})^2$ points.
+\end{proof}
+
+\section{Arithmetic Descent for the Hesse Pencil}\label{sec:hesse-descent}
+
+Consider the Hesse pencil of plane cubics over $\Q$,
+\begin{equation}\label{eq:hesse-cubic}
+  E_b \;:\; \mathcal{F}_b(x,y,z) \;:=\; x^3 + y^3 + z^3 - 3bxyz \;=\; 0 \;\subset\; \PP^2,
+  \qquad O \;=\; [1 : -1 : 0].
+\end{equation}
+For $b = [u : v] \in \PP^1$ (with affine coordinate $u/v$), let $\mathcal{C} \subset \PP^1$ be the cusp divisor $v(u^3 - v^3) = 0$. For a number field $F$, write $T_b(F) \subseteq M_F^0$ for the places $\mathfrak{q}$ where $b \bmod \mathfrak{q} \in \mathcal{C}$, and for $Q \in E_b(F) \setminus \{O\}$ write $B_Q(F) \subseteq M_F^0$ for the places $\mathfrak{q}$ where $Q \bmod \mathfrak{q} = O \bmod \mathfrak{q}$ in $\PP^2_{\OF}$. We always assume $b \notin \mathcal{C}$ and $Q \neq O$, suppressing $F$ when fixed.
+
+\begin{lemma}[Contact costs]\label{lem:contact-costs}
+We have $w_F(T_b) \le 4 h(b) + \log 2$ and $w_F(B_Q) \le h_{\PP^2}(Q) + \log 2$.
+\end{lemma}
+
+\begin{proof}
+For any homogeneous integral form $f$ of degree $e$ with coefficient $\ell_1$-norm $\|f\|_1$ and any representative vector $X = (X_0, \dots, X_r) \in F^{r+1} \setminus \{0\}$ with $f(X) \neq 0$, the local vanishing order of $f$ on locally primitive coordinates of $X$ at each finite place $\mathfrak{q} \in M_F^0$ is $\ord_{\mathfrak{q}}(f(X)) - e \min_i \ord_{\mathfrak{q}}(X_i) \ge 0$, and is at least $1$ at every place where $f$ vanishes on the reduction of $X$. Multiplying by $\log \#\kappa(\mathfrak{q})$, summing over $M_F^0$, and applying the product formula to $f(X)$ together with the archimedean bound $|f(X)|_v \le \|f\|_1 \max_i |X_i|_v^e$ bounds the normalized weight of such places by $e\, h_{\PP^r}(X) + \log \|f\|_1$. Apply this to $v(u^3 - v^3)$ (degree $4$, $\ell_1$-norm $2$) and to whichever of the linear forms $x + y$ or $z$ is nonzero at $Q$ (degree $1$, $\ell_1$-norm at most $2$).
+\end{proof}
+
+\begin{lemma}[The point records the twist]\label{lem:twist-field}
+Let $E/K$ be an elliptic curve with $[K:\Q] \le d$, inside a fixed algebraic closure $\overline{\Q}$. There exist a parameter $b \in \overline{\Q} \setminus \{1, \zeta_3, \zeta_3^2\}$ and a pointed isomorphism $\phi : E \xrightarrow{\sim} E_b$ such that $L' := K(b, \phi)$ satisfies $[L' : \Q] \le D_0 := 72d$. Moreover, for every
+\[
+  P \in E(K) \setminus \bigl(E[2] \cup E[3]\bigr),
+  \qquad Q := \phi(P),
+  \qquad F := \Q(b, Q),
+\]
+one has
+\begin{equation}\label{eq:KF-Lprime}
+  K F \;=\; L'.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the classical Hesse normal form see~\cite[\S2, Lemma~1]{AD09}; we write the change of coordinates explicitly to track fields of definition and local reduction. Put $a := \frac{4}{3}(b^3 - 1)$ and
+\[
+  W := x + y + bz, \qquad X := az - b^2 W, \qquad Y := a(x - y).
+\]
+Direct substitution transforms~\eqref{eq:hesse-cubic} into the short Weierstrass equation
+\begin{equation}\label{eq:hesse-weierstrass}
+  Y^2 W \;=\; X^3 + A_b X W^2 + B_b W^3,
+  \qquad A_b := -\frac{b(b^3+8)}{3},
+  \qquad B_b := \frac{2(b^6 - 20b^3 - 8)}{27},
+\end{equation}
+invertible for $b^3 \neq 1$ and sending $O = [1:-1:0]$ to $[0:1:0]$. Its discriminant and $j$-invariant are
+\[
+  \Delta_b \;=\; \frac{4096}{27}(b^3 - 1)^3,
+  \qquad
+  j(E_b) \;=\; \frac{27 b^3(b^3 + 8)^3}{(b^3 - 1)^3}.
+\]
+Clearing the denominator in $j(E_b) = j(E)$ yields the degree-$12$ polynomial equation $27 b^3(b^3 + 8)^3 - j(E)(b^3 - 1)^3 = 0$ in $b$ (with leading term $27 b^{12}$) and no root at $b^3 = 1$, so $[K(b) : K] \le 12$.
+
+Put $E$ into short Weierstrass form $y_0^2 = x_0^3 + A_0 x_0 + B_0$ over $K$~\cite[Ch.~III, \S1]{Sil09}. Any pointed isomorphism to~\eqref{eq:hesse-weierstrass} has the scaling form $(x_0, y_0) \mapsto (\lambda^2 x_0, \lambda^3 y_0)$ with $\lambda^4 A_0 = A_b$ and $\lambda^6 B_0 = B_b$~\cite[Ch.~III, \S3]{Sil09}. If $A_0 B_0 \neq 0$, equality of $j$-invariants yields $(A_b/A_0)^3 = (B_b/B_0)^2$, so $\lambda^2 = (B_b/B_0)/(A_b/A_0)$ and $[K(b,\lambda):K(b)] \le 2$; if $A_0 = 0$ (respectively $B_0 = 0$), extracting a sixth (respectively fourth) root gives $[K(b,\lambda):K(b)] \le 6$. Composing with the inverse linear change yields $\phi$ with $L' = K(b,\lambda)$ and $[L':\Q] \le 12 \cdot 6 \cdot d = 72d$.
+
+Finally, any $\sigma \in \operatorname{Gal}(\overline{\Q} / KF)$ fixes $P$, $b$, and $Q$, and sends $\lambda \mapsto \zeta \lambda$ for some root of unity $\zeta$. Since $P \notin E[2]$, we have $y_0(P) \neq 0$, forcing $\zeta^3 = 1$. If $A_0 \neq 0$ then $\lambda^4 = A_b/A_0 \in K(b)$ forces $\zeta^4 = 1$, hence $\zeta = 1$. If $A_0 = 0$, then $x_0(P) \neq 0$ (since $x_0 = 0$ defines flexes with horizontal tangent, which lie in $E[3]$), forcing $\zeta^2 = 1$ and again $\zeta = 1$. Thus $\sigma(\lambda) = \lambda$, establishing~\eqref{eq:KF-Lprime}.
+\end{proof}
+
+\begin{lemma}[Descent at a prime: additive reduction is free]\label{lem:prime-descent}
+In Lemma~\ref{lem:twist-field}, let $v \in M_F^0$ be a finite place of $F$ with $v \nmid 6$, $v \notin T_b(F)$, and lying above a rational prime unramified in $F$. For any place $w$ of $L'$ above $v$, put $\mathfrak{p} := w|_K$. Then $E$ has good reduction at $\mathfrak{p}$, and $Q \bmod v = O \bmod v$ if and only if $P \bmod \mathfrak{p} = O_E \bmod \mathfrak{p}$ on the smooth N\'eron model of $E$ at $\mathfrak{p}$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:KF-Lprime}, the completion $L'_w$ is the compositum of $K_{\mathfrak{p}}$ and $F_v$. Since $F_v/\Q_p$ is unramified of residue degree $f$, it is generated by a $(p^f - 1)$-st root of unity (order coprime to $p$), so $L'_w / K_{\mathfrak{p}}$ is unramified~\cite[Ch.~III, \S5]{Ser79}. Because $p \notin \{2,3\}$ and $v \notin T_b(F)$, both $b$ and $(b^3-1)^{-1}$ are integral at $w$, so~\eqref{eq:hesse-weierstrass} has unit discriminant $\Delta_b \in \mathcal{O}_{L'_w}^\times$ and its projective linear map from~\eqref{eq:hesse-cubic} is invertible over $\mathcal{O}_{L'_w}$.
+
+Over $K_{\mathfrak{p}}$, rescale the short equation of $E$ by powers of a uniformizer $\pi_{\mathfrak{p}}$ to obtain an integral short Weierstrass equation $y_1^2 = x_1^3 + A_1 x_1 + B_1$ with $\ord_{\mathfrak{p}}(A_1) < 4$ or $\ord_{\mathfrak{p}}(B_1) < 6$. Since $L'_w / K_{\mathfrak{p}}$ is unramified, the same strict inequality holds for $\ord_w$. The isomorphism to~\eqref{eq:hesse-weierstrass} is a scaling by $\mu \in (L'_w)^\times$ satisfying $A_b = \mu^4 A_1$ and $B_b = \mu^6 B_1$. Here $\ord_w(\mu) < 0$ would contradict integrality of $A_b, B_b$, while $\ord_w(\mu) > 0$ would contradict $\ord_w(\Delta_b) = 0$. Hence $\mu \in \mathcal{O}_{L'_w}^\times$, so the equation over $\mathcal{O}_{K_{\mathfrak{p}}}$ itself has unit discriminant (good reduction at $\mathfrak{p}$), and both the unit scaling and the invertible linear transformation preserve reduction to the identity section (which is intrinsic to any good Weierstrass model at $p \ge 5$~\cite[Ch.~III, \S3; Ch.~VII, \S\S1--2]{Sil09} and unchanged by residue-field extension).
+\end{proof}
+
+\begin{proposition}[Common coordinate field and $n$-independent tuple bound]\label{prop:hesse-tuples}
+Let $E/K$ be an elliptic curve with $[K:\Q] \le d$, choose $b, \phi$ as in Lemma~\ref{lem:twist-field}, and let $S \subset M_K^0$ consist of $s$ finite places. Let $\mathcal{P} \subseteq \mathcal{I}(E/K, S)$ be any finite subset of cardinality $N > 12$. For $0 < \delta < 1/2$, set
+\begin{equation}\label{eq:C-d-delta}
+  D_0 := 72d, \qquad
+  C(d, \delta) := 3 D_0(D_0 + 1) + 5 + \frac{2}{\delta}, \qquad
+  H(P) := 1 + h(b) + h_{\PP^2}\bigl(\phi(P)\bigr).
+\end{equation}
+Then there exist a subfield $F \subseteq L'$ with $d_F = [F:\Q] \le D_0$ and a nonempty subset $\mathcal{P}_* \subseteq \mathcal{P}$ with
+\begin{equation}\label{eq:Pstar-size}
+  \#\mathcal{P}_* \;\ge\; \frac{\delta}{2}(1 - \delta)^{D_0 s}\,\frac{N - 12}{2^{D_0!}}
+\end{equation}
+such that $\Q(b, \phi(P)) = F$ for every $P \in \mathcal{P}_*$, and for every integer $n \ge 1$ and every $n$-tuple $(P_1, \dots, P_n) \in \mathcal{P}_*^n$ (repetitions allowed), the point $(b, Q_1, \dots, Q_n)$ with $Q_i := \phi(P_i)$ has coordinate field $F$ and satisfies
+\begin{equation}\label{eq:tuple-contact-bound}
+  d(F) + w_F\!\left(\Bigl(T_b(F) \cup \bigcup_{i=1}^n B_{Q_i}(F)\Bigr) \setminus \{v : v \mid 6\}\right)
+  \;\le\; C(d, \delta) \min_{1 \le i \le n} H(P_i).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Removing $E[2] \cup E[3]$ deletes at most $11$ points from $\mathcal{P} \subseteq E(K)\setminus\{O_E\}$ (at most $12$ points in $E[2]\cup E[3]$ including $O_E$; finite $2$-torsion has $y_0 = 0$, and $3$-torsion satisfies the quartic $(3x_0^2 + A_0)^2 = 12x_0(x_0^3 + A_0 x_0 + B_0)$). Partitioning the remaining at least $N - 12$ points by their coordinate field $\Q(b, \phi(P)) \subseteq L'$ and applying Lemma~\ref{lem:subfields} yields a subfield $F \subseteq L'$ (of degree $d_F \le D_0$) and a subset $\mathcal{P}_0 \subseteq \mathcal{P} \setminus (E[2] \cup E[3])$ with $\#\mathcal{P}_0 \ge (N - 12)/2^{D_0!}$ on which $\Q(b, \phi(P)) = F$.
+
+Let $T_{\mathrm{ram}} \subseteq M_F^0$ consist of all places of $F$ above rational primes dividing $\Disc(F/\Q)$. Since each rational prime $p$ contributes at most $\log p$ to $w_F(T_{\mathrm{ram}})$, we have $w_F(T_{\mathrm{ram}}) \le \log |\Disc(F/\Q)| = d_F\, d(F)$. Applying Lemmas~\ref{lem:hadamard} and~\ref{lem:contact-costs} to a single point $(b, \phi(P))$ (whose factor-height sum is $H(P) - 1$) gives
+\begin{align}
+  d(F) + w_F\bigl(T_{\mathrm{ram}} \cup T_b(F)\bigr)
+  &\le (d_F + 1)\bigl[\log d_F + 2(d_F - 1)(H(P) - 1)\bigr] + 4h(b) + \log 2 \notag\\
+  &\le \bigl(3 D_0(D_0 + 1) + 5\bigr) H(P) \label{eq:ram-cusp-bound}
+\end{align}
+for every $P \in \mathcal{P}_0$.
+
+For each $P \in \mathcal{P}_0$, set $B(P) := B_{\phi(P)}(F) \setminus (T_{\mathrm{ram}} \cup T_b(F) \cup \{v : v \mid 6\})$. For any $v \in B(P)$ and any place $w$ of $L'$ above $v$, Lemma~\ref{lem:prime-descent} implies that $E$ has good reduction at $\mathfrak{p} = w|_K$ and $P \bmod \mathfrak{p} = O_E \bmod \mathfrak{p}$. Since $P \in \mathcal{I}(E/K, S)$, we must have $\mathfrak{p} \in S$. Thus all places in $\bigcup_{P \in \mathcal{P}_0} B(P)$ lie above the at most $s$ rational primes below $S$, forming a pool of at most $R := D_0 s$ places of $F$. By Lemma~\ref{lem:contact-costs}, $w_F(B(P)) \le h_{\PP^2}(\phi(P)) + \log 2 \le H(P)$. Applying Lemma~\ref{lem:compression} with indicator vectors in $\Q^R$ and $C = 1$ yields $\mathcal{P}_* \subseteq \mathcal{P}_0$ satisfying~\eqref{eq:Pstar-size} and $w_F(\bigcup_{P \in \mathcal{P}_*} B(P)) \le (2/\delta) \min_{\mathcal{P}_*} H$. Adding~\eqref{eq:ram-cusp-bound} proves~\eqref{eq:tuple-contact-bound}.
+\end{proof}
+
+\section{Strong Projective Log Resolution and Positivity on \texorpdfstring{$X_n$}{X\_n}}\label{sec:logres}
+
+We now construct the geometric input to Premise~$\VA$ on the $n$-fold fiber product of the Hesse elliptic surface. The core geometric architecture---embedding correlated points on elliptic curves into $n$-fold fiber powers of the Hesse pencil with zero-section boundary, computing the canonical bundle, and establishing logarithmic positivity after desingularization---is due to Abramovich~\cite[\S\S1--2, especially \S2.1, Lemmas~2--3]{Abr97} (and extended over varying bounded-degree fields in~\cite{Pac99}). Here we make every geometric ingredient explicit and effective over $\Q$: we give a direct Poincar\'e-residue proof of effective logarithmic discrepancy, certify explicit quantitative bigness of $8 L_n - \widetilde{H}_{\mathrm{tot}}$ with exact Segre height cancellation, and spread the resolution integrally; Figure~\ref{fig:hesse-pencil} illustrates the singular $I_3$ fibers of $\mathcal{H}$ and the local normal-crossings resolution $\rho : \widetilde{X}_n \to X_n$.
+
+\subsection{Geometry of the Hesse surface and \texorpdfstring{$X_n$}{X\_n}}
+
+Let $\mathcal{H} \subset \PP^1 \times \PP^2$ be the Hesse surface over $\Q$ defined in coordinates $([u:v], [x:y:z])$ by
+\begin{equation}\label{eq:hesse-surface}
+  v(x^3 + y^3 + z^3) \;=\; 3 u x y z,
+\end{equation}
+with projections $\pi_{\mathcal{H}} : \mathcal{H} \to \PP^1$ and $q_{\mathcal{H}} : \mathcal{H} \to \PP^2$. Write $B := \pi_{\mathcal{H}}^*\mathcal{O}_{\PP^1}(1)$, $J := q_{\mathcal{H}}^*\mathcal{O}_{\PP^2}(1)$, and $O_{\mathcal{H}} := \PP^1 \times \{O\} \subset \mathcal{H}$ (often denoted simply $O$).
+
+\begin{lemma}[Structure of the Hesse surface $\mathcal{H}$]\label{lem:hesse-surface}
+Over $\Q$:
+\begin{enumerate}
+\item $q_{\mathcal{H}} : \mathcal{H} \to \PP^2$ is the blowup of $\PP^2$ at the nine reduced geometric base points $[1:-\zeta_3^j:0]$, $[1:0:-\zeta_3^j]$, $[0:1:-\zeta_3^j]$ ($j \in \{0,1,2\}$), so $\mathcal{H}$ is a smooth, projective, geometrically integral rational surface.
+\item Denoting the nine exceptional $(-1)$-curves over $\overline{\Q}$ by $E_1, \dots, E_9$ with $E_9 = O_{\mathcal{H}}$, the divisor $\sum_{a=1}^8 E_a$ descends to $\Q$, and in $\Pic(\mathcal{H})$ one has
+\begin{equation}\label{eq:hesse-pic}
+  B \;\sim\; 3J - \sum_{a=1}^9 E_a, \qquad
+  K_{\mathcal{H}} \;\sim\; -B, \qquad
+  \omega_{\mathcal{H}/\PP^1} \;\cong\; \mathcal{O}_{\mathcal{H}}(B).
+\end{equation}
+\item $\pi_{\mathcal{H}} : \mathcal{H} \to \PP^1$ is flat, projective, and smooth outside $\mathcal{C} = \{v(u^3 - v^3) = 0\}$. Over each $b_0 \in \mathcal{C}(\overline{\Q})$, the fiber $E_{b_0}$ is a reduced triangle of three smooth rational curves meeting transversely at three nodes disjoint from $E_1, \dots, E_9$. At every node $p_0 \in E_{b_0}(\overline{\Q})$, there exist \'etale local coordinates $(x_0, y_0)$ and a local parameter $t$ of $\PP^1$ at $b_0$ in which $\pi_{\mathcal{H}}$ is given by $x_0 y_0 = t$. The zero section $O_{\mathcal{H}}$ meets every fiber transversely at a smooth point.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The base locus $x^3 + y^3 + z^3 = xyz = 0$ consists of the nine displayed points; by $S_3$-symmetry, at $[1:-\zeta_3^j:0]$ the gradients $(3, 3\zeta_3^{2j}, 0)$ and $(0, 0, -\zeta_3^j)$ are linearly independent, so the base locus is smooth of degree $9$ and $\mathcal{H} = \operatorname{Bl}_9(\PP^2)$.
+
+(2) Since $E_9 = O_{\mathcal{H}}$ and $\sum_{a=1}^9 E_a$ are $\Q$-rational, so is $\sum_{a=1}^8 E_a$. Each fiber is the strict transform of a plane cubic through all nine points, giving $B \sim 3J - \sum_{a=1}^9 E_a$. The blowup canonical formula gives $K_{\mathcal{H}} \sim -3J + \sum_{a=1}^9 E_a \sim -B$, and $\omega_{\mathcal{H}/\PP^1} \cong \mathcal{O}_{\mathcal{H}}(-B + 2B) = \mathcal{O}_{\mathcal{H}}(B)$.
+
+(3) Flatness follows since $\mathcal{H}$ is integral, $\PP^1$ is a smooth curve, and $\pi_{\mathcal{H}}$ is dominant. Over $b_0 = [1:0]$,~\eqref{eq:hesse-surface} becomes $xyz = 0$ (three coordinate lines with nodes $[1:0:0],[0:1:0],[0:0:1]$, disjoint from the base points). Over $v = 1$, singular points satisfy $x^2 = byz, y^2 = bxz, z^2 = bxy$, forcing $xyz \neq 0$ and $b = \zeta_3^j$ ($j \in \{0,1,2\}$), where
+\[
+  x^3 + y^3 + z^3 - 3\zeta_3^j xyz \;=\; \prod_{k=0}^2 \bigl(\zeta_3^j x + \zeta_3^k y + \zeta_3^{-k} z\bigr)
+\]
+is a triangle of three lines meeting at $[\zeta_3^{-j}:1:1], [\zeta_3^{-j}:\zeta_3:\zeta_3^2], [\zeta_3^{-j}:\zeta_3^2:\zeta_3]$ (all with $xyz \neq 0$, hence disjoint from $E_1, \dots, E_9$). Taking $t = v/u$ at $\infty$ or $t = b - \zeta_3^j$ at $\zeta_3^j$, the two lines through any node define regular local parameters $(x_0, y_0)$ on $\PP^2$ while the third line and the coefficient of $t$ in~\eqref{eq:hesse-surface} are units; absorbing their ratio into $x_0$ yields $x_0 y_0 = t$. Finally, $O_{\mathcal{H}}$ avoids all nodes and $B \cdot O_{\mathcal{H}} = 1$.
+\end{proof}
+
+Fix $n \ge 1$ and form the $n$-fold fiber product over $\PP^1$,
+\[
+  X_n \;:=\; \mathcal{H} \times_{\PP^1} \cdots \times_{\PP^1} \mathcal{H} \;\subset\; Y_n \;:=\; \PP^1 \times (\PP^2)^n,
+\]
+cut out in $Y_n$ by the $n$ multihomogeneous hypersurfaces
+\begin{equation}\label{eq:Vn-eqs}
+  \mathcal{V}_i \;:\; v(x_i^3 + y_i^3 + z_i^3) \;=\; 3 u x_i y_i z_i \qquad (1 \le i \le n).
+\end{equation}
+Let $\pi : X_n \to \PP^1$, $p_i : X_n \to \mathcal{H}$, and $q_i = q_{\mathcal{H}} \circ p_i : X_n \to \PP^2$ be the projections. Denote $B := \pi^*\mathcal{O}_{\PP^1}(1)$, $J_i := q_i^*\mathcal{O}_{\PP^2}(1)$, $O_i := p_i^*(O_{\mathcal{H}})$, and the boundary divisor
+\begin{equation}\label{eq:Dn-def}
+  D_n \;:=\; \pi^*\mathcal{C} + \sum_{i=1}^n O_i \;\sim\; 4B + \sum_{i=1}^n O_i.
+\end{equation}
+
+\begin{lemma}[Complete intersection structure, normality, and dualizing sheaf]\label{lem:Xn-structure}
+For every $n \ge 1$:
+\begin{enumerate}
+\item $X_n \subset Y_n$ is a global complete intersection of codimension $n$ (hence Cohen--Macaulay and Gorenstein of dimension $n+1$), geometrically integral, and normal, with $\Sing(X_n) \subset \pi^{-1}(\mathcal{C})$ of codimension $3$ (empty for $n=1$).
+\item $\omega_{X_n} \cong \mathcal{O}_{X_n}\bigl((n-2)B\bigr)$.
+\item $D_n$ is a reduced effective Cartier divisor on $X_n$ and $\omega_{X_n}(D_n) \cong \mathcal{O}_{X_n}\bigl((n+2)B + \sum_{i=1}^n O_i\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Flatness of $\pi_{\mathcal{H}}$ implies flatness of $\pi$ of relative dimension $n$, so every component of $X_n$ has dimension $n+1 = \dim Y_n - n$. Thus $X_n$ is a global complete intersection in the smooth variety $Y_n$, hence Cohen--Macaulay and Gorenstein. Over $\PP^1 \setminus \mathcal{C}$, $X_n^\circ := \pi^{-1}(\PP^1 \setminus \mathcal{C})$ is smooth and geometrically connected. Near $p = (b_0, Q_1, \dots, Q_n)$ over $b_0 \in \mathcal{C}(\overline{\Q})$, relabeling so that $Q_1, \dots, Q_k$ are nodes of $E_{b_0}$ and $Q_{k+1}, \dots, Q_n$ are smooth points, Lemma~\ref{lem:hesse-surface}(3) gives an \'etale chart inside $\Aff^{n+k+1}$ with coordinates $(t, x_1, y_1, \dots, x_k, y_k, \xi_{k+1}, \dots, \xi_n)$ defined by
+\begin{equation}\label{eq:etale-chart}
+  g_i \;:=\; x_i y_i - t \;=\; 0 \qquad (1 \le i \le k).
+\end{equation}
+The Jacobian of $(g_1, \dots, g_k)$ drops rank precisely where at least two pairs $(x_i, y_i)$ vanish (forcing $t = 0$), a locus of codimension $3$. Hence $X_n$ satisfies Serre's $R_1$ and $S_2$ conditions with smooth geometrically connected dense open $X_n^\circ$, so $X_n$ is geometrically integral and normal.
+
+(2) Since $\omega_{Y_n} \cong \mathcal{O}_{Y_n}(-2; -3, \dots, -3)$ and $\mathcal{V}_i$ has multidegree $(1; 0, \dots, 3, \dots, 0)$, complete-intersection adjunction yields $\omega_{X_n} \cong \mathcal{O}_{Y_n}(n-2; 0, \dots, 0)|_{X_n} = \mathcal{O}_{X_n}((n-2)B)$.
+
+(3) Each $O_i = p_i^*(O_{\mathcal{H}})$ is Cartier. In the chart~\eqref{eq:etale-chart}, $\pi^*\mathcal{C}$ is cut out by $t = 0$, giving the reduced union $\{x_1 y_1 = \dots = x_k y_k = 0\}$ of $2^k$ coordinate $n$-planes, while each $O_j$ through $p$ has $j > k$ (since $O$ is smooth on $E_{b_0}$) and is cut out by the free smooth coordinate $\xi_j = 0$. Hence $D_n$ is reduced effective Cartier, and (2) gives $\omega_{X_n}(D_n)$.
+\end{proof}
+
+\subsection{Strong projective log resolution and effective log discrepancy}
+
+\begin{lemma}[Strong log resolution and effective logarithmic discrepancy]\label{lem:logres}
+For every $n \ge 1$, one can algorithmically compute a projective birational morphism $\rho : \widetilde{X}_n \to X_n$ over $\Q$ such that:
+\begin{enumerate}
+\item $\widetilde{X}_n$ is smooth, projective, and geometrically integral over $\Q$;
+\item $\rho$ is an isomorphism over $X_n \setminus D_n$;
+\item $\widetilde{D}_n := (\rho^{-1}(D_n))_{\mathrm{red}}$ is a reduced divisor with geometric normal crossings on $\widetilde{X}_n$;
+\item setting $L_n := K_{\widetilde{X}_n} + \widetilde{D}_n$, there exists an effective Cartier divisor $E_{\mathrm{eff}} \ge 0$ supported on $\widetilde{D}_n$ such that
+\begin{equation}\label{eq:eff-discrepancy}
+  L_n \;\sim\; \rho^*\!\left((n+2)B + \sum_{i=1}^n O_i\right) + E_{\mathrm{eff}}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Algorithmic canonical resolution of singularities and principalization in characteristic zero (\cite[Theorems~1.6 and~1.10]{BM97}, \cite[Theorem~2.9.7]{Vil89}, \cite[Theorems~3.35--3.36]{Kol07}; building on~\cite{Hir64}), applied over $\Q$ first to resolve $\Sing(X_n) \subset D_n$ and then to principalize the pullback ideal of $D_n$ over the boundary, produces $\rho : \widetilde{X}_n \to X_n$ satisfying (1)--(3).
+
+For (4), the canonical isomorphism $\rho^*\omega_{X_n}(D_n) \cong \omega_{\widetilde{X}_n}(\widetilde{D}_n)$ over $\widetilde{X}_n \setminus \widetilde{D}_n$ defines a rational section $s_{\mathrm{dis}}$ of $\omega_{\widetilde{X}_n}(\widetilde{D}_n) \otimes \rho^*\omega_{X_n}(D_n)^{-1}$ with $E_{\mathrm{eff}} = \operatorname{div}(s_{\mathrm{dis}})$ supported on $\widetilde{D}_n$. To prove $E_{\mathrm{eff}} \ge 0$, it suffices to show that at every geometric point $\tilde{p} \in \widetilde{X}_n(\overline{\Q})$ over $p = \rho(\tilde{p})$, the pullback of a local generator of $\omega_{X_n}(D_n)_p$ lies in $\bigwedge^{n+1}\Omega^1_{\widetilde{X}_n}(\log \widetilde{D}_n)_{\tilde{p}}$.
+
+Write $p = (b_0, Q_1, \dots, Q_n)$ and $I_0 := \{j : Q_j = O\}$. If $b_0 \notin \mathcal{C}$, $X_n$ is smooth at $p$ with local coordinates $(t, \xi_1, \dots, \xi_n)$ where $\xi_j = 0$ defines $O_j$ for $j \in I_0$, so $\omega_{X_n}(D_n)_p$ is generated by $dt \wedge \bigwedge_{j \in I_0} (d\xi_j/\xi_j) \wedge \bigwedge_{j \notin I_0} d\xi_j$. If $b_0 \in \mathcal{C}$, work in the \'etale complete-intersection chart~\eqref{eq:etale-chart} with $g_i = x_i y_i - t = 0$ ($1 \le i \le k$). By local complete-intersection adjunction, $\omega_{X_n,p}$ is generated across the entire chart by a section $\eta$ characterized on $t \neq 0$ by the Poincar\'e-residue wedge identity
+\[
+  \eta \wedge dg_1 \wedge \dots \wedge dg_k \;=\; dt \wedge \bigwedge_{i=1}^k (dx_i \wedge dy_i) \wedge \bigwedge_{j=k+1}^n d\xi_j.
+\]
+Testing $\eta_0 := dt \wedge \bigwedge_{i=1}^k (dx_i/x_i) \wedge \bigwedge_{j=k+1}^n d\xi_j$ against $dg_i = x_i dy_i + y_i dx_i - dt$, every $-dt$ term cancels against $dt$ and every $y_i dx_i$ term cancels against $dx_i/x_i$, leaving $\frac{dx_i}{x_i} \wedge x_i dy_i = dx_i \wedge dy_i$. Hence $\eta = \pm \eta_0$ on $t \neq 0$. Since $D_n$ is locally cut out by $t \prod_{j \in I_0} \xi_j = 0$, the sheaf $\omega_{X_n}(D_n)_p$ is generated by
+\begin{equation}\label{eq:dlog-gen}
+  \Omega_{\mathrm{log}} \;:=\; \pm \frac{dt}{t} \wedge \bigwedge_{i=1}^k \frac{dx_i}{x_i} \wedge \bigwedge_{j \in I_0} \frac{d\xi_j}{\xi_j} \wedge \bigwedge_{j \in \{k+1,\dots,n\}\setminus I_0} d\xi_j.
+\end{equation}
+Choose regular \'etale coordinates $(z_1, \dots, z_{n+1})$ on $\widetilde{X}_n$ at $\tilde{p}$ in which $\widetilde{D}_n$ is cut out by $z_1 \cdots z_q = 0$. Every denominator factor $f$ in the local generator of $\omega_{X_n}(D_n)_p$ (namely $\xi_j$ for $j \in I_0$ when $b_0 \notin \mathcal{C}$, and $t, x_i, \xi_j$ in~\eqref{eq:dlog-gen} when $b_0 \in \mathcal{C}$) vanishes exclusively along $D_n$ (as $x_i = 0$ forces $t = x_i y_i = 0$ on $X_n$), so in the UFD $\mathcal{O}_{\widetilde{X}_n,\tilde{p}}^{\mathrm{\acute{e}t}}$ we have $\rho^*(f) = u_f \prod_{a=1}^q z_a^{e_{f,a}}$ for a unit $u_f$ and $e_{f,a} \ge 0$. Thus $\rho^*(df/f) = du_f/u_f + \sum_{a=1}^q e_{f,a} dz_a/z_a \in \Omega^1_{\widetilde{X}_n}(\log \widetilde{D}_n)_{\tilde{p}}$, while every numerator differential pulls back into $\Omega^1_{\widetilde{X}_n,\tilde{p}}$. Taking the $(n+1)$-fold wedge shows that the pullback of the local generator lies in $\omega_{\widetilde{X}_n}(\widetilde{D}_n)_{\tilde{p}}$, proving $E_{\mathrm{eff}} \ge 0$ and~\eqref{eq:eff-discrepancy}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\definecolor{newGreenEdge}{RGB}{18,96,46}
+\definecolor{priorGreenFill}{RGB}{212,240,218}
+\definecolor{cuspRed}{RGB}{176,32,32}
+\definecolor{cuspRedFill}{RGB}{248,224,224}
+\definecolor{smoothBlue}{RGB}{32,90,156}
+\definecolor{smoothBlueFill}{RGB}{228,240,252}
+\definecolor{secGray}{RGB}{110,118,128}
+\definecolor{excPurple}{RGB}{120,48,148}
+\begin{tikzpicture}[
+    font=\footnotesize,
+    >=Stealth,
+    paneltitle/.style={font=\fontsize{7.8}{9.0}\selectfont\bfseries, align=center},
+    microtext/.style={font=\fontsize{6.3}{7.4}\selectfont, align=center},
+    tinytext/.style={font=\fontsize{5.9}{6.9}\selectfont, align=center},
+    compacttext/.style={font=\fontsize{5.5}{6.4}\selectfont, align=center}
+]
+
+\begin{scope}[shift={(0.00, 0.55)}]
+    \node[paneltitle, anchor=west] at (-0.25, 5.42)
+        {(a) Hesse elliptic surface $\mathcal{H} = \mathrm{Bl}_9(\mathbb{P}^2) \to \mathbb{P}^1_b$: $v(x^3+y^3+z^3) = 3uxyz$};
+
+    \fill[black!3, rounded corners=4pt] (-0.25, 1.32) rectangle (9.65, 5.12);
+    \draw[black!22, rounded corners=4pt] (-0.25, 1.32) rectangle (9.65, 5.12);
+
+    \foreach \yy in {3.82, 3.32, 1.92} {
+        \draw[secGray!55, densely dotted, line width=0.7pt] (0.05, \yy) -- (9.30, \yy);
+    }
+    \node[tinytext, text=secGray] at (2.12, 4.00) {$E_1,\dots,E_8$};
+
+    \draw[newGreenEdge, line width=1.65pt] (0.05, 2.58) -- (9.30, 2.58);
+
+    \foreach \xc/\blab in {1.15/{$b=1$}, 3.10/{$b=\zeta_3$}, 5.05/{$b=\zeta_3^2$}, 8.65/{$b=\infty$}} {
+        \fill[cuspRedFill, opacity=0.55] (\xc, 4.18) -- (\xc-0.54, 1.82) -- (\xc+0.54, 1.82) -- cycle;
+        \draw[cuspRed, line width=1.15pt]
+            ($(\xc, 4.18)!-0.11!(\xc-0.54, 1.82)$) -- ($(\xc, 4.18)!1.11!(\xc-0.54, 1.82)$);
+        \draw[cuspRed, line width=1.15pt]
+            ($(\xc, 4.18)!-0.11!(\xc+0.54, 1.82)$) -- ($(\xc, 4.18)!1.11!(\xc+0.54, 1.82)$);
+        \draw[cuspRed, line width=1.15pt]
+            (\xc-0.66, 1.82) -- (\xc+0.66, 1.82);
+        \foreach \nx/\ny in {\xc/4.18, {\xc-0.54}/1.82, {\xc+0.54}/1.82} {
+            \fill[white] (\nx, \ny) circle (2.1pt);
+            \draw[cuspRed, thick] (\nx, \ny) circle (2.1pt);
+        }
+        \fill[newGreenEdge] ({\xc - 0.54*0.678}, 2.58) circle (2.2pt);
+
+        \draw[cuspRed!50, dashed] (\xc, 1.48) -- (\xc, 0.42);
+        \fill[cuspRed] (\xc, 0.42) circle (2.5pt);
+        \node[microtext, text=cuspRed, below=3pt] at (\xc, 0.42) {\blab};
+    }
+
+    \def\xs{6.72}
+    \fill[smoothBlueFill, opacity=0.75] (\xs, 3.02) ellipse (0.50cm and 1.22cm);
+    \draw[smoothBlue, line width=1.35pt]
+        (\xs, 4.22) .. controls (\xs+0.55, 4.12) and (\xs+0.55, 1.92) .. (\xs, 1.82)
+                    .. controls (\xs-0.55, 1.92) and (\xs-0.55, 4.12) .. (\xs, 4.22);
+    \draw[smoothBlue, thick]
+        (\xs-0.11, 3.42) .. controls (\xs+0.07, 3.18) and (\xs+0.07, 2.86) .. (\xs-0.11, 2.62);
+    \draw[smoothBlue, thick]
+        (\xs-0.02, 3.33) .. controls (\xs-0.15, 3.14) and (\xs-0.15, 2.90) .. (\xs-0.02, 2.71);
+
+    \fill[newGreenEdge] (\xs-0.39, 2.58) circle (2.4pt);
+    \fill[smoothBlue] (\xs+0.36, 3.68) circle (2.3pt);
+    \node[tinytext, text=smoothBlue, fill=white, fill opacity=0.88, text opacity=1,
+          inner sep=1.2pt, rounded corners=1pt, anchor=west] at (\xs+0.42, 3.74) {$Q{=}\phi(P)$};
+
+    \node[microtext, text=cuspRed] at (3.10, 4.82)
+        {Four $I_3$ cusp fibers over $\mathcal{C} = \{v(u^3 - v^3) = 0\}$};
+    \node[microtext, text=smoothBlue] at (\xs+0.32, 4.82) {\textbf{Smooth $E_b$}};
+
+    \node[compacttext, text=newGreenEdge, fill=white, fill opacity=0.95, text opacity=1,
+          draw=newGreenEdge!50, inner sep=1.6pt, rounded corners=1.4pt] at (2.12, 2.98)
+        {\textbf{Zero section $O=[1:-1:0]$}\\[-0.5pt](smooth locus)};
+
+    \draw[smoothBlue!60, dashed] (\xs, 1.48) -- (\xs, 0.42);
+    \fill[smoothBlue] (\xs, 0.42) circle (2.5pt);
+    \node[microtext, text=smoothBlue, below=3pt] at (\xs, 0.42) {\textbf{$b \notin \mathcal{C}$}};
+
+    \draw[->, thick] (0.04, 1.22) -- (0.04, 0.52) node[midway, right=2pt, font=\scriptsize] {$\pi_{\mathcal{H}}$};
+    \draw[thick] (-0.10, 0.42) -- (9.32, 0.42);
+    \node[font=\scriptsize\bfseries, anchor=west] at (9.36, 0.42) {$\mathbb{P}^1_b$};
+
+    \node[tinytext, text=black!72] at (4.70, -0.24)
+        {Away from $\{2,3\}\cup T_b\cup T_{\mathrm{ram}}$: good reduction at $\mathfrak{p}$ (additive primes free)};
+\end{scope}
+
+\begin{scope}[shift={(10.35, 0.55)}]
+    \node[paneltitle] at (2.56, 5.42)
+        {(b) Local resolution over $\pi^*\mathcal{C}$};
+
+    \fill[cuspRedFill!38, rounded corners=3pt] (0.00, 3.04) rectangle (5.12, 5.12);
+    \draw[cuspRed!65, thick, rounded corners=3pt] (0.00, 3.04) rectangle (5.12, 5.12);
+    \node[tinytext, text=cuspRed, anchor=north west] at (0.14, 5.04)
+        {\textbf{$X_n$ over $\mathcal{C}$}: node crossings};
+
+    \draw[cuspRed, line width=1.15pt] (1.26, 3.36) -- (3.86, 4.66);
+    \draw[cuspRed, line width=1.15pt] (1.26, 4.66) -- (3.86, 3.36);
+    \draw[cuspRed!80, line width=1.05pt, dashed] (2.56, 3.30) -- (2.56, 4.74);
+    \fill[white] (2.56, 4.01) circle (3.2pt);
+    \draw[cuspRed, very thick] (2.56, 4.01) circle (3.2pt);
+    \node[tinytext, text=cuspRed, anchor=west] at (2.72, 4.01) {singular locus};
+    \node[tinytext, text=black!74] at (2.56, 3.19) {$x_i y_i = t$ ($1 \le i \le k$)};
+
+    \draw[<-, very thick, excPurple] (1.55, 2.96) -- (1.55, 2.38)
+        node[midway, right=4pt, align=left, font=\fontsize{6.3}{7.3}\selectfont\bfseries, text=excPurple]
+        {$\rho : \widetilde{X}_n \to X_n$\\[-1pt](iso.\ on $X_n \setminus D_n$)};
+
+    \fill[priorGreenFill!40, rounded corners=3pt] (0.00, 0.00) rectangle (5.12, 2.30);
+    \draw[newGreenEdge!80, thick, rounded corners=3pt] (0.00, 0.00) rectangle (5.12, 2.30);
+    \node[tinytext, text=newGreenEdge, anchor=north west] at (0.14, 2.24)
+        {\textbf{$\widetilde{X}_n$}: smooth, GNC boundary $\widetilde{D}_n$};
+
+    \draw[excPurple, line width=1.45pt] (0.66, 0.98) .. controls (1.88, 1.28) and (3.24, 1.28) .. (4.46, 0.98);
+    \node[tinytext, text=excPurple] at (2.56, 1.54) {$E_{\mathrm{eff}} \ge 0$};
+
+    \draw[cuspRed, line width=1.1pt] (1.24, 0.56) -- (1.46, 1.54);
+    \draw[cuspRed, line width=1.1pt] (3.88, 0.56) -- (3.66, 1.54);
+    \draw[newGreenEdge, line width=1.35pt] (0.58, 0.72) -- (4.30, 0.72);
+    \node[tinytext, text=newGreenEdge, anchor=west] at (4.36, 0.72) {$\widetilde{O}_i$};
+
+    \fill[excPurple] (1.367, 1.119) circle (2.0pt);
+    \fill[excPurple] (3.753, 1.119) circle (2.0pt);
+    \fill[newGreenEdge] (1.276, 0.72) circle (2.0pt);
+    \fill[newGreenEdge] (3.844, 0.72) circle (2.0pt);
+
+    \node[tinytext, text=black!80] at (2.56, 0.27)
+        {$A_n = 8(K_{\tilde{X}_n}+\widetilde{D}_n) - \widetilde{H}_{\mathrm{tot}}$ big};
+
+    \node[compacttext, text=black!72] at (2.56, -0.24)
+        {Height cancellation (Lem.\ 2.3) $\implies$ Premise $(\mathrm{V}_{\mathrm{A}})$};
+\end{scope}
+
+\end{tikzpicture}
+}
+\caption{Geometric structure of the Hesse elliptic surface and its $n$-fold log resolution (Section~\ref{sec:logres}). (a)~The fibration $\mathcal{H} = \operatorname{Bl}_9(\PP^2) \to \PP^1_b$ has four Kodaira $I_3$ triangle fibers over $\mathcal{C} = \{v(u^3 - v^3) = 0\}$, and the zero section $O = [1:-1:0]$ meets every fiber transversely in its smooth locus. (b)~Over $\pi^*\mathcal{C}$, local node crossings $x_i y_i = t$ ($1 \le i \le k$) are resolved by $\rho : \widetilde{X}_n \to X_n$ (an isomorphism over $X_n \setminus D_n$) into a geometric normal-crossings boundary $\widetilde{D}_n$ (including strict transforms $\widetilde{O}_i$ of $O_i$) with effective logarithmic discrepancy $E_{\mathrm{eff}} \ge 0$ (Lemma~\ref{lem:logres}).}
+\label{fig:hesse-pencil}
+\end{figure}
+
+\subsection{Bigness of \texorpdfstring{$8 L_n - \widetilde{H}_{\mathrm{tot}}$}{8L\_n - H\_tot}, integral spreading, and master height inequality}
+
+On $X_n \subset Y_n = \PP^1 \times (\PP^2)^n$, define the very ample total height bundle
+\[
+  H_{\mathrm{tot}} \;:=\; n B + \sum_{i=1}^n J_i \;=\; \mathcal{O}_{Y_n}(n; 1, \dots, 1)\big|_{X_n},
+  \qquad
+  \widetilde{H}_{\mathrm{tot}} \;:=\; \rho^* H_{\mathrm{tot}},
+  \qquad
+  A_n \;:=\; 8 L_n - \widetilde{H}_{\mathrm{tot}}.
+\]
+
+\begin{lemma}[Bigness and exact Segre presentation]\label{lem:bigness}
+For every $n \ge 1$:
+\begin{enumerate}
+\item The line bundle $A_n = 8 L_n - \widetilde{H}_{\mathrm{tot}}$ is big on $\widetilde{X}_n$. Explicitly, there exists a $\Q$-effective divisor $G_{\mathcal{H}} \in |116 J - 41\sum_{a=1}^8 E_a|$ on $\mathcal{H}$ such that
+\begin{equation}\label{eq:6A-decomp}
+  6 A_n \;\sim\; \widetilde{H}_{\mathrm{tot}} + \rho^*\!\left(96 B + \sum_{i=1}^n p_i^*(7 O_{\mathcal{H}} + G_{\mathcal{H}})\right) + 48 E_{\mathrm{eff}}.
+\end{equation}
+\item One can compute globally generated line bundles $M_0, M_1$ over $\Q$ with $L_n \cong M_1 \otimes M_0^{-1}$, together with generating $\Q$-bases $\mathcal{S}_{M_1}, \mathcal{S}_{M_0}$ and the pulled-back ordered Segre monomials $\mathcal{S}_{\widetilde{H}_{\mathrm{tot}}}$ of $\prod_{i=1}^n \beta_i \alpha_i$ ($\beta_i \in \{u, v\}$, $\alpha_i \in \{x_i, y_i, z_i\}$), such that equipping $L_n$ with $(\mathcal{S}_{M_1}, \mathcal{S}_{M_0})$ and $A_n$ with $(\mathcal{S}_{M_1}^{\otimes 8},\, \mathcal{S}_{M_0}^{\otimes 8} \otimes \mathcal{S}_{\widetilde{H}_{\mathrm{tot}}})$ gives the exact identity
+\begin{equation}\label{eq:hesse-height-cancel}
+  h_{L_n}(\tilde{z}) - \frac{1}{8} h_{A_n}(\tilde{z})
+  \;=\; \frac{1}{8} \sum_{i=1}^n \bigl(h(b) + h_{\PP^2}(Q_i)\bigr)
+\end{equation}
+for every $\tilde{z} \in \widetilde{X}_n(\overline{\Q})$ with image $z = \rho(\tilde{z}) = (b, Q_1, \dots, Q_n) \in X_n(\overline{\Q})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By~\eqref{eq:eff-discrepancy}, $A_n \sim \rho^*\bigl(16 B + \sum_{i=1}^n p_i^*(8 O_{\mathcal{H}} + 7 B - J)\bigr) + 8 E_{\mathrm{eff}}$. On $\mathcal{H} = \operatorname{Bl}_9(\PP^2)$, substituting $B \sim 3J - \sum_{a=1}^9 E_a$ and $O_{\mathcal{H}} = E_9$ from~\eqref{eq:hesse-pic} gives
+\[
+  N_{\mathcal{H}} \;:=\; 8 O_{\mathcal{H}} + 7B - J \;=\; E_9 + 20J - 7\sum_{a=1}^8 E_a,
+\]
+whence $6 N_{\mathcal{H}} - (B + J) = 7 E_9 + R_1$, where $R_1 := 116 J - 41\sum_{a=1}^8 E_a$ is defined over $\Q$. From $J^2 = 1$, $J \cdot E_a = 0$, $E_a \cdot E_b = -\delta_{ab}$ we compute
+\[
+  R_1^2 \;=\; 116^2 - 8 \cdot 41^2 \;=\; 13456 - 13448 \;=\; 8,
+  \qquad
+  K_{\mathcal{H}} \cdot R_1 \;=\; -B \cdot R_1 \;=\; -(3 \cdot 116 - 8 \cdot 41) \;=\; -20.
+\]
+Since $(K_{\mathcal{H}} - R_1) \cdot J = -119 < 0$ and $J$ is nef, $h^2(\mathcal{H}, R_1) = h^0(\mathcal{H}, K_{\mathcal{H}} - R_1) = 0$. Since $\mathcal{H}$ is rational ($\chi(\mathcal{O}_{\mathcal{H}}) = 1$), Riemann--Roch yields
+\[
+  h^0(\mathcal{H}, R_1) \;\ge\; 1 + \frac{R_1^2 - K_{\mathcal{H}} \cdot R_1}{2} \;=\; 1 + \frac{8 + 20}{2} \;=\; 15 \;>\; 0,
+\]
+supplying a nonzero $\Q$-effective divisor $G_{\mathcal{H}} \in |R_1|$ with $6 N_{\mathcal{H}} \sim (B + J) + (7 O_{\mathcal{H}} + G_{\mathcal{H}})$. Flatness of $p_i : X_n \to \mathcal{H}$ ensures that $p_i^*(7 O_{\mathcal{H}} + G_{\mathcal{H}})$ is effective Cartier; summing over $i = 1, \dots, n$, adding $96 B$, and pulling back via $\rho$ yields~\eqref{eq:6A-decomp}. Because $H_{\mathrm{tot}}$ is very ample on $X_n$ and $\rho$ is birational, $H^0(X_n, H_{\mathrm{tot}}^{\otimes \ell}) \hookrightarrow H^0(\widetilde{X}_n, \widetilde{H}_{\mathrm{tot}}^{\otimes \ell})$ for all $\ell \ge 1$, so $\widetilde{H}_{\mathrm{tot}}$ is big and~\eqref{eq:6A-decomp} forces $A_n$ to be big.
+
+(2) Fix a projective embedding $\widetilde{X}_n \hookrightarrow \PP^N$ over $\Q$ and compute $m_0 \ge 1$ large enough that $M_0 := \mathcal{O}_{\widetilde{X}_n}(m_0)$ and $M_1 := L_n \otimes M_0$ are globally generated over $\Q$ (verified algorithmically via finite linear algebra on $H^0$ and a Gr\"obner-basis basepoint-freeness test). By Lemma~\ref{lem:segre-cancel} with $k = 8$, $h_{L_n}(\tilde{z}) - \frac{1}{8} h_{A_n}(\tilde{z}) = \frac{1}{8} h_{\mathcal{S}_{\widetilde{H}_{\mathrm{tot}}}}(\tilde{z})$, and repeated application of Lemma~\ref{lem:segre-add} to the Segre monomials $\mathcal{S}_{\widetilde{H}_{\mathrm{tot}}}$ gives $h_{\mathcal{S}_{\widetilde{H}_{\mathrm{tot}}}}(\tilde{z}) = n h(b) + \sum_{i=1}^n h_{\PP^2}(Q_i)$, proving~\eqref{eq:hesse-height-cancel}.
+\end{proof}
+
+\begin{lemma}[Integral spreading and exact contact preservation]\label{lem:spreading}
+For every $n \ge 1$, one can compute a finite set of places $S_n \subset M_{\Q}$ containing $\{\infty, 2, 3\}$ and proper models $(\widetilde{\mathcal{X}}_n, \widetilde{\mathcal{D}}_n)$ and $(\mathcal{X}_n, \mathcal{D}_n)$ over $\mathcal{O}_{\Q, S_n}$ such that:
+\begin{enumerate}
+\item $\mathcal{X}_n \subset \PP^1_{\mathcal{O}_{\Q, S_n}} \times (\PP^2_{\mathcal{O}_{\Q, S_n}})^n$ is defined by~\eqref{eq:Vn-eqs}, and $\mathcal{D}_n$ is the union of $\{v(u^3 - v^3) = 0\}$ and $\{x_i + y_i = z_i = 0\}$ ($1 \le i \le n$);
+\item $\widetilde{\mathcal{X}}_n$ is smooth and projective over $\mathcal{O}_{\Q, S_n}$, $\widetilde{\mathcal{D}}_n$ is a reduced relative normal-crossings divisor with generic fiber $\widetilde{D}_n$, and $\rho$ extends to a projective morphism inducing an isomorphism $\widetilde{\mathcal{X}}_n \setminus \widetilde{\mathcal{D}}_n \xrightarrow{\sim} \mathcal{X}_n \setminus \mathcal{D}_n$;
+\item for every number field $F$, every $z = (b, Q_1, \dots, Q_n) \in (X_n \setminus D_n)(F)$ with unique lift $\tilde{z} = \rho^{-1}(z)$, and every finite place $\mathfrak{q} \in M_F^0$ not above $S_n$,
+\begin{equation}\label{eq:contact-equiv}
+  \tilde{z} \bmod \mathfrak{q} \in \widetilde{\mathcal{D}}_n
+  \quad\Longleftrightarrow\quad
+  \mathfrak{q} \in T_b(F) \cup \bigcup_{i=1}^n B_{Q_i}(F).
+\end{equation}
+In particular, when $F = \Q(z) = \Q(\tilde{z})$,
+\begin{equation}\label{eq:N1-vs-wF}
+  N_{S_n}^{(1)}(\widetilde{D}_n, \tilde{z}) \;\le\; w_F\!\left(\Bigl(T_b(F) \cup \bigcup_{i=1}^n B_{Q_i}(F)\Bigr) \setminus \{\mathfrak{q} : \mathfrak{q} \mid 6\}\right).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Properties (1)--(2) follow by spreading out the finitely many explicit $\Q$-equations defining $\widetilde{X}_n$, $\widetilde{D}_n$, $\rho$, and $\rho^{-1}$ over finite affine covers of $\widetilde{X}_n$, $X_n \setminus D_n$, and $\widetilde{X}_n \setminus \widetilde{D}_n$. Start with $\{\infty, 2, 3\}$ and adjoin all rational primes dividing denominators of these defining equations, leading coefficients of a Gr\"obner basis for $\widetilde{X}_n$ (ensuring flatness, hence smoothness alongside Jacobian fiber smoothness), and polynomial certificates verifying the affine patch covers, image containment, overlap gluing, and mutual inverse identities $\rho \circ \rho^{-1} = \mathrm{id}$ and $\rho^{-1} \circ \rho = \mathrm{id}$. Finally, pass to a finite Galois splitting field over which the irreducible components of $\widetilde{D}_n$ and a finite \'etale normal-crossings atlas are defined, and adjoin all primes dividing that field's discriminant and the denominators of the Jacobian unit-ideal certificates on the \'etale cover; this yields a computable finite set $S_n$.
+
+For (3), at any $\mathfrak{q} \nmid S_n$, properness yields unique extensions $\tilde{z}_{\mathfrak{q}} \in \widetilde{\mathcal{X}}_n(\mathcal{O}_{F,\mathfrak{q}})$ and $z_{\mathfrak{q}} = \rho(\tilde{z}_{\mathfrak{q}}) \in \mathcal{X}_n(\mathcal{O}_{F,\mathfrak{q}})$. By the isomorphism $\widetilde{\mathcal{X}}_n \setminus \widetilde{\mathcal{D}}_n \xrightarrow{\sim} \mathcal{X}_n \setminus \mathcal{D}_n$ and separatedness of $\widetilde{\mathcal{X}}_n$, we have $\tilde{z}_{\mathfrak{q}} \bmod \mathfrak{q} \notin \widetilde{\mathcal{D}}_n \iff z_{\mathfrak{q}} \bmod \mathfrak{q} \notin \mathcal{D}_n$. By (1), $z_{\mathfrak{q}} \bmod \mathfrak{q} \in \mathcal{D}_n$ holds if and only if $b \bmod \mathfrak{q} \in \mathcal{C}$ or $Q_i \bmod \mathfrak{q} = O$ for some $i$, giving~\eqref{eq:contact-equiv}. Summing over $\mathfrak{q} \nmid S_n$ and noting $\{2,3\} \subset S_n$ proves~\eqref{eq:N1-vs-wF}.
+\end{proof}
+
+\begin{proposition}[Master height inequality on $X_n$]\label{prop:master-Xn}
+By Premise~$\VA$, for all integers $n \ge 1$ and $D_0 \ge 1$, one can algorithmically compute a proper closed $\Q$-subset $Z_n \subsetneq X_n$ containing $D_n$ and a positive integer $C_n$ such that every $z = (b, Q_1, \dots, Q_n) \in (X_n \setminus Z_n)(\overline{\Q})$ with coordinate field $F = \Q(z)$ of degree $d_F \le D_0$ satisfies
+\begin{equation}\label{eq:master-Xn}
+  \frac{1}{8}\sum_{i=1}^n \bigl(h(b) + h_{\PP^2}(Q_i)\bigr)
+  \;\le\; d(F) + w_F\!\left(\Bigl(T_b(F) \cup \bigcup_{i=1}^n B_{Q_i}(F)\Bigr) \setminus \{v : v \mid 6\}\right) + C_n.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Apply Premise~$\VA$ over $\Q$ to $(\widetilde{X}_n, \widetilde{D}_n, A_n)$ with model $(\widetilde{\mathcal{X}}_n, \widetilde{\mathcal{D}}_n)$ over $\mathcal{O}_{\Q, S_n}$ (Lemma~\ref{lem:spreading}), presentations from Lemma~\ref{lem:bigness}(2), degree bound $d' = D_0$, and $\eta = 1/8$. This computes a proper closed $\Q$-subset $\widetilde{Z}_n \subsetneq \widetilde{X}_n$ containing $\widetilde{D}_n$ and $C_n \in \Z_{\ge 1}$. Set $Z_n := \rho(\widetilde{Z}_n) \subset X_n$; by properness of $\rho$, $Z_n$ is closed, computable by projective elimination, contains $D_n$, and is proper in $X_n$ because $\rho$ is an isomorphism over $X_n \setminus D_n$. For any $z \in (X_n \setminus Z_n)(\overline{\Q})$, its unique lift $\tilde{z} = \rho^{-1}(z) \in (\widetilde{X}_n \setminus \widetilde{Z}_n)(\overline{\Q})$ has $\Q(\tilde{z}) = \Q(z) = F$; combining~\eqref{eq:VA}, \eqref{eq:hesse-height-cancel}, and~\eqref{eq:N1-vs-wF} yields~\eqref{eq:master-Xn}.
+\end{proof}
+
+\section{Grid Elimination and Proof of \texorpdfstring{Theorem~\ref{thm:elliptic}}{Theorem 1.1}}\label{sec:elliptic-proof}
+
+\subsection{Denominator-free Hesse normal form and dimension-free B\'ezout grid bound}
+
+For any smooth Hesse parameter $b \in \Aff^1(\overline{\Q}) \setminus \{1, \zeta_3, \zeta_3^2\}$, recall that $E_b \subset \PP^2$ is defined by $\mathcal{F}_b(x,y,z) = x^3 + y^3 + z^3 - 3bxyz = 0$ with $O = [1:-1:0]$.
+
+\begin{lemma}[Denominator-free Hesse normal form and computable exceptional base locus]\label{lem:hesse-normal-form}
+Let $n \ge 1$, and let $G(u, v; \mathbf{x}^{(1)}, \dots, \mathbf{x}^{(n)}) \in \Q[u, v; x^{(1)}, y^{(1)}, z^{(1)}; \dots; x^{(n)}, y^{(n)}, z^{(n)}]$ be a multihomogeneous polynomial of multidegree $(D_{\mathrm{base}}; D_1, \dots, D_n)$ on $Y_n = \PP^1 \times (\PP^2)^n$ that does not vanish identically on $X_n$. Define
+\[
+  \mathcal{B}_{\mathrm{exc}}(G) \;:=\; \bigl\{\, b \in \overline{\Q} \setminus \{1, \zeta_3, \zeta_3^2\} \;:\; G(b, 1; \mathbf{x}^{(1)}, \dots, \mathbf{x}^{(n)}) \equiv 0 \text{ on } E_b^n \,\bigr\}.
+\]
+Then $\mathcal{B}_{\mathrm{exc}}(G)$ is finite, and one can effectively compute a nonzero polynomial $P_G(b) \in \Q[b]$ whose roots outside $\{1, \zeta_3, \zeta_3^2\}$ are precisely $\mathcal{B}_{\mathrm{exc}}(G)$.
+\end{lemma}
+
+\begin{proof}
+Set $v = 1, u = b$, so $G_1(b; \mathbf{x}^{(1)}, \dots, \mathbf{x}^{(n)}) := G(b, 1; \mathbf{x}^{(1)}, \dots, \mathbf{x}^{(n)}) \in \Q[b][\mathbf{x}^{(1)}, \dots, \mathbf{x}^{(n)}]$. Since each cubic $\mathcal{F}_b(\mathbf{x}^{(i)})$ is monic in $(x^{(i)})^3$ with leading coefficient $1 \in \Q[b]$, repeatedly applying the rewrite rule
+\[
+  (x^{(i)})^3 \;\longmapsto\; 3 b x^{(i)} y^{(i)} z^{(i)} - (y^{(i)})^3 - (z^{(i)})^3 \qquad (1 \le i \le n)
+\]
+terminates in finitely many steps and outputs a canonical multihomogeneous polynomial $\overline{G} = \sum_{\boldsymbol{\alpha}} c_{\boldsymbol{\alpha}}(b)\, \mathbf{x}^{\boldsymbol{\alpha}} \equiv G_1 \pmod{(\mathcal{F}_b(\mathbf{x}^{(1)}), \dots, \mathcal{F}_b(\mathbf{x}^{(n)}))}$ with $\deg_{x^{(i)}}(\mathbf{x}^{\boldsymbol{\alpha}}) \in \{0,1,2\}$ for every $i$ and explicitly computed $c_{\boldsymbol{\alpha}}(b) \in \Q[b]$.
+
+For any smooth $b \notin \{1, \zeta_3, \zeta_3^2\}$, $E_b \subset \PP^2$ is an irreducible cubic, so $0 \to \mathcal{O}_{\PP^2}(D-3) \xrightarrow{\cdot \mathcal{F}_b} \mathcal{O}_{\PP^2}(D) \to \mathcal{O}_{E_b}(D) \to 0$ and $H^1(\PP^2, \mathcal{O}_{\PP^2}(D-3)) = 0$ give $(\overline{\Q}[x,y,z]/(\mathcal{F}_b))_D \xrightarrow{\sim} H^0(E_b, \mathcal{O}_{E_b}(D))$. Because $\mathcal{F}_b$ is monic of degree $3$ in $x$, the monomials $x^a y^c z^e$ with $a \in \{0,1,2\}$ and $a+c+e=D$ form a $\overline{\Q}$-basis of $H^0(E_b, \mathcal{O}_{E_b}(D))$. By the K\"unneth isomorphism, the reduced monomials $\mathbf{x}^{\boldsymbol{\alpha}}$ form a $\overline{\Q}$-basis of $H^0(E_b^n, \mathcal{O}(D_1, \dots, D_n))$. Hence $G(b,1;\cdot) \equiv 0$ on $E_b^n$ if and only if $c_{\boldsymbol{\alpha}}(b) = 0$ for all $\boldsymbol{\alpha}$. Since $G|_{X_n} \not\equiv 0$ and smooth fibers are dense in $X_n$, at least one $c_{\boldsymbol{\alpha}}(b) \neq 0$, and $P_G(b) := \gcd_{\boldsymbol{\alpha}} c_{\boldsymbol{\alpha}}(b) \in \Q[b] \setminus \{0\}$ has precisely $\mathcal{B}_{\mathrm{exc}}(G)$ as its root set outside $\{1, \zeta_3, \zeta_3^2\}$.
+\end{proof}
+
+\begin{lemma}[Dimension-free multihomogeneous B\'ezout grid bound on $E_b^n$]\label{lem:bezout-grid}
+Let $b \in \overline{\Q} \setminus \{1, \zeta_3, \zeta_3^2\}$ and let $G(\mathbf{x}^{(1)}, \dots, \mathbf{x}^{(n)}) \in \overline{\Q}[\mathbf{x}^{(1)}, \dots, \mathbf{x}^{(n)}]$ be a multihomogeneous polynomial of multidegree $(D_1, \dots, D_n)$ not vanishing identically on $E_b^n$. If a finite subset $\mathcal{Q} \subset E_b(\overline{\Q})$ satisfies $\mathcal{Q}^n \subseteq \{G = 0\}$, then
+\begin{equation}\label{eq:bezout-grid}
+  \#\mathcal{Q} \;\le\; 3 \max_{1 \le i \le n} D_i.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Induct on $n \ge 1$. For $n = 1$, $E_b \subset \PP^2$ is an irreducible cubic with $G|_{E_b} \not\equiv 0$, so B\'ezout's theorem gives $\#(E_b \cap \{G = 0\}) \le 3 D_1$ (and $\mathcal{Q} = \emptyset$ if $D_1 = 0$). For $n \ge 2$, suppose $\#\mathcal{Q} > 3\max_{1 \le i \le n} D_i$; in particular $\#\mathcal{Q} > 3 D_n$. For every $(Q_1, \dots, Q_{n-1}) \in \mathcal{Q}^{n-1}$, the degree-$D_n$ homogeneous polynomial $y \mapsto G(Q_1, \dots, Q_{n-1}, y)$ vanishes on all of $\mathcal{Q} \subset E_b$, so B\'ezout's theorem forces it to vanish identically on $E_b$. On the other hand, since $G|_{E_b^n} \not\equiv 0$, there exists $y_0 \in E_b(\overline{\Q})$ such that $G_0(\mathbf{x}^{(1)}, \dots, \mathbf{x}^{(n-1)}) := G(\mathbf{x}^{(1)}, \dots, \mathbf{x}^{(n-1)}, y_0)$ does not vanish identically on $E_b^{n-1}$. Since $G_0$ vanishes on $\mathcal{Q}^{n-1}$, the induction hypothesis yields $\#\mathcal{Q} \le 3\max_{1 \le i \le n-1} D_i \le 3\max_{1 \le i \le n} D_i$, a contradiction.
+\end{proof}
+
+\subsection{Effective closure on exceptional smooth Hesse fibers}
+
+For each computable smooth parameter $b \in \mathcal{B}_{\mathrm{exc}}(G)$, $Z_n$ may contain the entire fiber $E_b^n$. We close every such fixed fiber directly over $K_b := \Q(b)$ via Premise~$\VA$, retaining full uniformity in $K$ and $S$.
+
+\begin{proposition}[Effective closure on a fixed smooth Hesse fiber $E_b^n$]\label{prop:fixed-fiber}
+Fix $d \ge 1$, a rational $0 < \delta < 1/2$, an integer $n \ge \lceil 16\,C(d,\delta)\rceil + 1$ (with $D_0 = 72d$ and $C(d,\delta)$ as in~\eqref{eq:C-d-delta}), and an algebraic parameter $b \in \overline{\Q} \setminus \{1, \zeta_3, \zeta_3^2\}$ given via its primitive irreducible minimal polynomial $f_b \in \Z[T]$. By Premise~$\VA$, one can effectively compute a positive integer $M_{\mathrm{fib}}(b; d, \delta, n)$ (depending only on $f_b$ and $(d, \delta, n)$, hence identical for all Galois conjugates of $b$) with the following property: for any number field $F \supseteq K_b := \Q(b)$ with $[F:\Q] \le D_0$ and any finite subset $\mathcal{Q} \subset E_b(F) \setminus \{O\}$ such that $K_b(Q) = F$ for every $Q \in \mathcal{Q}$ and every $n$-tuple $(Q_1, \dots, Q_n) \in \mathcal{Q}^n$ satisfies
+\begin{equation}\label{eq:fiber-hyp}
+  d(F) + w_F\!\left(\Bigl(T_b(F) \cup \bigcup_{i=1}^n B_{Q_i}(F)\Bigr) \setminus \{v : v \mid 6\}\right)
+  \;\le\; C(d, \delta) \min_{1 \le i \le n} \bigl(1 + h(b) + h_{\PP^2}(Q_i)\bigr),
+\end{equation}
+one has $\#\mathcal{Q} \le M_{\mathrm{fib}}(b; d, \delta, n)$.
+\end{proposition}
+
+\begin{proof}
+Work over the fixed computable field $K_b = \Q(b) \cong \Q[T]/(f_b)$. Since $b \notin \{1, \zeta_3, \zeta_3^2\}$, $E_b^n$ is smooth, projective, and geometrically integral over $K_b$ with $K_{E_b^n} \cong \mathcal{O}_{E_b^n}$. Letting $\operatorname{pr}_i : E_b^n \to E_b$ be the $i$-th projection and $O_i := \operatorname{pr}_i^*(O)$, the reduced divisor $D_b := \sum_{i=1}^n O_i$ has strict normal crossings and $L_b := K_{E_b^n} + D_b = \sum_{i=1}^n O_i$.
+
+\emph{Step 1 (Exact height presentations).} With $W = x + y + bz$, $X = az - b^2 W$, $Y = a(x-y)$, and $a = \frac{4}{3}(b^3 - 1) \neq 0$ as in~\eqref{eq:hesse-weierstrass}, substituting $x+y = W - bz$ into $\mathcal{F}_b = 0$ on $W = 0$ gives $(1 - b^3)z^3 = 0$, so $\operatorname{div}_{E_b}(W) = 3O$ and $\mathcal{O}_{E_b}(3O) \cong \mathcal{O}_{\PP^2}(1)|_{E_b}$ is globally generated by $\{x,y,z\}$. Rearranging~\eqref{eq:hesse-weierstrass} as $W(Y^2 - A_b X W - B_b W^2) = X^3$, we see that at $O$ one has $\ord_O(W) = 3$, $\ord_O(X) = 1$, and $W = X = 0$ has no other solution on $E_b$; hence the global sections $[s_0 : s_1]$ of $\mathcal{O}_{E_b}(2O)$ given by $[W : X]$ away from $O$ and $[X^2 : Y^2 - A_b X W - B_b W^2]$ near $O$ form a basepoint-free presentation over $K_b$. On $E_b^n$, set
+\[
+  M_b := 3 L_b = \bigotimes_{i=1}^n \operatorname{pr}_i^*\mathcal{O}_{\PP^2}(1)|_{E_b},
+  \qquad
+  N_b := 2 L_b = \bigotimes_{i=1}^n \operatorname{pr}_i^*\mathcal{O}_{E_b}(2O),
+\]
+equipped with their $3^n$- and $2^n$-section Segre presentations. Presenting $L_b = M_b - N_b$ and the ample bundle $\mathcal{A}_b := 4 L_b - M_b = L_b = 3 M_b - 4 N_b$ via Segre powers, Lemma~\ref{lem:segre-add} yields
+\begin{equation}\label{eq:fiber-cancel}
+\begin{aligned}
+  h_{L_b}(Q) - \frac{1}{4} h_{\mathcal{A}_b}(Q)
+  &\;=\; \bigl(h_{M_b}(Q) - h_{N_b}(Q)\bigr) - \frac{1}{4}\bigl(3 h_{M_b}(Q) - 4 h_{N_b}(Q)\bigr) \\
+  &\;=\; \frac{1}{4} h_{M_b}(Q) \;=\; \frac{1}{4} \sum_{i=1}^n h_{\PP^2}(Q_i)
+\end{aligned}
+\end{equation}
+for every $Q = (Q_1, \dots, Q_n) \in E_b^n(\overline{\Q})$.
+
+\emph{Step 2 (Smooth integral model and Premise~$\VA$).} Let $S_b \subset M_{K_b}$ consist of all archimedean places, all places dividing $6$, and $T_b(K_b)$. Over $\mathcal{O}_{K_b, S_b}$, equation~\eqref{eq:hesse-cubic} defines a smooth projective model $\mathcal{E}_b \subset \PP^2_{\mathcal{O}_{K_b, S_b}}$ with smooth zero section $\underline{O} = [1:-1:0]$. On $(\mathcal{E}_b^n, \mathcal{D}_b)$ ($\mathcal{D}_b = \sum_{i=1}^n \operatorname{pr}_i^*\underline{O}$), any $Q \in (E_b \setminus \{O\})^n(F)$ with $K_b(Q) = F$ satisfies
+\begin{equation}\label{eq:fiber-N1}
+  N_{S_b}^{(1)}(D_b, Q)
+  \;=\; w_F\!\left(\bigcup_{i=1}^n B_{Q_i}(F) \setminus \{v : v \mid S_b\}\right)
+  \;\le\; w_F\!\left(\Bigl(T_b(F) \cup \bigcup_{i=1}^n B_{Q_i}(F)\Bigr) \setminus \{v : v \mid 6\}\right).
+\end{equation}
+Apply Premise~$\VA$ over $K_b$ to $(E_b^n, D_b, \mathcal{A}_b)$ with model $(\mathcal{E}_b^n, \mathcal{D}_b)$, $d' = D_0$, and $\eta = 1/4$ to compute a proper closed $K_b$-subset $Z_b' \subsetneq E_b^n$ containing $D_b$ and $C_b' \in \Z_{\ge 1}$.
+
+\emph{Step 3 (Height-versus-grid dichotomy).} By~\cite[Proposition~1.6.6]{BG06} and Jensen's formula, $e^{[\Q(b):\Q]h(b)} = M(f_b) \le \|f_b\|_1$. Let $U_b \in \Z_{\ge 1}$ be the least positive integer with $2^{U_b} \ge \|f_b\|_1$, so $h(b) \le U_b \log 2 < U_b$. Write $H(Q_i) := 1 + h(b) + h_{\PP^2}(Q_i) \ge 1$. For any $Q \in \mathcal{Q}^n \setminus Z_b'$, since $K_b(Q) = F$ and $[F:K_b] \le D_0$, combining~\eqref{eq:VA}, \eqref{eq:fiber-cancel}, \eqref{eq:fiber-N1}, and~\eqref{eq:fiber-hyp} gives
+\[
+  \frac{1}{4}\sum_{i=1}^n \bigl(H(Q_i) - 1 - h(b)\bigr) \;\le\; C(d, \delta) \min_{1 \le i \le n} H(Q_i) + C_b'.
+\]
+Put $H_{\max} := \max_i H(Q_i)$ and $H_{\min} := \min_i H(Q_i)$. Since $n - 1 \ge 16\, C(d,\delta)$, we obtain $\frac{1}{4} H_{\max} + 3 C(d,\delta) H_{\min} \le C_b' + \frac{n}{4}(1 + U_b)$, so every coordinate obeys $H(Q_i) \le H_b' := 4 C_b' + n(1 + U_b) \in \Z_{\ge 1}$.
+
+Split $\mathcal{Q} = \mathcal{Q}_{\mathrm{low}} \sqcup \mathcal{Q}_{\mathrm{high}}$ according to $H(Q) \le H_b'$ or $> H_b'$. Lemma~\ref{lem:northcott}(2) gives $\#\mathcal{Q}_{\mathrm{low}} \le 3\, N_{\mathrm{North}}(D_0, H_b')^2$. Every tuple in $\mathcal{Q}_{\mathrm{high}}^n$ has $H_{\max} > H_b'$ and thus lies in $Z_b'$. Applying the monic $(x^{(i)})^3$-reduction of Lemma~\ref{lem:hesse-normal-form} over $K_b$ to the defining equations of $Z_b'$ selects a computable multihomogeneous polynomial $G_b'$ of multidegree $(D'_{b,1}, \dots, D'_{b,n})$ vanishing on $Z_b'$ and not identically on $E_b^n$. By Lemma~\ref{lem:bezout-grid}, $\#\mathcal{Q}_{\mathrm{high}} \le 3\max_{1 \le i \le n} D'_{b,i}$. Taking $M_{\mathrm{fib}}(b; d, \delta, n) := 3\, N_{\mathrm{North}}(D_0, H_b')^2 + 3\max_i D'_{b,i}$ completes the proof.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:elliptic}}{Theorem 1.1} and its corollaries}
+
+\begin{proof}[Proof of Theorem~\ref{thm:elliptic}]
+Fix $d \ge 1$ and $\varepsilon > 0$ (passing to a smaller rational $\varepsilon_0 \in (0, \varepsilon]$ if $\varepsilon \notin \Q$, with $\varepsilon_0 = \varepsilon$ for rational $\varepsilon$). Set $D_0 := 72d$, and let $\delta := \min(1/4, \varepsilon_0/(2D_0))$ for the general $S$-integral bound (or $\delta := 1/4$ when $S = \emptyset$), so $\delta \in \Q \cap (0, 1/4]$. Compute $C(d, \delta) := 3 D_0(D_0 + 1) + 5 + 2/\delta$ and $n := \lceil 16\, C(d, \delta)\rceil + 1$.
+
+\emph{Step 1 (Computable global bounds).} Proposition~\ref{prop:master-Xn} computes a proper closed $\Q$-subset $Z_n \subsetneq X_n$ containing $D_n$ and a positive integer $C_n$ satisfying~\eqref{eq:master-Xn}. Testing a computable generating set of multihomogeneous equations of $Z_n$ in $Y_n$ via Lemma~\ref{lem:hesse-normal-form} produces a multihomogeneous polynomial $G$ of multidegree $(D_{\mathrm{base}}; D_1, \dots, D_n)$ vanishing on $Z_n$ and not identically on $X_n$, together with a nonzero integer polynomial $P \in \Z[b]$ proportional to $P_G$ whose roots outside $\{1, \zeta_3, \zeta_3^2\}$ are $\mathcal{B}_{\mathrm{exc}}(G)$. Set
+\[
+  H_0 := 8 C_n + n \in \Z_{\ge 1}, \qquad
+  M_{\mathrm{gen}}(d, \delta) := 3\, N_{\mathrm{North}}(D_0, H_0)^2 + 3\max_{1 \le i \le n} D_i.
+\]
+Factor $P$ in $\Z[b]$ into primitive irreducible factors coprime to $b^3 - 1$, compute $M_{\mathrm{fib}}(b_f; d, \delta, n)$ via Proposition~\ref{prop:fixed-fiber} for each factor $f$ (with any root $b_f$ of $f$), and set
+\[
+  M_*(d, \delta) \;:=\; \max\!\left(M_{\mathrm{gen}}(d, \delta),\; \max_{b \in \mathcal{B}_{\mathrm{exc}}(G)} M_{\mathrm{fib}}(b; d, \delta, n)\right) \;\in\; \Z_{\ge 1}
+\]
+(with the inner maximum understood as $0$ if $\mathcal{B}_{\mathrm{exc}}(G) = \emptyset$).
+
+\emph{Step 2 (Bounding any finite subset $\mathcal{P} \subseteq \mathcal{I}(E/K, S)$).} Let $N := \#\mathcal{P}$. Assuming $N > 12$ (otherwise the bound holds trivially), choose $b, \phi$ via Lemma~\ref{lem:twist-field} and apply Proposition~\ref{prop:hesse-tuples} with parameter $\delta$. We obtain a subfield $F \subseteq L'$ ($[F:\Q] \le D_0$) and a nonempty subset $\mathcal{P}_* \subseteq \mathcal{P}$ satisfying~\eqref{eq:Pstar-size} and~\eqref{eq:tuple-contact-bound}, so $\mathcal{Q} := \phi(\mathcal{P}_*) \subset E_b(F) \setminus \{O\}$ has $\#\mathcal{Q} = \#\mathcal{P}_*$ and $\Q(b, Q) = F$ for every $Q \in \mathcal{Q}$.
+
+We claim $\#\mathcal{Q} \le M_*(d, \delta)$:
+\begin{itemize}
+\item \emph{Case 1: $b \in \mathcal{B}_{\mathrm{exc}}(G)$.} Then $K_b \subseteq F$, $K_b(Q) = \Q(b, Q) = F$ for all $Q \in \mathcal{Q}$, and~\eqref{eq:tuple-contact-bound} is precisely~\eqref{eq:fiber-hyp}, so Proposition~\ref{prop:fixed-fiber} yields $\#\mathcal{Q} \le M_{\mathrm{fib}}(b; d, \delta, n) \le M_*(d, \delta)$.
+\item \emph{Case 2: $b \notin \mathcal{B}_{\mathrm{exc}}(G)$.} For any tuple $(P_1, \dots, P_n) \in \mathcal{P}_*^n$ whose image $z = (b, Q_1, \dots, Q_n)$ lies outside $Z_n$, combining~\eqref{eq:master-Xn} and~\eqref{eq:tuple-contact-bound} gives
+\[
+  \frac{1}{8}\sum_{i=1}^n \bigl(H(P_i) - 1\bigr) \;\le\; C(d, \delta)\min_{1 \le i \le n} H(P_i) + C_n.
+\]
+With $H_{\max} := \max_i H(P_i)$ and $H_{\min} := \min_i H(P_i)$, the choice $n - 1 \ge 16\, C(d,\delta)$ forces $\frac{1}{8} H_{\max} + C(d,\delta) H_{\min} \le C_n + \frac{n}{8}$, hence $H_{\max} \le 8 C_n + n = H_0$. Splitting $\mathcal{Q} = \mathcal{Q}_{\mathrm{low}} \sqcup \mathcal{Q}_{\mathrm{high}}$ at $1 + h(b) + h_{\PP^2}(Q) \le H_0$, Lemma~\ref{lem:northcott}(2) bounds $\#\mathcal{Q}_{\mathrm{low}} \le 3\, N_{\mathrm{North}}(D_0, H_0)^2$, while every tuple in $\mathcal{Q}_{\mathrm{high}}^n$ maps into $Z_n \subseteq \{G = 0\}$, so Lemma~\ref{lem:bezout-grid} applied to $G(b,1;\cdot) \not\equiv 0$ on $E_b^n$ gives $\#\mathcal{Q}_{\mathrm{high}} \le 3\max_i D_i$. Thus $\#\mathcal{Q} \le M_{\mathrm{gen}}(d,\delta) \le M_*(d,\delta)$.
+\end{itemize}
+
+\emph{Step 3 (Inversion).} Combining $\#\mathcal{P}_* = \#\mathcal{Q} \le M_*(d, \delta)$ with~\eqref{eq:Pstar-size} gives
+\[
+  N \;\le\; 12 + \frac{2 \cdot 2^{D_0!}}{\delta}\, M_*(d, \delta)\,(1 - \delta)^{-D_0 s}.
+\]
+For $s = 0$ ($\delta = 1/4$), this yields $B_{\mathrm{eff}}(d) := 12 + 8 \cdot 2^{D_0!} M_*(d, 1/4)$. For general $s$, Lemma~\ref{lem:compression} gives $(1 - \delta)^{-D_0 s} \le \exp(2 D_0 \delta s) \le \exp(\varepsilon s)$, giving~\eqref{eq:main-ell} with $C_{\mathrm{eff}}^{\mathrm{ell}}(d, \varepsilon) := 12 + (2 \cdot 2^{D_0!}/\delta) M_*(d, \delta)$. Since this holds for every finite subset $\mathcal{P} \subseteq \mathcal{I}(E/K, S)$, it holds for $\mathcal{I}(E/K, S)$ itself; the first inequality in~\eqref{eq:main-ell} follows immediately from $E(\OKS)^{\min} \subseteq \mathcal{I}(E/K, S)$.
+\end{proof}
+
+\begin{corollary}[Minimal Weierstrass integral points and Buzzard's question]\label{cor:buzzard}
+Assuming Premise~$\VA$ (\cite[Theorem~A]{OAI26}), for every $d \ge 1$, every number field $K$ with $[K:\Q] \le d$, and every elliptic curve $E/K$, $\#E(\OK)^{\min} \le B_{\mathrm{eff}}(d)$. In particular, every global minimal Weierstrass elliptic curve over $\Q$ has at most $B_{\mathrm{eff}}(1)$ integral points, settling Buzzard's unboundedness question~\cite{Buz10} in the negative with an effective constant independent of rank and reduction type.
+\end{corollary}
+
+\begin{proof}
+Immediate from Theorem~\ref{thm:elliptic} with $S = \emptyset$, since over $\Q$ (or any PID) $E(\OK)^{\min}$ is the exact set of integer points on a global minimal Weierstrass model.
+\end{proof}
+
+\begin{corollary}[Uniform and subexponential bounds for Mordell's equation]\label{cor:mordell}
+Assuming Premise~$\VA$ (\cite[Theorem~A]{OAI26}), let $d \ge 1$ and let $\varepsilon > 0$ be real. For every number field $K$ with $[K:\Q] \le d$, every finite set $S \subset M_K^0$ of $s \ge 0$ finite places, and every $k \in \OKS \setminus \{0\}$, put
+\[
+  s_6(k; S) \;:=\; \#\bigl\{\, v \in M_K^0 \setminus S \;:\; v \nmid 6,\; \ord_v(k) \in 6\Z_{\ge 1} \,\bigr\}.
+\]
+Then
+\begin{equation}\label{eq:mordell-S}
+  \#\bigl\{(x, y) \in \OKS^2 : y^2 = x^3 + k\bigr\}
+  \;\le\; C_{\mathrm{eff}}^{\mathrm{ell}}(d, \varepsilon)\,3^{\lceil 2d\varepsilon\rceil}\,\exp\bigl(\varepsilon(s + s_6(k; S))\bigr),
+\end{equation}
+with constant effectively computable for every rational $\varepsilon > 0$. In particular, for every nonzero integer $k \in \Z$ such that $\ord_p(k) \notin 6\Z_{\ge 1}$ for every prime $p \ge 5$ (including all $k$ sixth-power-free outside $\{2,3\}$),
+\begin{equation}\label{eq:mordell-Z}
+  \#\bigl\{(x, y) \in \Z^2 : y^2 = x^3 + k\bigr\} \;\le\; 8\,C_{\mathrm{eff}}^{\mathrm{ell}}(1, 1).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The curve $E_k : y^2 = x^3 + k$ has discriminant $\Delta(E_k) = -2^4 3^3 k^2$. Set $S' := S \cup \{v \mid 6\} \cup \{v \notin S : v \nmid 6,\, \ord_v(k) \in 6\Z_{\ge 1}\}$, so $\#S' \le s + s_6(k; S) + 2d$. At any $v \notin S'$, we have $v \nmid 6$ and $\ord_v(k) \ge 0$. If $\ord_v(k) = 0$, then $v \nmid \Delta(E_k)$ and $y^2 = x^3 + k$ is already smooth and minimal at $v$, so every $(x,y) \in \OKS^2$ reduces away from $O_{E_k}$. If $\ord_v(k) = 6q + r_v$ with $1 \le r_v \le 5$, scaling by $\pi_v^{-q}$ produces a minimal model whose discriminant has valuation $2 r_v \in \{2,4,6,8,10\}$, so $E_k$ has additive bad reduction at $v$. Thus every $(x,y) \in \OKS^2$ on $E_k$ lies in $\mathcal{I}(E_k/K, S')$. Applying Theorem~\ref{thm:elliptic} to $(E_k, S')$ gives $\#\mathcal{I}(E_k/K, S') \le C_{\mathrm{eff}}^{\mathrm{ell}}(d,\varepsilon)\,e^{2d\varepsilon}\exp(\varepsilon(s + s_6(k;S)))$, whence~\eqref{eq:mordell-S} follows via $e^{2d\varepsilon} \le 3^{\lceil 2d\varepsilon\rceil}$, and specializing directly to $d=1, s=0, s_6=0, \varepsilon=1$ gives~\eqref{eq:mordell-Z} since $e^2 < 8$. (Charging $s_6(k;S)$ is sharp in principle: $k = c^6 k_0$ with $\rank E_{k_0}(\Q) \ge 1$ yields unboundedly many integer solutions as $c$ varies.)
+\end{proof}
+
+\begin{corollary}[Rank-free uniform bounds across all twist families]\label{cor:twists}
+Assuming Premise~$\VA$ (\cite[Theorem~A]{OAI26}), for every $d \ge 1$, every real $\varepsilon > 0$, every elliptic curve $E_0/K$ with $[K:\Q] \le d$, and every set $S \subset M_K^0$ of $s$ finite places, every twist $E/K$ of $E_0$ (quadratic, cubic, quartic, or sextic) obeys~\eqref{eq:main-ell} (with constant effectively computable for rational $\varepsilon > 0$), completely independent of its Mordell--Weil rank and the number of additive primes introduced by twisting.
+\end{corollary}
+
+\begin{proof}
+Immediate from Theorem~\ref{thm:elliptic}, as all twist-induced additive primes lie in $\Bad(E)$.
+\end{proof}
+
+\begin{remark}[Strictness of $E(\OKS)^{\min} \subseteq \mathcal{I}(E/K, S)$, compatibility with~\cite{Abr97,Buz10}, and necessity of good-place minimality]\label{rem:strict-inclusion}
+Even for $K = \Q$ and $S = \emptyset$, the inclusion $E(\Z)^{\min} \subsetneq \mathcal{I}(E/\Q, \emptyset)$ can be strict: on the globally minimal curve $y^2 = x^3 + x + 1$ ($\Delta = -2^4 \cdot 31$), the integral point $P = (0,1)$ doubles to $2P = (1/4, -9/8)$, which is integral at every good prime $p \notin \{2, 31\}$ yet non-integral at the bad prime $2$. This also explains why neither Abramovich's twist examples~\cite[\S\S3--4, Proposition~1]{Abr97} nor the constructions discussed in Buzzard's thread~\cite{Buz10} contradict Theorem~\ref{thm:elliptic} or Corollary~\ref{cor:twists}: in~\cite[\S4, Proposition~1]{Abr97}, passing to a semistable model removes the additive identity component at additive primes so that minimal integral points fail to be \emph{stably} integral (showing that stably integral bounds miss twists, not that minimal models have unboundedly many integral points), whereas the unbounded integral-point examples in~\cite{Buz10} arise from non-minimal rescalings $(x,y) \mapsto (t^2 x, t^3 y)$. Indeed, for an arbitrary integral Weierstrass model $\mathcal{W}$ of $E/\OK$, letting $S_{\mathrm{nm}}(\mathcal{W})$ denote the set of \emph{good-reduction} places outside $S$ where $\mathcal{W}$ is not locally minimal, Theorem~\ref{thm:elliptic} gives $\#\mathcal{W}^{\mathrm{aff}}(\OKS) \le C_{\mathrm{eff}}^{\mathrm{ell}}(d,\varepsilon)\exp(\varepsilon(s + \#S_{\mathrm{nm}}(\mathcal{W})))$, and charging $S_{\mathrm{nm}}(\mathcal{W})$ is sharp because scaling a positive-rank curve by $(x,y) \mapsto (t^2 x, t^3 y)$ clears denominators of arbitrarily many rational points.
+\end{remark}
+
+\section{Subexponential Counts for Unit, \texorpdfstring{$S$}{S}-Unit, and Thue--Mahler Equations}\label{sec:unit-thue}
+
+We now apply Lemma~\ref{lem:compression}, Lemma~\ref{lem:hadamard}, and Premise~$\VA$ on $(\PP^1_{\Z})^n$ with boundary $\sum_{i=1}^n \pi_i^*([0]+[1]+[\infty])$. Because $(\PP^1_{\Z})^n$ is smooth and proper over $\Z$ with strict normal-crossings boundary over every prime, neither resolution of singularities nor excluded model primes are required.
+
+\subsection{Valuation compression and Cartesian-grid elimination on \texorpdfstring{$(\PP^1)^n$}{(P1)\^{}n}}\label{subsec:val-comp}
+
+Let $K$ be a number field with $[K:\Q] \le d$, let $\Gamma \subset (K^\times)^2$ be a multiplicative subgroup with $\dim_{\Q}(\Gamma \otimes_{\Z} \Q) \le r$ (whose full $K$-rational division group $\overline{\Gamma}_K := \{g \in (K^\times)^2 : g^\ell \in \Gamma \text{ for some } \ell \ge 1\}$ has the same rational rank $\le r$, so the bound applies equally to $\overline{\Gamma}_K$), and let $(a,b) \in (K^\times)^2$. Any solution $(x,y) \in (a,b)\Gamma$ to $x + y = 1$ is determined by $u := x \in K \setminus \{0,1\}$ with $(x,y) = (u, 1-u)$; set $\mathcal{U}_{\mathrm{all}} := \{u \in K \setminus \{0,1\} : (u, 1-u) \in (a,b)\Gamma\}$.
+
+\begin{lemma}[Valuation compression for finite subsets of unit solutions]\label{lem:val-compression}
+Let $\mathcal{U} \subseteq \mathcal{U}_{\mathrm{all}}$ be a nonempty finite subset of cardinality $N \ge 1$, and let $0 < \delta < 1/2$. Put $H(u) := 1 + h(u)$. There exist a subfield $F \subseteq K$ ($d_F = [F:\Q] \le d$) and a nonempty subset $\mathcal{U}_* \subseteq \mathcal{U}$ such that:
+\begin{enumerate}
+\item $\Q(u) = F$ for every $u \in \mathcal{U}_*$;
+\item $\#\mathcal{U}_* \ge \dfrac{\delta}{2 \cdot 2^{d!}}(1 - \delta)^{r+1} N$;
+\item writing $B(u) := \{v \in M_F^0 : u \bmod v \in \{0,1,\infty\}\}$ on $\PP^1_{\OF}$ and $U_* := \bigcup_{u \in \mathcal{U}_*} B(u)$, we have
+\begin{equation}\label{eq:val-compression}
+  w_F(U_*) \;\le\; \frac{6}{\delta}\min_{u \in \mathcal{U}_*}\bigl(1 + h(u)\bigr).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Partition $\mathcal{U}$ by the subfield $\Q(u) \subseteq K$; by Lemma~\ref{lem:subfields}, some fiber $\mathcal{U}_0 := \{u \in \mathcal{U} : \Q(u) = F\}$ has $\#\mathcal{U}_0 \ge N / 2^{d!}$. For $u \in \mathcal{U}_0$ and $v \in M_F^0$, reduction on $\PP^1_{\OF}$ satisfies $u \bmod v = 0 \iff \ord_v(u) > 0$, $u \bmod v = 1 \iff \ord_v(1-u) > 0$, and $u \bmod v = \infty \iff \ord_v(u) < 0$ (which forces $\ord_v(1-u) = \ord_v(u) < 0$); hence
+\begin{equation}\label{eq:Bu-val}
+  v \in B(u) \quad\Longleftrightarrow\quad \bigl(\ord_v(u),\, \ord_v(1-u)\bigr) \neq (0,0).
+\end{equation}
+Writing $B(u) = B_0(u) \cup B_1(u) \cup B_\infty(u)$, we have $w_F(B_\infty(u)) \le h(u)$, $w_F(B_0(u)) \le h(u^{-1}) = h(u)$, and $w_F(B_1(u)) \le h((1-u)^{-1}) = h(1-u) \le h(u) + \log 2$, so
+\[
+  w_F\bigl(B(u)\bigr) \;\le\; 3h(u) + \log 2 \;<\; 3 H(u).
+\]
+
+Consider the additive valuation map $\val_K : (K^\times)^2 \to \bigoplus_{w \in M_K^0} \Q^2$, $(x,y) \mapsto (\ord_w(x), \ord_w(y))_w$. Since $\val_K$ kills roots of unity, $\dim_{\Q}\operatorname{span}_{\Q}(\val_K(\Gamma)) \le r$, so the $\Q$-subspace
+\[
+  V_K \;:=\; \operatorname{span}_{\Q}\bigl(\{\val_K(a,b)\} \cup \val_K(\Gamma)\bigr) \;\subset\; \bigoplus_{w \in M_K^0} \Q^2
+\]
+has $\dim_{\Q} V_K \le r + 1$ and contains $\val_K(u, 1-u)$ for every $u \in \mathcal{U}_0$. Define the injective $\Q$-linear map
+\[
+  \iota_{F,K} : \bigoplus_{v \in M_F^0} \Q^2 \hookrightarrow \bigoplus_{w \in M_K^0} \Q^2,
+  \qquad (x_v, y_v)_v \longmapsto \bigl(e(w|v) x_v,\, e(w|v) y_v\bigr)_{w \mid v},
+\]
+where $e(w|v) \ge 1$ is the ramification index. For every $u \in \mathcal{U}_0$, $\iota_{F,K}(\val_F(u, 1-u)) = \val_K(u, 1-u) \in V_K$, so the vectors $z(u) := \val_F(u, 1-u)$ lie in $V_F := \iota_{F,K}^{-1}(V_K)$ of dimension at most $r + 1$. By~\eqref{eq:Bu-val}, the coordinate projections $\ell_v : V_F \to \Q^2$ satisfy $v \in B(u) \iff \ell_v(z(u)) \neq (0,0)$. Applying Lemma~\ref{lem:compression} to $\mathcal{U}_0$ with $C = 3$ and $R = r + 1$ gives $\mathcal{U}_*$ satisfying (1)--(3).
+\end{proof}
+
+\begin{lemma}[Cartesian-grid elimination on $(\PP^1)^n$]\label{lem:p1-grid}
+Let $G \in \Q[X_1, Y_1; \dots; X_n, Y_n]$ be a nonzero multihomogeneous polynomial of multidegree $(D_1, \dots, D_n)$. If a finite subset $W \subset \PP^1(\overline{\Q})$ satisfies $W^n \subseteq \{G = 0\}$, then $\#W \le \max_{1 \le i \le n} D_i$. Moreover, given a finite system of homogeneous defining equations $R_1, \dots, R_t$ over $\Q$ for a proper closed subset $Z \subsetneq (\PP^1_{\Q})^n$ in its Segre embedding $\sigma_n : (\PP^1)^n \hookrightarrow \PP^{2^n-1}$, one can effectively compute a nonzero multihomogeneous polynomial $G$ vanishing on $Z$ and hence an explicit upper bound $D_{\max}(Z) := \max_i D_i$ for every $W$ with $W^n \subseteq Z(\overline{\Q})$.
+\end{lemma}
+
+\begin{proof}
+Induct on $n \ge 1$. For $n = 1$, a nonzero binary form of degree $D_1$ has at most $D_1$ roots in $\PP^1(\overline{\Q})$. For $n \ge 2$, write $G = \sum_{j=0}^{D_n} G_j(X_1, Y_1; \dots; X_{n-1}, Y_{n-1})\, X_n^j Y_n^{D_n - j}$ with some $G_{j_0} \not\equiv 0$. If $\#W > \max_{1 \le i \le n} D_i$, the induction hypothesis supplies $w' \in W^{n-1}$ with $G_{j_0}(w') \neq 0$, yielding a nonzero degree-$D_n$ binary form $G(w'; X_n, Y_n)$ vanishing on $W$, contradiction. For computability, pulling back each $R_\alpha$ via the Segre monomials $\prod_{i=1}^n X_i^{\epsilon_i} Y_i^{1-\epsilon_i}$ and choosing the first index $\alpha$ with $G := \sigma_n^* R_\alpha \neq 0$ yields multidegree $(\deg R_\alpha, \dots, \deg R_\alpha)$ in finitely many symbolic steps.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:unit}}{Theorem 1.2}}\label{subsec:proof-unit}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unit}]
+(1) Passing to a rational $\varepsilon_0 \in (0, \varepsilon]$ (with $\varepsilon_0 = \varepsilon$ if $\varepsilon \in \Q$), set $\delta := \min(1/4, \varepsilon_0/2)$ and
+\[
+  n \;:=\; 2\left\lceil 2(d - 1) + \frac{6}{\delta} \right\rceil + 2.
+\]
+By Lemma~\ref{lem:compression}, $(1 - \delta)^{-(r+1)} \le \exp(2\delta(r+1)) \le e^\varepsilon \exp(\varepsilon r)$.
+
+Consider the smooth proper variety $X := (\PP^1_{\Q})^n$ with integral model $\mathcal{X} := (\PP^1_{\Z})^n$ ($S_0 = \{\infty\}$, zero finite primes excluded) and strict normal-crossings boundary $D := \sum_{i=1}^n \pi_i^*([0]+[1]+[\infty])$, with integral model $\mathcal{D}$ cut out by $\prod_{i=1}^n X_i Y_i (X_i - Y_i) = 0$. Here $L := K_X + D \cong \mathcal{O}(1, \dots, 1)$ is very ample. Taking $A := L$ and presenting both via the Segre monomials $\sigma_n : (\PP^1)^n \hookrightarrow \PP^{2^n-1}$ against $\mathcal{O}_X$, Lemma~\ref{lem:segre-add} gives $h_L(z) - \frac{1}{2} h_A(z) = \frac{1}{2} h_L(z) = \frac{1}{2}\sum_{i=1}^n h(u_i)$ for every $z = (u_1, \dots, u_n) \in (\Aff^1)^n(\overline{\Q})$. Premise~$\VA$ on $(X, D, A)$ over $\Q$ with $S_0 = \{\infty\}$, $d' = d$, and $\eta = 1/2$ computes a proper closed $Z \subsetneq (\PP^1_{\Q})^n$ containing $D$ and $C_{\mathrm{unit}} \in \Z_{\ge 1}$ such that every $z \in ((\PP^1)^n \setminus Z)(\overline{\Q})$ with $[\Q(z):\Q] \le d$ satisfies
+\begin{equation}\label{eq:unit-vojta}
+  \frac{1}{2}\sum_{i=1}^n h(u_i) \;\le\; d\bigl(\Q(z)\bigr) + N_{\{\infty\}}^{(1)}(D, z) + C_{\mathrm{unit}}.
+\end{equation}
+
+Now let $\mathcal{U} \subseteq \mathcal{U}_{\mathrm{all}}$ be any nonempty finite subset of cardinality $N$, and apply Lemma~\ref{lem:val-compression} to obtain $F \subseteq K$ ($d_F \le d$) and $\mathcal{U}_* \subseteq \mathcal{U}$. For any $z = (u_1, \dots, u_n) \in \mathcal{U}_*^n \setminus Z(\overline{\Q})$, we have $\Q(z) = F$; letting $h_{\min}(z) := \min_i h(u_i)$, Lemma~\ref{lem:hadamard} applied to a height-minimizing coordinate gives $d(F) \le \log d + 2(d-1) h_{\min}(z)$, while Lemma~\ref{lem:val-compression} gives
+\[
+  N_{\{\infty\}}^{(1)}(D, z) \;=\; w_F\!\left(\bigcup_{i=1}^n B(u_i)\right) \;\le\; w_F(U_*) \;\le\; \frac{6}{\delta}\bigl(1 + h_{\min}(z)\bigr).
+\]
+Substituting these and $\frac{1}{2}\sum_{i=1}^n h(u_i) \ge \frac{n}{2} h_{\min}(z)$ into~\eqref{eq:unit-vojta} yields
+\[
+  \left(\frac{n}{2} - 2(d-1) - \frac{6}{\delta}\right) h_{\min}(z) \;\le\; d + \frac{6}{\delta} + C_{\mathrm{unit}} \;=:\; H_0^{\mathrm{unit}}(d, \delta) \in \Q_{>0}.
+\]
+By our choice of $n$, the left-hand coefficient is at least $1$, so $h_{\min}(z) \le H_0^{\mathrm{unit}}(d, \delta)$ off $Z$. Partitioning $\mathcal{U}_* = \mathcal{U}_{\mathrm{small}} \sqcup \mathcal{U}_{\mathrm{large}}$ at $H_0^{\mathrm{unit}}(d, \delta)$, Lemma~\ref{lem:northcott}(1) gives $\#\mathcal{U}_{\mathrm{small}} \le N_{\mathrm{North}}(d, H_0^{\mathrm{unit}}(d, \delta))$, while $\mathcal{U}_{\mathrm{large}}^n \subseteq Z$ gives $\#\mathcal{U}_{\mathrm{large}} \le D_{\max}(Z)$ by Lemma~\ref{lem:p1-grid}. Inverting Lemma~\ref{lem:val-compression}(2) yields~\eqref{eq:main-unit} with the computable constant
+\[
+  C_{\mathrm{eff}}^{\mathrm{unit}}(d, \varepsilon) \;:=\; \frac{2 \cdot 2^{d!}\, 3^{\lceil \varepsilon \rceil}}{\delta}\Bigl(N_{\mathrm{North}}\bigl(d, H_0^{\mathrm{unit}}(d, \delta)\bigr) + D_{\max}(Z)\Bigr),
+\]
+independent of the finite subset $\mathcal{U}$, establishing both finiteness and~\eqref{eq:main-unit}.
+
+(2) For $\Gamma := (\OKS^\times)^2 \subset (K^\times)^2$, Dirichlet's $S$-unit theorem gives $\rank_{\Z}(\OKS^\times) = s + r_1(K) + r_2(K) - 1 \le s + d - 1$, so $\dim_{\Q}(\Gamma \otimes_{\Z} \Q) \le 2s + 2(d-1)$. Applying Part~(1) to $(a,b)\Gamma$ with tolerance $\varepsilon/2$ yields~\eqref{eq:main-sunit} with $C_{\mathrm{eff}}^{S\text{-}\mathrm{unit}}(d, \varepsilon) := C_{\mathrm{eff}}^{\mathrm{unit}}(d, \varepsilon/2)\, 3^{\lceil \varepsilon(d-1) \rceil}$.
+\end{proof}
+
+\begin{remark}[Rational-prime support]\label{rem:Q-support}
+If $S = \{w \in M_K^0 : w \mid p \text{ for some } p \in S_{\Q}\}$ lifts a set $S_{\Q}$ of $s_{\Q}$ rational primes, then $\#S \le d s_{\Q}$, so applying~\eqref{eq:main-sunit} with tolerance $\varepsilon/d$ gives $\#\{(u,v) \in (\OKS^\times)^2 : au + bv = 1\} \le C_{\mathrm{eff}}^{S\text{-}\mathrm{unit}}(d, \varepsilon/d)\exp(\varepsilon s_{\Q})$.
+\end{remark}
+
+\subsection{Gauss-valuation locking and proof of \texorpdfstring{Theorem~\ref{thm:thue-mahler}}{Theorem 1.3}}
+
+For the remainder of this section, $F(X,Y) = \sum_{j=0}^m c_j X^{m-j} Y^j \in K[X,Y]$ denotes a nonzero binary form of degree $m \ge 3$ with at least three pairwise distinct roots in $\PP^1(\overline{\Q})$ (the coordinate field of Sections~\ref{sec:prelim}--\ref{sec:elliptic-proof} and Subsections~\ref{subsec:val-comp}--\ref{subsec:proof-unit} does not appear here). For any finite place $w$ of an extension of $K$, write $w(g)$ for the minimum $w$-adic valuation of the coefficients of a nonzero binary form $g$, and $w(x,y) := \min(\ord_w(x), \ord_w(y))$, with $\ord_w(0) = +\infty$. Recall $\Delta_v(F; [x:y]) := \ord_v(F(x,y)) - v(F) - m\, v(x,y) \in \Z_{\ge 0} \cup \{+\infty\}$ and $\mathcal{S}_{\mathrm{TM}}(F; K, S) := \{[x:y] \in \PP^1(K) : \Delta_v(F; [x:y]) = 0 \text{ for all } v \in M_K^0 \setminus S\}$.
+
+\begin{lemma}[Gauss-valuation locking and non-PID coset reduction]\label{lem:gauss-lock}
+Suppose $\mathcal{S}_{\mathrm{TM}}(F; K, S)$ is nonempty. Then there exist a finite extension $K'/K$ with $[K':K] \le m(m-1)(m-2)$, elements $a, b \in (K')^\times$, and an injection
+\[
+  \Phi : \mathcal{S}_{\mathrm{TM}}(F; K, S) \hookrightarrow \bigl\{(u, v) \in (\mathcal{O}_{K', S_{K'}}^\times)^2 : au + bv = 1\bigr\},
+\]
+where $S_{K'} := \{w \in M_{K'}^0 : w|_K \in S\}$ satisfies $\#S_{K'} \le [K':K]\,s \le m(m-1)(m-2)s$.
+\end{lemma}
+
+\begin{proof}
+Choose three pairwise distinct roots $\theta_1, \theta_2, \theta_3 \in \PP^1(\overline{\Q})$ of $F$. Successively dividing $F$ by maximal powers of linear forms vanishing at $\theta_1$ and $\theta_2$ shows that $K' := K(\theta_1, \theta_2, \theta_3)$ satisfies $[K':K] \le m(m-1)(m-2)$ and $\#S_{K'} \le [K':K] s$. Write $\theta_i = [\alpha_i : \beta_i] \in \PP^1(K')$ and $\ell_i(X,Y) := \beta_i X - \alpha_i Y \in K'[X,Y]$. Since $\theta_1, \theta_2, \theta_3$ are distinct, the determinants $D_{ij} := \alpha_i \beta_j - \alpha_j \beta_i \in (K')^\times$ ($i \neq j$) are nonzero and satisfy the exact Siegel identity
+\begin{equation}\label{eq:siegel-id}
+  D_{23}\,\ell_1(X,Y) + D_{31}\,\ell_2(X,Y) + D_{12}\,\ell_3(X,Y) \;=\; 0.
+\end{equation}
+In the UFD $K'[X,Y]$, write $F(X,Y) = \ell_1(X,Y)\ell_2(X,Y)\ell_3(X,Y)\, g(X,Y)$ for a nonzero binary form $g \in K'[X,Y]$ of degree $m - 3$.
+
+Fix any finite place $w \in M_{K'}^0 \setminus S_{K'}$ over $\mathfrak{p} := w|_K \notin S$. By Gauss's Lemma over the local valuation ring $\mathcal{O}_{K',w}$ (scaling two nonzero forms by $\pi_w^{-w(g_1)}, \pi_w^{-w(g_2)}$ yields nonzero reductions in the domain $\kappa(w)[X,Y]$), we have
+\[
+  w(F) \;=\; w(\ell_1) + w(\ell_2) + w(\ell_3) + w(g).
+\]
+For any $[x:y] \in \mathcal{S}_{\mathrm{TM}}(F; K, S)$, we have $F(x,y) \neq 0$ and $\ord_w(F(x,y)) = w(F) + m\, w(x,y)$. Combining this with the four trivial lower bounds $\ord_w(\ell_i(x,y)) \ge w(\ell_i) + w(x,y)$ ($i=1,2,3$) and $\ord_w(g(x,y)) \ge w(g) + (m-3) w(x,y)$ forces simultaneous equality in all four bounds. Consequently, for every $w \in M_{K'}^0 \setminus S_{K'}$ and every $[x:y] \in \mathcal{S}_{\mathrm{TM}}(F; K, S)$,
+\begin{equation}\label{eq:gauss-lock}
+  \ord_w\!\left(\frac{\ell_1(x,y)}{\ell_3(x,y)}\right) \;=\; w(\ell_1) - w(\ell_3),
+  \qquad
+  \ord_w\!\left(\frac{\ell_2(x,y)}{\ell_3(x,y)}\right) \;=\; w(\ell_2) - w(\ell_3),
+\end{equation}
+completely independent of $[x:y]$ (even at places where roots of $F$ coalesce modulo $w$).
+
+Fix a base point $[x_0 : y_0] \in \mathcal{S}_{\mathrm{TM}}(F; K, S)$, put
+\[
+  u_0 := \frac{\ell_1(x_0, y_0)}{\ell_3(x_0, y_0)}, \qquad
+  v_0 := \frac{\ell_2(x_0, y_0)}{\ell_3(x_0, y_0)}, \qquad
+  a := -\frac{D_{23}}{D_{12}} u_0, \qquad
+  b := -\frac{D_{31}}{D_{12}} v_0 \in (K')^\times,
+\]
+and define
+\[
+  \Phi([x:y]) \;:=\; \left(\frac{\ell_1(x,y)}{u_0\,\ell_3(x,y)},\; \frac{\ell_2(x,y)}{v_0\,\ell_3(x,y)}\right) \;\in\; (K'^\times)^2.
+\]
+By~\eqref{eq:gauss-lock}, both coordinates have zero $w$-adic valuation at every $w \notin S_{K'}$, so $\Phi([x:y]) \in (\mathcal{O}_{K', S_{K'}}^\times)^2$ regardless of the class group of $\mathcal{O}_{K', S_{K'}}$. Dividing~\eqref{eq:siegel-id} by $-D_{12}\ell_3(x,y)$ yields $a u + b v = 1$. Finally, since $\det\begin{pmatrix}\beta_1 & -\alpha_1 \\ \beta_3 & -\alpha_3\end{pmatrix} = D_{13} \neq 0$, the ratio $[\ell_1(x,y):\ell_3(x,y)]$ determines $[x:y]$ uniquely, so $\Phi$ is injective.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:thue-mahler}]
+(1) Assuming $\mathcal{S}_{\mathrm{TM}}(F; K, S) \neq \emptyset$, Lemma~\ref{lem:gauss-lock} embeds it into $au + bv = 1$ in $(\mathcal{O}_{K', S_{K'}}^\times)^2$ with $[K':\Q] \le d_m := d m(m-1)(m-2)$ and $\#S_{K'} \le m(m-1)(m-2) s$. Applying Theorem~\ref{thm:unit}(2) over $K'$ with degree bound $d_m$ and tolerance $\varepsilon' := \varepsilon / (m(m-1)(m-2))$ proves $\#\mathcal{S}_{\mathrm{TM}}(F; K, S) \le C_{\mathrm{eff}}^{\mathrm{TM}}(d, m, \varepsilon)\exp(\varepsilon s)$ with $C_{\mathrm{eff}}^{\mathrm{TM}}(d, m, \varepsilon) := C_{\mathrm{eff}}^{S\text{-}\mathrm{unit}}(d_m, \varepsilon')$. If $F \in \OKS[X,Y]$ and $(x,y) \in \OKS^2$ satisfies $F(x,y) \in \OKS^\times$, then at every $v \notin S$ we have $0 = \ord_v(F(x,y)) \ge v(F) + m\,v(x,y) \ge 0$, forcing $\Delta_v(F; [x:y]) = 0$ and $[x:y] \in \mathcal{S}_{\mathrm{TM}}(F; K, S)$; moreover, if $(x_2, y_2) = \lambda (x_1, y_1)$ are two solutions with the same projective class, then $\lambda^m = F(x_2,y_2)/F(x_1,y_1) \in \OKS^\times$ forces $\lambda \in \OKS^\times$, so the map from $\OKS^\times$-classes to $\mathcal{S}_{\mathrm{TM}}(F; K, S)$ is injective.
+
+(2) Set $S_c := \{v \in M_K^0 : \ord_v(c) > 0\}$, so $\#S_c = \omega_K(c)$ and $c \in \mathcal{O}_{K, S_c}^\times$. Every $(x,y) \in \OK^2$ with $F(x,y) = c$ maps into $\mathcal{S}_{\mathrm{TM}}(F; K, S_c)$ by the argument above; any two solutions in the same projective class differ by $\lambda \in K^\times$ with $\lambda^m = c/c = 1$, leaving at most $m$ choices for $\lambda$. Part~(1) with $S = S_c$ yields~\eqref{eq:main-thue}.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+The unifying principle of this paper is that level-$1$ truncated Diophantine counting on $n$-fold fiber products interacts directly with finite-rank combinatorial compression. Because $N_{S_0}^{(1)}(D,x)$ charges each bad place at most once even at crossings, Lemma~\ref{lem:compression} converts a linear-algebraic rank bound $R$ on boundary contacts into an $n$-independent bound on the \emph{union} of contacts over a dense quantile subset. Paired with exact Segre height cancellation (Lemma~\ref{lem:segre-cancel}), this single mechanism eliminates both Mordell--Weil rank and additive bad reduction from uniform minimal elliptic integral point bounds (Theorem~\ref{thm:elliptic} and Corollaries~\ref{cor:buzzard}--\ref{cor:twists}) and breaks the exponential barriers of~\cite{Eve84,BS87,BS96,Eve97} for two-variable unit, $S$-unit, Thue--Mahler, and Thue equations over varying bounded-degree number fields (Theorems~\ref{thm:unit} and~\ref{thm:thue-mahler}).
+
+It is equally useful to identify precisely where our method stops. Each of the four structural boundaries below motivates a natural next problem.
+
+First, although Theorem~\ref{thm:elliptic} yields an effective absolute bound $B_{\mathrm{eff}}(d)$ on $\#E(\OK)^{\min}$ (settling Buzzard's question~\cite{Buz10} at $d = 1$), our proof works on an $n$-fold Hesse fiber product of relative dimension $n = \lceil 16\, C(d, 1/4) \rceil + 1$ (dimension $n + 1$; already $n = 252{,}497$ at $d = 1$) and applies algorithmic log resolution before invoking~\cite[Theorem~A]{OAI26}, producing astronomical constants. Moreover, as $s = \#S \to \infty$, it remains unknown whether the maximal number of minimal $S$-integral points on elliptic curves over $\Q$ grows polynomially or stretched-exponentially in $s$, raising the following quantitative question:
+
+\begin{openquestion}[Explicit minimal elliptic bounds and growth in $s$]\label{oq:elliptic-growth}
+What is the true asymptotic growth of $B(d) := \sup_{[K:\Q] \le d,\; E/K} \#E(\OK)^{\min}$ as $d \to \infty$ (and can one obtain a realistic numerical upper bound for $B(1)$), and what is the optimal growth rate in $s = \#S$ of $\sup_{[K:\Q] \le d,\; E/K,\; \#S = s} \#\mathcal{I}(E/K, S)$?
+\end{openquestion}
+
+Second, for two-variable $S$-unit equations $au + bv = 1$ with $(u,v) \in (\OKS^\times)^2$, Theorem~\ref{thm:unit}(2) improves Evertse's exponential bound $3\cdot 7^{d+2s_{\mathrm{all}}}$~\cite{Eve84} to $C_{\mathrm{eff}}^{S\text{-}\mathrm{unit}}(d,\varepsilon)\exp(\varepsilon s)$ for every $\varepsilon > 0$, while Erd\H{o}s--Stewart--Tijdeman~\cite{EST88} (who conjectured an upper bound $\ll \exp(s^{2/3+\varepsilon})$) and Konyagin--Soundararajan~\cite{KS07} constructed sets $S$ of $s$ rational primes with at least $\exp\bigl((4-o(1))\sqrt{s/\log s}\bigr)$ and $\exp\bigl(s^{2-\sqrt{2}-o(1)}\bigr)$ solutions, respectively ($2 - \sqrt{2} \approx 0.5858$). In our proof of Theorem~\ref{thm:unit}, shrinking $\varepsilon$ forces the product dimension $n = \Theta(d + 1/\varepsilon)$ to grow, and because~\cite[Theorem~A]{OAI26} provides no quantitative dependence of its additive constant $C_{\mathrm{unit}}$ and exceptional degree $D_{\max}(Z)$ on $n$, we cannot take $\varepsilon \to 0$ as a function of $s$. Quantitative control of the exceptional locus in $n$, alongside the lower bounds of~\cite{EST88,KS07}, motivates the following number-field analogue of the Erd\H{o}s--Stewart--Tijdeman conjecture with a weaker exponent:
+
+\begin{conjecture}[Stretched-exponential two-variable $S$-unit bound; cf.~\cite{EST88}]\label{conj:stretched-sunit}
+There exists an absolute constant $\theta \in [2 - \sqrt{2}, 1)$ such that for every integer $d \ge 1$, there is a constant $C(d) > 0$ for which every number field $K$ with $[K:\Q] \le d$, every finite set $S \subset M_K^0$ of $s \ge 1$ finite places, and all $a, b \in K^\times$ satisfy
+\[
+  \#\bigl\{(u, v) \in (\OKS^\times)^2 : au + bv = 1\bigr\} \;\le\; \exp\bigl(C(d)\, s^\theta\bigr).
+\]
+\end{conjecture}
+
+Third, Beukers and Schlickewei's classical exponential bound $2^{8r+8}$~\cite{BS96} holds uniformly over all of $\C$, independent of field degree. By contrast, Theorem~\ref{thm:unit}(1) depends on $d = [K:\Q]$ through both the subfield pigeonhole factor $2^{d!}$ and the linear factor $2(d_F - 1)$ in Lemma~\ref{lem:hadamard}, which forces $n = \Theta(d + 1/\varepsilon)$. This leaves open whether the degree dependence can be removed altogether:
+
+\begin{openquestion}[Degree-independent subexponential unit bounds]\label{oq:degree-indep}
+For every $\varepsilon > 0$, does there exist a constant $C(\varepsilon) > 0$, independent of field degree, such that for every multiplicative subgroup $\Gamma \subset (\C^\times)^2$ of rational rank $r$ and every coset $(a,b)\Gamma$, the equation $x + y = 1$ has at most $C(\varepsilon)\exp(\varepsilon r)$ solutions in $(a,b)\Gamma$?
+\end{openquestion}
+
+Fourth, the contact-compression step extends directly to $k$-variable unit equations $x_1 + \dots + x_k = 1$ ($k \ge 3$) on $(\PP^{k-1} \setminus D)^n$, where $D$ is the union of the $k+1$ coordinate and diagonal hyperplanes ($K_{\PP^{k-1}} + D \cong \mathcal{O}(1)$). However, our Cartesian-grid elimination (Lemmas~\ref{lem:bezout-grid} and~\ref{lem:p1-grid}) relies essentially on $\dim \PP^1 = \dim E_b = 1$: for $k \ge 3$, a proper closed exceptional locus $Z \subsetneq (\PP^{k-1})^n$ can contain the $n$-th power $W^n$ of a positive-dimensional subvariety (such as a linear subspace or proper torus translate), requiring structural control of degenerate subvarieties inside $Z$. This motivates the following higher-variable problem:
+
+\begin{openquestion}[Subexponential bounds for higher-variable unit equations]\label{oq:higher-var}
+For integers $k \ge 3$, $d \ge 1$ and every $\varepsilon > 0$, does there exist a constant $C(d, k, \varepsilon) > 0$ such that for every number field $K$ with $[K:\Q] \le d$, every multiplicative subgroup $\Gamma \subset (K^\times)^k$ of rational rank $r$, and every coset $(a_1, \dots, a_k)\Gamma$, the number of nondegenerate solutions (having no proper vanishing subsum) to $x_1 + \dots + x_k = 1$ in $(a_1, \dots, a_k)\Gamma$ is at most $C(d, k, \varepsilon)\exp(\varepsilon r)$?
+\end{openquestion}
+
+\section*{Acknowledgments}
+
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem[Abr97]{Abr97}
+D.~Abramovich, \emph{Uniformity of stably integral points on elliptic curves}, Invent. Math. \textbf{127} (1997), no.~2, 307--317.
+
+\bibitem[Alp14]{Alp14}
+L.~Alp\"oge, \emph{The average number of integral points on elliptic curves is bounded}, preprint (2014), \url{https://arxiv.org/abs/1412.1047}
+
+\bibitem[AH18]{AH18}
+L.~Alp\"oge and W.~Ho, \emph{The second moment of the number of integral points on elliptic curves is bounded}, preprint (2018), \url{https://arxiv.org/abs/1807.03761}
+
+\bibitem[Amo26a]{Amo26a}
+C.~Amoyal, \emph{On the arithmetic of integral points on elliptic curves}, preprint (2026), \url{https://arxiv.org/abs/2612.06352}
+
+\bibitem[Amo26b]{Amo26b}
+C.~Amoyal, \emph{Lang conjecture on the number of integral points for some families of elliptic curves}, preprint (2026), \url{https://arxiv.org/abs/2612.06353}
+
+\bibitem[AD09]{AD09}
+M.~Artebani and I.~V.~Dolgachev, \emph{The Hesse pencil of plane cubic curves}, Enseign. Math. (2) \textbf{55} (2009), no.~3--4, 235--273.
+
+\bibitem[BS96]{BS96}
+F.~Beukers and H.~P.~Schlickewei, \emph{The equation $x + y = 1$ in finitely generated groups}, Acta Arith. \textbf{78} (1996), no.~2, 189--199.
+
+\bibitem[BM97]{BM97}
+E.~Bierstone and P.~D.~Milman, \emph{Canonical desingularization in characteristic zero by blowing up the maximum strata of a local invariant}, Invent. Math. \textbf{128} (1997), no.~2, 207--302.
+
+\bibitem[BG06]{BG06}
+E.~Bombieri and W.~Gubler, \emph{Heights in Diophantine Geometry}, New Math. Monogr. \textbf{4}, Cambridge Univ. Press, Cambridge, 2006.
+
+\bibitem[BS87]{BS87}
+E.~Bombieri and W.~M.~Schmidt, \emph{On Thue's equation}, Invent. Math. \textbf{88} (1987), no.~1, 69--81; \emph{Correction}, Invent. Math. \textbf{97} (1989), no.~2, 445.
+
+\bibitem[Buz10]{Buz10}
+K.~Buzzard, \emph{Unboundedness of number of integral points on elliptic curves?}, MathOverflow Question \#50661 (2010), with answer by J.~H.~Silverman, \url{https://mathoverflow.net/questions/50661}
+
+\bibitem[CHM97]{CHM97}
+L.~Caporaso, J.~Harris, and B.~Mazur, \emph{Uniformity of rational points}, J. Amer. Math. Soc. \textbf{10} (1997), no.~1, 1--35.
+
+\bibitem[Cho26]{Cho26}
+S.~Choi, \emph{Moments of the number of integral points on quadratic twists of elliptic curves}, preprint (2026), \url{https://arxiv.org/abs/2612.01601}
+
+\bibitem[EST88]{EST88}
+P.~Erd\H{o}s, C.~L.~Stewart, and R.~Tijdeman, \emph{Some Diophantine equations with many solutions}, Compositio Math. \textbf{66} (1988), no.~1, 37--56.
+
+\bibitem[Eve84]{Eve84}
+J.-H.~Evertse, \emph{On equations in $S$-units and the Thue--Mahler equation}, Invent. Math. \textbf{75} (1984), no.~3, 561--584.
+
+\bibitem[Eve97]{Eve97}
+J.-H.~Evertse, \emph{The number of solutions of the Thue--Mahler equation}, J. Reine Angew. Math. \textbf{482} (1997), 121--149.
+
+\bibitem[EG15]{EG15}
+J.-H.~Evertse and K.~Gy\H{o}ry, \emph{Unit Equations in Diophantine Number Theory}, Cambridge Stud. Adv. Math. \textbf{146}, Cambridge Univ. Press, Cambridge, 2015.
+
+\bibitem[HLY26]{HLY26}
+Z.~Han, W.~Luo, and J.~Yu, \emph{Uniform Mordell--Lang conjecture for semiabelian varieties}, preprint (2026), \url{https://arxiv.org/abs/2609.17233}
+
+\bibitem[HS88]{HS88}
+M.~Hindry and J.~H.~Silverman, \emph{The canonical height and integral points on elliptic curves}, Invent. Math. \textbf{93} (1988), no.~2, 419--450.
+
+\bibitem[HS00]{HS00}
+M.~Hindry and J.~H.~Silverman, \emph{Diophantine Geometry: An Introduction}, Grad. Texts in Math. \textbf{201}, Springer, New York, 2000.
+
+\bibitem[Hir64]{Hir64}
+H.~Hironaka, \emph{Resolution of singularities of an algebraic variety over a field of characteristic zero: I, II}, Ann. of Math. (2) \textbf{79} (1964), no.~1, 109--203; no.~2, 205--326.
+
+\bibitem[Kol07]{Kol07}
+J.~Koll\'ar, \emph{Lectures on Resolution of Singularities}, Ann. of Math. Stud. \textbf{166}, Princeton Univ. Press, Princeton, NJ, 2007.
+
+\bibitem[KS07]{KS07}
+S.~V.~Konyagin and K.~Soundararajan, \emph{Two $S$-unit equations with many solutions}, J. Number Theory \textbf{124} (2007), no.~1, 193--199.
+
+\bibitem[Lan60]{Lan60}
+S.~Lang, \emph{Integral points on curves}, Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{6} (1960), 27--43.
+
+\bibitem[Lan78]{Lan78}
+S.~Lang, \emph{Elliptic Curves: Diophantine Analysis}, Grundlehren Math. Wiss. \textbf{231}, Springer, Berlin, 1978.
+
+\bibitem[Mah33]{Mah33}
+K.~Mahler, \emph{Zur Approximation algebraischer Zahlen. I. \"Uber den gr\"ossten Primteiler bin\"arer Formen}, Math. Ann. \textbf{107} (1933), 691--730.
+
+\bibitem[Mah34]{Mah34}
+K.~Mahler, \emph{\"Uber die rationalen Punkte auf Kurven vom Geschlecht Eins}, J. Reine Angew. Math. \textbf{170} (1934), 168--178.
+
+\bibitem[Mer96]{Mer96}
+L.~Merel, \emph{Bornes pour la torsion des courbes elliptiques sur les corps de nombres}, Invent. Math. \textbf{124} (1996), no.~1--3, 437--449.
+
+\bibitem[OAI26]{OAI26}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang}, December 11, 2026, commit \texttt{0a7d702b}\allowbreak\texttt{a75db81b}\allowbreak\texttt{a09de760}\allowbreak\texttt{0adeefcd}\allowbreak\texttt{637588c1}, \url{https://github.com/openai/math}
+
+\bibitem[Pac97]{Pac97}
+P.~L.~Pacelli, \emph{Uniform boundedness for rational points}, Duke Math. J. \textbf{88} (1997), no.~1, 77--102.
+
+\bibitem[Pac99]{Pac99}
+P.~L.~Pacelli, \emph{Uniform bounds for stably integral points on elliptic curves}, Proc. Amer. Math. Soc. \textbf{127} (1999), no.~9, 2535--2546.
+
+\bibitem[Ser79]{Ser79}
+J.-P.~Serre, \emph{Local Fields}, Grad. Texts in Math. \textbf{67}, Springer, New York, 1979.
+
+\bibitem[Sie29]{Sie29}
+C.~L.~Siegel, \emph{\"Uber einige Anwendungen Diophantischer Approximationen}, Abh. Preuss. Akad. Wiss. Phys.-Math. Kl. \textbf{1929}, no.~1, 1--70.
+
+\bibitem[Sil87]{Sil87}
+J.~H.~Silverman, \emph{A quantitative version of Siegel's theorem: integral points on elliptic curves and Catalan curves}, J. Reine Angew. Math. \textbf{378} (1987), 60--100.
+
+\bibitem[Sil09]{Sil09}
+J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Grad. Texts in Math. \textbf{106}, Springer, New York, 2009.
+
+\bibitem[Ste91]{Ste91}
+C.~L.~Stewart, \emph{On the number of solutions of polynomial congruences and Thue equations}, J. Amer. Math. Soc. \textbf{4} (1991), no.~4, 793--835.
+
+\bibitem[Vil89]{Vil89}
+O.~Villamayor, \emph{Constructiveness of Hironaka's resolution}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{22} (1989), no.~1, 1--32.
+
+\bibitem[Zie26]{Zie26}
+V.~Ziegler, \emph{On the number of solutions to $S$-unit equations}, preprint (2026), \url{https://arxiv.org/abs/2609.15487}
+
+\end{thebibliography}
+
+\end{document}
