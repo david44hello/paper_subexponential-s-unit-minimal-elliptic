@@ -61,6 +61,7 @@
 \renewcommand{\textfraction}{0.04}
 \renewcommand{\floatpagefraction}{0.90}
 \setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\newcommand{\chronitem}{\par\hangindent=1.05em\hangafter=1\noindent\makebox[1.05em][l]{\textbullet}}
 
 \title[Subexponential $S$-Unit Counts and Uniform Elliptic Integral Points]{$S$-Unit Counts Are Subexponential;\\ Minimal Elliptic Integral Points Are Uniformly Bounded}
 \author{Dave Goel}
@@ -73,13 +74,20 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\footnotesize $\vphantom{1}$First version: December 13, 2026.\footnotemark[1]\quad This version: December 17, 2026.
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-Assuming the effective truncated Vojta inequality of OpenAI (2026), we introduce a combinatorial contact-compression method resolving two classical counting barriers over varying number fields of bounded degree. First, for every finite set $S$ of $s$ nonarchimedean places, the maximal number of $S$-integral points on a locally minimal elliptic curve grows at most subexponentially in $s$, uniformly and effectively, independent of Mordell--Weil rank, additive bad reduction, and twists; over $\Q$, taking $S = \emptyset$ answers Buzzard's (2010) unboundedness question in the negative, while $S = \{2,3\}$ uniformly bounds the number of integral solutions to Mordell's equation $y^2 = x^3 + k$ for nonzero $k$ sixth-power-free outside $2$ and $3$. Second, the same method breaks the exponential barriers of Evertse, Beukers--Schlickewei, and Bombieri--Schmidt, giving effective subexponential counts in the rank, place count, and number of prime factors for two-variable unit, $S$-unit, and (for fixed form degree) Thue--Mahler and Thue equations.
+Assuming the effective truncated Vojta inequality of OpenAI (2026), we introduce a combinatorial contact-compression method resolving two classical counting barriers over varying number fields of bounded degree. First, for every finite set $S$ of $s$ nonarchimedean places, the maximal number of $S$-integral points on a locally minimal elliptic curve grows at most subexponentially in $s$, uniformly and effectively, independent of Mordell--Weil rank, additive bad reduction, and twists; over $\Q$, taking $S = \emptyset$ answers Buzzard's (2010) unboundedness question in the negative, while $S = \{2,3\}$ uniformly bounds the number of integral solutions to Mordell's equation $y^2 = x^3 + k$ for nonzero $k$ sixth-power-free outside $2$ and $3$. Second, the same method breaks the exponential barriers of Evertse, Beukers--Schlickewei, and Bombieri--Schmidt, giving effective subexponential counts in the rank, place count, and number of prime factors for two-variable unit, $S$-unit, and (for fixed form degree) Thue--Mahler and Thue equations. The combinatorial and algebraic core of these proofs is verified in Lean.\footnotemark[2]
 \end{abstract}
+\footnotetext[1]{Public chronology (all times UTC):
+\chronitem 2026-12-13, 08:50:27 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_subexponential-s-unit-minimal-elliptic}).
+\chronitem 2026-12-13, 08:53:24 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25148807}{doi:10.5281/zenodo.25148807} (latest version at \href{https://doi.org/10.5281/zenodo.25148806}{doi:10.5281/zenodo.25148806}).
+\chronitem 2026-12-13, 08:57:00 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01636v1}{hexagon:2612.01636v1} (published live at 09:17:32 UTC the same day).
+\chronitem 2026-12-17 --- v2 (GitHub tag \texttt{v2}): Added verified Lean 4 formalization (\url{https://github.com/david44hello/paper_subexponential-s-unit-minimal-elliptic/tree/v2/lean}).
+}
+\footnotetext[2]{The combinatorial and algebraic core of this paper's proofs is formalized in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_subexponential-s-unit-minimal-elliptic/tree/v2/lean}). Details: each of the paper's 28 theorems, propositions, lemmas, and corollaries has a Lean counterpart. Thirteen of these (Lemmas~\ref{lem:segre-add}, \ref{lem:compression}, \ref{lem:subfields}, \ref{lem:twist-field}, \ref{lem:prime-descent}, \ref{lem:hesse-surface}--\ref{lem:spreading}, \ref{lem:hesse-normal-form}, and~\ref{lem:p1-grid}, and Corollary~\ref{cor:mordell}) are proved without external inputs, several of them in the form of their algebraic, lattice, or valuation core. The other fifteen, including Theorems~\ref{thm:elliptic}--\ref{thm:thue-mahler}, are deduced in Lean from explicitly stated hypotheses: Premise~$\VA$, taken from \cite[Theorem~A]{OAI26}, the Mahler-measure bounds of \cite{BG06}, the one-dimensional cubic B\'ezout bound, the Dirichlet $S$-unit rank, and classical arithmetic-geometry inputs. Building these hypotheses from given curves, twists, and forms over varying number fields, the effectivity and computability claims, and geometric strong log resolution remain outside the formalization.}
 
 \section{Introduction}\label{sec:intro}
 
@@ -1649,7 +1657,7 @@ For integers $k \ge 3$, $d \ge 1$ and every $\varepsilon > 0$, does there exist 
 
 \section*{Acknowledgments}
 
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
 
 \begin{thebibliography}{99}
 \raggedright

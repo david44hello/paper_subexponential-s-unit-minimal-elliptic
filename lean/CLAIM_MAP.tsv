@@ -1,0 +1,29 @@
+paper_ref	frozen_tex_line	lean_name	status	scope_and_external_inputs
+Theorem 1.1	575	SubexpSUnit.Paper.thm_1_1_elliptic	PROVED_GIVEN	Partial conditional: raw Premise (V_A) [OAI26 Thm A] + EllipticUniverse/EllipticInstance interfaces; cancellation combination & n-dim grid proved in Lean
+Theorem 1.2	595	SubexpSUnit.Paper.thm_1_2_unit_and_sunit	PROVED_GIVEN	Partial conditional: raw Premise (V_A) [OAI26 Thm A] + UnitUniverse/UnitSolutionSet + Dirichlet S-unit rank; cancellation combination & n-dim grid proved in Lean
+Theorem 1.3	615	SubexpSUnit.Paper.thm_1_3_thue_mahler_and_thue	PROVED_GIVEN	Partial conditional: via Theorem 1.2 + m-th roots of unity (Mathlib) + explicit transfer map & extension bound; shared C_TM
+Lemma 2.2	681	SubexpSUnit.Paper.lem_2_2_segre_add	PROVED	Unconditional on LocalNormSystem (standard Lean axioms only)
+Lemma 2.3	697	SubexpSUnit.Paper.lem_2_3_segre_cancel	PROVED_GIVEN	Exact cancellation unconditional + VojtaOutput [OAI26 Thm A]
+Lemma 2.4	717	SubexpSUnit.Paper.lem_2_4_compression	PROVED	Unconditional rank-based contact compression + exponential bound (standard Lean axioms only)
+Lemma 2.5	866	SubexpSUnit.Paper.lem_2_5_hadamard	PROVED_GIVEN	Monomial spanning unconditional + logarithmic discriminant bound from HadamardLatticeData
+Lemma 2.6	881	SubexpSUnit.Paper.lem_2_6_subfields	PROVED	Unconditional Finite + Nat.card <= 2^{D!} via Galois theory (standard Lean axioms only)
+Lemma 2.7	889	SubexpSUnit.Paper.lem_2_7_northcott	PROVED_GIVEN	P^1 & P^2 counting proved in Lean given MahlerMeasureInput [BG06 Prop 1.6.6 & Lem 1.6.7] + P2ChartData
+Lemma 3.1	916	SubexpSUnit.Paper.lem_3_1_contact_costs	PROVED_GIVEN	Homogeneous contact bound & specializations from HomogeneousContactData
+Lemma 3.2	924	SubexpSUnit.Paper.lem_3_2_twist_field	PROVED	Unconditional algebraic core: cubic/disc/j identities, 12*6*d=72d, stabilizer zeta=1 (extension construction outside Lean)
+Lemma 3.3	961	SubexpSUnit.Paper.lem_3_3_prime_descent	PROVED	Unconditional WithTop Z valuation descent (covers j=0, 1728; local unramified geometry outside Lean)
+Proposition 3.4	971	SubexpSUnit.Paper.prop_3_4_hesse_tuples	PROVED_GIVEN	Proved from Lemma 2.4 + pigeonhole given EllipticInstance data (incl. Disjoint Pstar torsion23)
+Lemma 4.1	1017	SubexpSUnit.Paper.lem_4_1_hesse_surface	PROVED	Unconditional algebraic/lattice core: I_3 triangle factorization + Bl_9(P^2) Picard identities
+Lemma 4.2	1056	SubexpSUnit.Paper.lem_4_2_Xn_structure	PROVED	Multidegree adjunction & codimension arithmetic core (scheme-theoretic normality outside Lean)
+Lemma 4.3	1079	SubexpSUnit.Paper.lem_4_3_logres	PROVED	Algebraic determinant scaling & dlog pullback identities over a field (geometric resolution/effectivity outside Lean)
+Lemma 4.4	1259	SubexpSUnit.Paper.lem_4_4_bigness	PROVED	Unconditional Picard decomposition, R_1^2=8, K_H.R_1=-20, chi=15, and exact Segre cancellation (Riemann-Roch outside Lean)
+Lemma 4.5	1295	SubexpSUnit.Paper.lem_4_5_spreading	PROVED	Unconditional weighted contact monotonicity for {2,3} subset S_n (integral spreading outside Lean)
+Proposition 4.6	1319	SubexpSUnit.Paper.prop_4_6_master_Xn	PROVED_GIVEN	Combines VojtaOutput [OAI26 Thm A] + cancellation + Lemma 4.5
+Lemma 5.1	1339	SubexpSUnit.Paper.lem_5_1_hesse_normal_form	PROVED	Unconditional terminating cubic normal-form reduction & Euclidean-domain gcd P_G in Q[b] (Kunneth basis outside Lean)
+Lemma 5.2	1357	SubexpSUnit.Paper.lem_5_2_bezout_grid	PROVED_GIVEN	Unconditional n-dim induction given CubicBezout1D (smooth b^3 != 1, pairwise projectively distinct Q)
+Proposition 5.3	1372	SubexpSUnit.Paper.prop_5_3_fixed_fiber	PROVED_GIVEN	Fiber cancellation + raw Premise (V_A) [OAI26 Thm A] + n-dim grid proved from 1D slices
+Corollary 5.4	1452	SubexpSUnit.Paper.cor_5_4_buzzard	PROVED_GIVEN	Immediate S=empty specialization of Theorem 1.1
+Corollary 5.5	1460	SubexpSUnit.Paper.cor_5_5_mordell	PROVED	Unconditional valuation classification + non-rescalable transfers from any Theorem 1.1 constant (curve instantiation outside Lean)
+Corollary 5.6	1480	SubexpSUnit.Paper.cor_5_6_twists	PROVED_GIVEN	Immediate twist-family corollary of Theorem 1.1
+Lemma 6.1	1502	SubexpSUnit.Paper.lem_6_1_val_compression	PROVED_GIVEN	Proved from Lemma 2.4 + pigeonhole given UnitSolutionSet data
+Lemma 6.2	1536	SubexpSUnit.Paper.lem_6_2_p1_grid	PROVED	Unconditional multivariate Cartesian-grid elimination on (P^1)^n over any field
+Lemma 6.4	1583	SubexpSUnit.Paper.lem_6_4_gauss_lock	PROVED_GIVEN	Siegel identity, WithTop Z locking, projectively invariant injective S-unit map Phi given factorization & Gauss additivity

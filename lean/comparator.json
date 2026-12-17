@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "SubexpSUnit.Paper.Statements",
+  "theorem_names": [
+    "SubexpSUnit.Paper.thm_1_1_elliptic",
+    "SubexpSUnit.Paper.thm_1_2_unit_and_sunit",
+    "SubexpSUnit.Paper.thm_1_3_thue_mahler_and_thue",
+    "SubexpSUnit.Paper.lem_2_2_segre_add",
+    "SubexpSUnit.Paper.lem_2_3_segre_cancel",
+    "SubexpSUnit.Paper.lem_2_4_compression",
+    "SubexpSUnit.Paper.lem_2_5_hadamard",
+    "SubexpSUnit.Paper.lem_2_6_subfields",
+    "SubexpSUnit.Paper.lem_2_7_northcott",
+    "SubexpSUnit.Paper.lem_3_1_contact_costs",
+    "SubexpSUnit.Paper.lem_3_2_twist_field",
+    "SubexpSUnit.Paper.lem_3_3_prime_descent",
+    "SubexpSUnit.Paper.prop_3_4_hesse_tuples",
+    "SubexpSUnit.Paper.lem_4_1_hesse_surface",
+    "SubexpSUnit.Paper.lem_4_2_Xn_structure",
+    "SubexpSUnit.Paper.lem_4_3_logres",
+    "SubexpSUnit.Paper.lem_4_4_bigness",
+    "SubexpSUnit.Paper.lem_4_5_spreading",
+    "SubexpSUnit.Paper.prop_4_6_master_Xn",
+    "SubexpSUnit.Paper.lem_5_1_hesse_normal_form",
+    "SubexpSUnit.Paper.lem_5_2_bezout_grid",
+    "SubexpSUnit.Paper.prop_5_3_fixed_fiber",
+    "SubexpSUnit.Paper.cor_5_4_buzzard",
+    "SubexpSUnit.Paper.cor_5_5_mordell",
+    "SubexpSUnit.Paper.cor_5_6_twists",
+    "SubexpSUnit.Paper.lem_6_1_val_compression",
+    "SubexpSUnit.Paper.lem_6_2_p1_grid",
+    "SubexpSUnit.Paper.lem_6_4_gauss_lock"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
