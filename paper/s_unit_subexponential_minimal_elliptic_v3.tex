@@ -4,13 +4,15 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,enumitem}
 \usepackage[margin=1in]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,patterns,patterns.meta,calc,shapes.geometric}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
 \def\UrlBreaks{\do\/\do-\do_}
 \def\UrlNoBreaks{\do\:}
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
 
 \hypersetup{
   pdftitle={S-Unit Counts Are Subexponential; Minimal Elliptic Integral Points Are Uniformly Bounded},
@@ -61,7 +63,6 @@
 \renewcommand{\textfraction}{0.04}
 \renewcommand{\floatpagefraction}{0.90}
 \setlength{\floatsep}{7pt plus 2pt minus 2pt}
-\newcommand{\chronitem}{\par\hangindent=1.05em\hangafter=1\noindent\makebox[1.05em][l]{\textbullet}}
 
 \title[Subexponential $S$-Unit Counts and Uniform Elliptic Integral Points]{$S$-Unit Counts Are Subexponential;\\ Minimal Elliptic Integral Points Are Uniformly Bounded}
 \author{Dave Goel}
@@ -74,20 +75,23 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$First version: December 13, 2026.\footnotemark[1]\quad This version: December 17, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25148807}{First version: December 13, 2026.}\footnotemark[1]\quad This version: December 20, 2026.
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-Assuming the effective truncated Vojta inequality of OpenAI (2026), we introduce a combinatorial contact-compression method resolving two classical counting barriers over varying number fields of bounded degree. First, for every finite set $S$ of $s$ nonarchimedean places, the maximal number of $S$-integral points on a locally minimal elliptic curve grows at most subexponentially in $s$, uniformly and effectively, independent of Mordell--Weil rank, additive bad reduction, and twists; over $\Q$, taking $S = \emptyset$ answers Buzzard's (2010) unboundedness question in the negative, while $S = \{2,3\}$ uniformly bounds the number of integral solutions to Mordell's equation $y^2 = x^3 + k$ for nonzero $k$ sixth-power-free outside $2$ and $3$. Second, the same method breaks the exponential barriers of Evertse, Beukers--Schlickewei, and Bombieri--Schmidt, giving effective subexponential counts in the rank, place count, and number of prime factors for two-variable unit, $S$-unit, and (for fixed form degree) Thue--Mahler and Thue equations. The combinatorial and algebraic core of these proofs is verified in Lean.\footnotemark[2]
+Assuming the effective truncated Vojta inequality of OpenAI (2026), we introduce a combinatorial contact-compression method resolving two classical counting barriers over varying number fields of bounded degree. First, for every finite set $S$ of $s$ nonarchimedean places, the maximal number of $S$-integral points on a locally minimal elliptic curve grows at most subexponentially in $s$, uniformly and effectively, independent of Mordell--Weil rank, additive bad reduction, and twists; over $\Q$, taking $S = \emptyset$ answers Buzzard's (2010) unboundedness question in the negative, while $S = \{2,3\}$ uniformly bounds the number of integral solutions to Mordell's equation $y^2 = x^3 + k$ for nonzero $k$ sixth-power-free outside $2$ and $3$. Second, the same method breaks the exponential barriers of Evertse, Beukers--Schlickewei, and Bombieri--Schmidt, giving effective subexponential counts in the rank, place count, and number of prime factors for two-variable unit, $S$-unit, and (for fixed form degree) Thue--Mahler and Thue equations. To the extent permitted by Mathlib, the main results are verified in Lean.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC):
-\chronitem 2026-12-13, 08:50:27 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_subexponential-s-unit-minimal-elliptic}).
-\chronitem 2026-12-13, 08:53:24 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25148807}{doi:10.5281/zenodo.25148807} (latest version at \href{https://doi.org/10.5281/zenodo.25148806}{doi:10.5281/zenodo.25148806}).
-\chronitem 2026-12-13, 08:57:00 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01636v1}{hexagon:2612.01636v1} (published live at 09:17:32 UTC the same day).
-\chronitem 2026-12-17 --- v2 (GitHub tag \texttt{v2}): Added verified Lean 4 formalization (\url{https://github.com/david44hello/paper_subexponential-s-unit-minimal-elliptic/tree/v2/lean}).
-}
-\footnotetext[2]{The combinatorial and algebraic core of this paper's proofs is formalized in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_subexponential-s-unit-minimal-elliptic/tree/v2/lean}). Details: each of the paper's 28 theorems, propositions, lemmas, and corollaries has a Lean counterpart. Thirteen of these (Lemmas~\ref{lem:segre-add}, \ref{lem:compression}, \ref{lem:subfields}, \ref{lem:twist-field}, \ref{lem:prime-descent}, \ref{lem:hesse-surface}--\ref{lem:spreading}, \ref{lem:hesse-normal-form}, and~\ref{lem:p1-grid}, and Corollary~\ref{cor:mordell}) are proved without external inputs, several of them in the form of their algebraic, lattice, or valuation core. The other fifteen, including Theorems~\ref{thm:elliptic}--\ref{thm:thue-mahler}, are deduced in Lean from explicitly stated hypotheses: Premise~$\VA$, taken from \cite[Theorem~A]{OAI26}, the Mahler-measure bounds of \cite{BG06}, the one-dimensional cubic B\'ezout bound, the Dirichlet $S$-unit rank, and classical arithmetic-geometry inputs. Building these hypotheses from given curves, twists, and forms over varying number fields, the effectivity and computability claims, and geometric strong log resolution remain outside the formalization.}
+\footnotetext[1]{Public chronology (all public timestamps in UTC):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-13, 08:50:27 UTC --- Present paper (\texttt{v1}, GitHub tag \texttt{v1.04}):} Full PDF and \LaTeX{} source posted publicly at \url{https://github.com/david44hello/paper_subexponential-s-unit-minimal-elliptic/tree/v1.04}
+\item \textbf{2026-12-13, 08:53:24 UTC --- Present paper (\texttt{v1}, Zenodo / DataCite DOI):} Registered \href{https://doi.org/10.5281/zenodo.25148807}{doi:10.5281/zenodo.25148807} (latest version at \href{https://doi.org/10.5281/zenodo.25148806}{doi:10.5281/zenodo.25148806}).
+\item \textbf{2026-12-13, 09:17:32 UTC --- Present paper (\texttt{v1}, Hexagon Math):} Published live at \mbox{\url{https://hexagonmath.org/2612.01636v1}}
+\item \textbf{2026-12-13, 21:02:28 UTC --- Subsequent preprint by G.~V.~Chudnovsky:} \cite{Chu26} submitted to arXiv as \href{https://arxiv.org/abs/2612.21151v1}{arXiv:2612.21151v1} (12~hours and 9~minutes after our Zenodo DOI publication).
+\item \textbf{2026-12-17, 22:24:54 UTC --- Present paper (\texttt{v2}, GitHub tag \texttt{v2} \& Zenodo):} Added verified Lean~4 formalization (\href{https://doi.org/10.5281/zenodo.25353850}{doi:10.5281/zenodo.25353850}) at \url{https://github.com/david44hello/paper_subexponential-s-unit-minimal-elliptic/tree/v2/lean}
+\item \textbf{2026-12-20 --- Present paper (\texttt{v3}, this version):} Mathematics unchanged since \texttt{v1}; adds dated public chronology and discussion of~\cite{Chu26} (Remark~\ref{rem:subsequent-chudnovsky}); \href{https://github.com/david44hello/paper_subexponential-s-unit-minimal-elliptic/tree/main/timestamps}{timestamp proofs} on GitHub.
+\end{itemize}}
+\footnotetext[2]{To the extent permitted by Mathlib, the main results are verified in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_subexponential-s-unit-minimal-elliptic/tree/v2/lean}). Details: each of the paper's 28 theorems, propositions, lemmas, and corollaries has a Lean counterpart. Thirteen of these (Lemmas~\ref{lem:segre-add}, \ref{lem:compression}, \ref{lem:subfields}, \ref{lem:twist-field}, \ref{lem:prime-descent}, \ref{lem:hesse-surface}--\ref{lem:spreading}, \ref{lem:hesse-normal-form}, and~\ref{lem:p1-grid}, and Corollary~\ref{cor:mordell}) are proved without external inputs, several of them in the form of their algebraic, lattice, or valuation core. The other fifteen, including Theorems~\ref{thm:elliptic}--\ref{thm:thue-mahler}, are deduced in Lean from explicitly stated hypotheses: Premise~$\VA$, taken from \cite[Theorem~A]{OAI26}, the Mahler-measure bounds of \cite{BG06}, the one-dimensional cubic B\'ezout bound, the Dirichlet $S$-unit rank, and classical arithmetic-geometry inputs. Building these hypotheses from given curves, twists, and forms over varying number fields, the effectivity and computability claims, and geometric strong log resolution remain outside the formalization.}
 
 \section{Introduction}\label{sec:intro}
 
@@ -276,7 +280,7 @@ Assuming the effective truncated Vojta inequality of OpenAI (2026), we introduce
 
 \end{tikzpicture}
 }
-\caption{Before-and-after status of rank-free uniform bounds for integral points on elliptic curves over varying number fields of degree $[K:\Q] \le d$. Prior bounds either grew exponentially in the Mordell--Weil rank for minimal $S$-integral points~\cite{Sil87,HS88,Amo26a,Amo26b} (unconditionally with non-integral-$j$ dependence in~\cite{Sil87}, or assuming Szpiro's conjecture in~\cite{HS88}, not uniformly across $\Bad(E)$) or held ineffectively under the Lang--Vojta conjecture only for stably integral points for fixed $S$~\cite{Abr97,Pac99}, leaving additive bad reduction, twists, sixth-power-free Mordell equations, and Buzzard's question~\cite{Buz10} open. Theorem~\ref{thm:elliptic} (assuming~\cite[Theorem~A]{OAI26}) closes the entire minimal and good-place $S$-integral domain uniformly and effectively, up to the sharp non-minimal rescaling boundary at positive rank (while rank~$0$ remains torsion-bounded uniformly in $d$ by Merel~\cite{Mer96}).}
+\caption{Status of rank-free uniform bounds for integral points on elliptic curves over varying number fields of degree $[K:\Q] \le d$. Prior bounds either grew exponentially in the Mordell--Weil rank for minimal $S$-integral points~\cite{Sil87,HS88,Amo26a,Amo26b} (unconditionally with non-integral-$j$ dependence in~\cite{Sil87}, or assuming Szpiro's conjecture in~\cite{HS88}, not uniformly across $\Bad(E)$) or held ineffectively under the Lang--Vojta conjecture only for stably integral points for fixed $S$~\cite{Abr97,Pac99}, leaving additive bad reduction, twists, sixth-power-free Mordell equations, and Buzzard's question~\cite{Buz10} open. Theorem~\ref{thm:elliptic} (assuming~\cite[Theorem~A]{OAI26}) closes the entire minimal and good-place $S$-integral domain uniformly and effectively, up to the sharp non-minimal rescaling boundary at positive rank (while rank~$0$ remains torsion-bounded uniformly in $d$ by Merel~\cite{Mer96}).}
 \label{fig:elliptic-ba}
 \end{figure}
 
@@ -540,7 +544,7 @@ By Siegel's theorem~\cite{Sie29} and its $S$-integral extensions by Mahler~\cite
 
 \end{tikzpicture}
 }
-\caption{Before-and-after asymptotic exponential growth rate $\lambda := \limsup_{x\to\infty}(\log N_d(x))/x$ over varying fields $[K:\Q] \le d$ ($N_d(x)$ = worst-case count at complexity $x$). Prior upper walls: Beukers--Schlickewei~\cite{BS96} ($2^{8r+8}$, over $\C$), Evertse~\cite{Eve84,Eve97} ($3\cdot 7^{d+2s_{\mathrm{all}}}$ for $S$-units; $(5\cdot 10^6 m)^{s_{\mathrm{all}}}$ unit cosets for irreducible Thue--Mahler forms in~\cite{Eve97}, $\approx 16.52$ at $m=3$; broader forms in~\cite{Eve84}), and Bombieri--Schmidt~\cite{BS87} ($\log 3 \approx 1.10$ for primitive irreducible cubics over $\Q$; divisor refinements in~\cite{Ste91}), with no rank-free elliptic bound. Assuming~\cite[Theorem~A]{OAI26}, Theorems~\ref{thm:elliptic}--\ref{thm:thue-mahler} pin $\lambda = 0$ (green stars) across all five rows (and clear reducible, imprimitive, and number-field cubics); lower bounds~\cite{EST88,KS07} leave open the $S$-unit exponent in $[2-\sqrt{2}, 1]$ (Conjecture~\ref{conj:stretched-sunit}), while elliptic growth in $s$ remains open (Open Question~\ref{oq:elliptic-growth}).}
+\caption{Asymptotic exponential growth rate $\lambda := \limsup_{x\to\infty}(\log N_d(x))/x$ over varying fields $[K:\Q] \le d$ ($N_d(x)$ = worst-case count at complexity $x$). Prior upper walls: Beukers--Schlickewei~\cite{BS96} ($2^{8r+8}$, over $\C$), Evertse~\cite{Eve84,Eve97} ($3\cdot 7^{d+2s_{\mathrm{all}}}$ for $S$-units; $(5\cdot 10^6 m)^{s_{\mathrm{all}}}$ unit cosets for irreducible Thue--Mahler forms in~\cite{Eve97}, $\approx 16.52$ at $m=3$; broader forms in~\cite{Eve84}), and Bombieri--Schmidt~\cite{BS87} ($\log 3 \approx 1.10$ for primitive irreducible cubics over $\Q$; divisor refinements in~\cite{Ste91}), with no rank-free elliptic bound. Assuming~\cite[Theorem~A]{OAI26}, Theorems~\ref{thm:elliptic}--\ref{thm:thue-mahler} pin $\lambda = 0$ (green stars) across all five rows (and clear reducible, imprimitive, and number-field cubics); lower bounds~\cite{EST88,KS07} leave open the $S$-unit exponent in $[2-\sqrt{2}, 1]$ (Conjecture~\ref{conj:stretched-sunit}), while elliptic growth in $s$ remains open (Open Question~\ref{oq:elliptic-growth}).}
 \label{fig:growth-ba}
 \end{figure}
 
@@ -637,7 +641,11 @@ Three ingredients convert the level-$1$ truncated Vojta inequality~\cite[Theorem
 \item \emph{Strong log resolution, exact Segre cancellation, and dimension-free B\'ezout slicing (Sections~\ref{sec:prelim}, \ref{sec:logres}, \ref{sec:elliptic-proof}, \ref{sec:unit-thue}).} Adopting the Hesse-pencil fiber-power geometry of Abramovich~\cite[\S\S1--2]{Abr97} and upgrading it to an explicit quantitative setting, we construct an algorithmic strong projective log resolution of the $n$-fold Hesse fiber product, give a direct Poincar\'e-residue proof of effective logarithmic discrepancy (Lemma~\ref{lem:logres}), and certify explicit bigness of a weighted log canonical difference by Riemann--Roch on the Hesse surface (Lemma~\ref{lem:bigness}). Exact height-presentation cancellation (Lemmas~\ref{lem:segre-add}--\ref{lem:segre-cancel}) converts Premise~$\VA$ directly into an explicit coordinate-height inequality. Choosing $n$ sufficiently large drives every large-height $n$-tuple into a computable proper exceptional locus, which splits into generic fibers bounded by multihomogeneous B\'ezout slicing (Lemma~\ref{lem:bezout-grid}) and finitely many computable exceptional fibers closed directly (Proposition~\ref{prop:fixed-fiber}). On $(\PP^1_{\Z})^n$ with boundary $[0]+[1]+[\infty]$, neither resolution of singularities nor excluded primes are needed, giving Theorems~\ref{thm:unit} and~\ref{thm:thue-mahler} directly.
 \end{enumerate}
 
-\emph{Scope note.} All three main theorems rely on a single external input,~\cite[Theorem~A]{OAI26}, restated in full as Premise~$\VA$ in Section~\ref{sec:prelim};~\cite{OAI26} is a recently posted, unrefereed preprint (exact commit recorded in the bibliography), and we take its Theorem~A as a black-box input without verifying its proof. Theorem~\ref{thm:elliptic} makes no claim toward bounding $\rank E(K)$, and Theorem~\ref{thm:unit} requires bounded degree $[K:\Q] \le d$ rather than uniformity over $\C$.
+\emph{Scope note.} All three main theorems rely on a single external input,~\cite[Theorem~A]{OAI26}, restated in full as Premise~$\VA$ in Section~\ref{sec:prelim};~\cite{OAI26} is a recently posted preprint (exact commit recorded in the bibliography), and we take its Theorem~A as a black-box input without verifying its proof. Theorem~\ref{thm:elliptic} makes no claim toward bounding $\rank E(K)$, and Theorem~\ref{thm:unit} requires bounded degree $[K:\Q] \le d$ rather than uniformity over $\C$.
+
+\begin{remark}[Subsequent work on Thue equations]\label{rem:subsequent-chudnovsky}
+Twelve hours after our Zenodo DOI publication on December~13, 2026 (see Footnote~1 for exact public UTC timestamps and dated links), Gregory~V.~Chudnovsky submitted a later arXiv preprint~\cite{Chu26} citing Theorem~\ref{thm:thue-mahler}. The present paper, preceding that preprint by twelve hours, goes substantially further across a much broader range of equations and also includes a Lean~4 formalization of the main results to the extent permitted by Mathlib (Footnote~2). Specifically, whereas Chudnovsky~\cite{Chu26} studies rational Thue equations $|F(x,y)| = 1$ for irreducible forms $F \in \Z[x,y]$ of degree $m \ge 4$ with sufficiently large discriminant and proves explicit linear bounds in the root signature $(r,s)$ under the bounded-degree number-field $abc$ inequality (together with unconditional bounds for forms without real roots), Theorem~\ref{thm:thue-mahler} holds over arbitrary varying number fields of degree $[K:\Q] \le d$, covers Thue--Mahler equations for arbitrary finite place sets $S$ and Thue equations $F(x,y) = c$ for arbitrary nonzero $c \in \OK$ without any lower bound on the discriminant $|\Disc(F)|$, allows reducible forms and repeated roots (requiring only at least three distinct roots in $\PP^1(\overline{\Q})$), and yields effective subexponential bounds in $\#S$ and $\omega_K(c)$ for each fixed degree $m \ge 3$ (alongside the elliptic-curve and $S$-unit bounds of Theorems~\ref{thm:elliptic} and~\ref{thm:unit}).
+\end{remark}
 
 \section{Preliminaries, Exact Height Cancellation, and Contact Compression}\label{sec:prelim}
 
@@ -1657,7 +1665,7 @@ For integers $k \ge 3$, $d \ge 1$ and every $\varepsilon > 0$, does there exist 
 
 \section*{Acknowledgments}
 
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \begin{thebibliography}{99}
 \raggedright
@@ -1700,6 +1708,9 @@ L.~Caporaso, J.~Harris, and B.~Mazur, \emph{Uniformity of rational points}, J. A
 
 \bibitem[Cho26]{Cho26}
 S.~Choi, \emph{Moments of the number of integral points on quadratic twists of elliptic curves}, preprint (2026), \url{https://arxiv.org/abs/2612.01601}
+
+\bibitem[Chu26]{Chu26}
+G.~V.~Chudnovsky, \emph{The number of solutions of Thue equations of large discriminant}, preprint (December 13, 2026), \url{https://arxiv.org/abs/2612.21151v1}
 
 \bibitem[EST88]{EST88}
 P.~Erd\H{o}s, C.~L.~Stewart, and R.~Tijdeman, \emph{Some Diophantine equations with many solutions}, Compositio Math. \textbf{66} (1988), no.~1, 37--56.
